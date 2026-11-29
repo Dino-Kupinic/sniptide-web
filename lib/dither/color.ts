@@ -25,7 +25,7 @@ const getProbe = () => {
  * the browser understands works, including oklch, because the colour is
  * painted into a 1x1 canvas and read back.
  */
-export const resolveColor = (value: DitherColor, el?: Element | null): Rgba => {
+const resolveColor = (value: DitherColor, el?: Element | null): Rgba => {
   const host = el ?? document.documentElement
   const span = document.createElement("span")
   span.style.color = cssColor(value)
@@ -60,7 +60,7 @@ let themeObserver: MutationObserver | null = null
  * how next-themes and most theme switchers swap palettes. One observer is
  * shared by every subscriber. Returns the unsubscribe function.
  */
-export const subscribeToTheme = (listener: () => void): (() => void) => {
+const subscribeToTheme = (listener: () => void): (() => void) => {
   themeListeners.add(listener)
   if (!themeObserver) {
     themeObserver = new MutationObserver(() => {

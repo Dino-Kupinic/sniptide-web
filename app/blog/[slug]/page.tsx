@@ -142,21 +142,7 @@ export default async function Page({ params }: Props) {
               {post.description}
             </p>
             <div className="mt-8 flex flex-col gap-5 border-b pb-8 xl:hidden">
-              <div className="flex items-center gap-3">
-                <Image
-                  src={author.avatar}
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="size-10 shrink-0 rounded-md"
-                />
-                <div className="flex min-w-0 flex-col text-sm leading-5">
-                  <a href={author.url} className="font-medium hover:underline">
-                    {author.name}
-                  </a>
-                  <span className="text-muted-foreground">{author.role}</span>
-                </div>
-              </div>
+              <AuthorByline author={author} />
               <PostActionsBar {...actions} />
             </div>
             <div className="mt-10 hidden border-b xl:block" />
@@ -179,21 +165,7 @@ export default async function Page({ params }: Props) {
           >
             <div className="sticky top-24 flex w-56 flex-col gap-8">
               <BackLink />
-              <div className="flex items-center gap-3">
-                <Image
-                  src={author.avatar}
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="size-10 shrink-0 rounded-md"
-                />
-                <div className="flex min-w-0 flex-col text-sm leading-5">
-                  <a href={author.url} className="font-medium hover:underline">
-                    {author.name}
-                  </a>
-                  <span className="text-muted-foreground">{author.role}</span>
-                </div>
-              </div>
+              <AuthorByline author={author} />
               <PostRailActions {...actions} />
             </div>
           </aside>
@@ -224,5 +196,25 @@ function BackLink() {
       <ArrowLeftIcon aria-hidden="true" className="size-4" />
       All posts
     </a>
+  )
+}
+
+function AuthorByline({ author }: { author: ReturnType<typeof postAuthor> }) {
+  return (
+    <div className="flex items-center gap-3">
+      <Image
+        src={author.avatar}
+        alt=""
+        width={40}
+        height={40}
+        className="size-10 shrink-0 rounded-md"
+      />
+      <div className="flex min-w-0 flex-col text-sm leading-5">
+        <a href={author.url} className="font-medium hover:underline">
+          {author.name}
+        </a>
+        <span className="text-muted-foreground">{author.role}</span>
+      </div>
+    </div>
   )
 }

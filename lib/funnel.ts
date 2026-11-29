@@ -1,7 +1,7 @@
 // Pure helpers behind the funnel events in lib/tracking.ts, kept apart so they can be tested
 // without a browser.
 
-export const scrollMilestones = [25, 50, 75, 100] as const
+const scrollMilestones = [25, 50, 75, 100] as const
 
 // How far down the page the visitor has seen, as a whole percent of the scrollable height.
 export function scrollPercent(scrollTop: number, viewportHeight: number, pageHeight: number) {

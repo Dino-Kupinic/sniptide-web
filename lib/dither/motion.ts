@@ -25,7 +25,7 @@ const subscribeToVisibility = (onChange: () => void) => {
 }
 
 /** Whether the tab is visible. `true` on the server. */
-export const useDocumentVisible = (): boolean =>
+const useDocumentVisible = (): boolean =>
   useSyncExternalStore(
     subscribeToVisibility,
     () => document.visibilityState === "visible",

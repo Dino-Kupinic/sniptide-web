@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  // A type that an exported signature in the same file names has to stay exported for declaration
+  // output, even when no other file imports it.
+  "ignoreExportsUsedInFile": { "interface": true, "type": true },
+  // Run by hand to render the hero stills, as docs/landing.md describes.
+  "entry": ["scripts/generate-hero-still.ts"],
+  // The exported @sniptide/ui PostCSS config loads this plugin, and the style sheets import Tailwind.
+  "ignoreDependencies": ["@tailwindcss/postcss", "tailwindcss"]
+}

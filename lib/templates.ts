@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { formatPostDate, postPath } from "@/lib/blog"
+import { formatPostDate } from "@/lib/blog"
 import { links } from "@/lib/links"
 import { siteName, siteUrl } from "@/lib/site"
 
@@ -340,8 +340,3 @@ export function directoryStructuredData(templates: TemplateMeta[]) {
 
 export const templatesDescription =
   "Copy-ready templates for agent files and everyday config, from CLAUDE.md and AGENTS.md to Docker Compose and CI."
-
-// The blog post a template links to, when it names one.
-export function templatePostPath(template: Pick<TemplateMeta, "post">) {
-  return template.post ? postPath(template.post) : undefined
-}

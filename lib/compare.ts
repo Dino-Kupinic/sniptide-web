@@ -285,7 +285,7 @@ export function compareGroups(products: Product[]): CompareGroup[] {
 
 // The sources a table cites, per product, each with the most recent day one of its facts was
 // checked.
-export function compareSources(products: Product[], groups: CompareGroup[]) {
+function compareSources(products: Product[], groups: CompareGroup[]) {
   return products.map((item, column) => {
     const byUrl = new Map<string, { title: string; url: string; verified: string }>()
     for (const row of groups.flatMap((group) => group.rows)) {
@@ -313,11 +313,11 @@ function verifiedDates(groups: CompareGroup[]) {
   return dates as [string, ...string[]]
 }
 
-export function oldestVerified(groups: CompareGroup[]) {
+function oldestVerified(groups: CompareGroup[]) {
   return verifiedDates(groups)[0]
 }
 
-export function newestVerified(groups: CompareGroup[]) {
+function newestVerified(groups: CompareGroup[]) {
   const dates = verifiedDates(groups)
   return dates[dates.length - 1] ?? dates[0]
 }

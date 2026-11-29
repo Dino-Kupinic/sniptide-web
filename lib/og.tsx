@@ -14,6 +14,39 @@ export const ogContentType = "image/png"
 const background = "#000000"
 const white = "#ffffff"
 
+// The white mark and wordmark side by side: large on the logo card, small in the corner of the
+// post and template cards.
+const logoSizes = {
+  large: { gap: 30, mark: [112, 109], wordmark: [503, 79] },
+  small: { gap: 12, mark: [41, 40], wordmark: [184, 29] },
+} as const
+
+function OgLogo({ size }: { size: keyof typeof logoSizes }) {
+  const { gap, mark, wordmark: name } = logoSizes[size]
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap }}>
+      <svg width={mark[0]} height={mark[1]} viewBox="2 2 20 19.27" role="img" aria-label={siteName}>
+        <g fill={white}>
+          {bars.map((points) => (
+            <polygon key={points} points={points} />
+          ))}
+        </g>
+      </svg>
+      <svg
+        width={name[0]}
+        height={name[1]}
+        viewBox="1341 238 4340 683"
+        role="img"
+        aria-label={siteName}
+      >
+        <g transform="translate(0,1080) scale(0.1,-0.1)" fill={white}>
+          <path d={wordmark} />
+        </g>
+      </svg>
+    </div>
+  )
+}
+
 // The 1200 by 630 card for links shared on X, Slack, Discord and the like. It is rendered once at
 // build time.
 export function renderOgImage() {
@@ -28,20 +61,7 @@ export function renderOgImage() {
         background,
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
-        <svg width={112} height={109} viewBox="2 2 20 19.27" role="img" aria-label={siteName}>
-          <g fill={white}>
-            {bars.map((points) => (
-              <polygon key={points} points={points} />
-            ))}
-          </g>
-        </svg>
-        <svg width={503} height={79} viewBox="1341 238 4340 683" role="img" aria-label={siteName}>
-          <g transform="translate(0,1080) scale(0.1,-0.1)" fill={white}>
-            <path d={wordmark} />
-          </g>
-        </svg>
-      </div>
+      <OgLogo size="large" />
     </div>,
     ogSize,
   )
@@ -66,20 +86,7 @@ export async function renderPostOgImage({ title }: { title: string }) {
         color: white,
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <svg width={41} height={40} viewBox="2 2 20 19.27" role="img" aria-label={siteName}>
-          <g fill={white}>
-            {bars.map((points) => (
-              <polygon key={points} points={points} />
-            ))}
-          </g>
-        </svg>
-        <svg width={184} height={29} viewBox="1341 238 4340 683" role="img" aria-label={siteName}>
-          <g transform="translate(0,1080) scale(0.1,-0.1)" fill={white}>
-            <path d={wordmark} />
-          </g>
-        </svg>
-      </div>
+      <OgLogo size="small" />
       <div
         style={{
           display: "flex",
@@ -296,20 +303,7 @@ export async function renderTemplateOgImage({
           justifyContent: "space-between",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <svg width={41} height={40} viewBox="2 2 20 19.27" role="img" aria-label={siteName}>
-            <g fill={white}>
-              {bars.map((points) => (
-                <polygon key={points} points={points} />
-              ))}
-            </g>
-          </svg>
-          <svg width={184} height={29} viewBox="1341 238 4340 683" role="img" aria-label={siteName}>
-            <g transform="translate(0,1080) scale(0.1,-0.1)" fill={white}>
-              <path d={wordmark} />
-            </g>
-          </svg>
-        </div>
+        <OgLogo size="small" />
         <div
           style={{
             display: "flex",

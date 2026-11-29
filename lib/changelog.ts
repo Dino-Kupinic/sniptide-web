@@ -43,7 +43,7 @@ const sectionKinds: Record<string, ReleaseKind> = {
   reverts: "fix",
 }
 
-export function capitalize(text: string) {
+function capitalize(text: string) {
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
@@ -102,7 +102,7 @@ function parseWritten(attributes: string, content: string) {
 
 // Releases featured from this repo, for a launch whose pull request shipped without the `featured`
 // label. Editing the marker on the GitHub release does the same without a deploy.
-export const featuredReleases = new Set(["0.82.0"])
+const featuredReleases = new Set(["0.82.0"])
 
 function isFeatured(attributes: string) {
   return parseAttributes(attributes).featured === "true"
@@ -196,7 +196,7 @@ export type Announcement = { version: string; title: string; href: string }
 export const announcementStorageKey = "sniptide-announcement-dismissed"
 
 // How long a feature release stays in the bar above the header.
-export const announcementDays = 14
+const announcementDays = 14
 
 // The newest featured release from the last two weeks, or nothing. A release is featured only when
 // its notes marker says so (the app repo's release-notes workflow sets it from a `featured` PR

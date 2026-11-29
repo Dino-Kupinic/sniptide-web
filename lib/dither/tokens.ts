@@ -35,7 +35,7 @@ const FALLBACKS = {
 } as const satisfies Record<DitherColorName, string>
 
 /** The CSS variable behind each named colour. */
-export const DITHER_COLORS = {
+const DITHER_COLORS = {
   blue: "--dither-color-blue",
   green: "--dither-color-green",
   grey: "--dither-color-grey",
@@ -56,12 +56,6 @@ export const DITHER_COLORS = {
 // oxlint-disable-next-line typescript/ban-types -- `string & {}` keeps editor autocomplete for the names.
 export type DitherColor = DitherColorName | (string & {})
 
-/** Colours from tone 0 (paper) to tone 1 (ink). At least two. */
-export type DitherPalette = readonly [DitherColor, DitherColor, ...DitherColor[]]
-
-/** Paper to ink, from the `dither-tokens` CSS variables. */
-export const DEFAULT_PALETTE = ["--dither-paper", "--dither-ink"] as const satisfies DitherPalette
-
 const isColorName = (value: string): value is DitherColorName => Object.hasOwn(DITHER_COLORS, value)
 
 /**
@@ -75,14 +69,3 @@ export const cssColor = (value: DitherColor): string => {
   }
   return value.startsWith("--") ? `var(${value})` : value
 }
-
-/**
- * Motion tokens shared by every component: one ease-out curve and three
- * durations in milliseconds. `ease` matches the site's `--ease-out`.
- */
-export const MOTION = {
-  base: 240,
-  ease: "cubic-bezier(0.23, 1, 0.32, 1)",
-  fast: 150,
-  slow: 600,
-} as const

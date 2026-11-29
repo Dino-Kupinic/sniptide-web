@@ -10,7 +10,7 @@ import { type NavFeature, type NavItem, type NavMenu, type NavStrip, navLinks } 
 
 export const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2a26ec] dark:focus-visible:outline-[#8f8cff]"
-export const navLink =
+const navLink =
   "flex h-8 items-center rounded-md px-3 text-sm leading-5 font-medium text-[#4a4747] transition-colors hover:bg-[#f4f4f4] hover:text-[#0a0a0a] dark:text-[#b0b0b0] dark:hover:bg-[#1c1c1c] dark:hover:text-white"
 const muted = "text-[#6b6b6b] dark:text-[#a3a3a3]"
 
