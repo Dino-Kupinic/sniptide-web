@@ -25,7 +25,12 @@ bun update @sniptide/ui
 
 ```bash
 bunx biome ci .
+bun run check:unused
 bun run typecheck
 bun run test
 bun run build
 ```
+
+`bun run check:unused` runs knip, which fails on files, exports, types and dependencies that
+nothing uses. Delete the unused code instead of adding it to `knip.jsonc`, unless something loads
+it by path or by name at runtime.

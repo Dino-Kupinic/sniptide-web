@@ -15,10 +15,10 @@ export type ConsentState = Consent | null
 export const noConsent: Consent = { analytics: false, replay: false }
 export const fullConsent: Consent = { analytics: true, replay: true }
 
-export const consentCookie = "sniptide_consent"
+const consentCookie = "sniptide_consent"
 
 // Six months, then the banner asks again.
-export const consentMaxAge = 60 * 60 * 24 * 182
+const consentMaxAge = 60 * 60 * 24 * 182
 
 const changeEvent = "sniptide:consent-change"
 const openEvent = "sniptide:consent-open"

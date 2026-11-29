@@ -6,7 +6,7 @@ import { siteName, siteUrl } from "@/lib/site"
 // An Agent2Agent (A2A, protocol 0.3) agent that answers questions about Sniptide with links to
 // the public guides. It runs the same keyword search as the documentation MCP and /ask, so it
 // reads no account data and never generates text with a model.
-export const a2aEndpoint = `${siteUrl}/api/a2a`
+const a2aEndpoint = `${siteUrl}/api/a2a`
 
 export const agentCard = {
   protocolVersion: "0.3.0",

@@ -73,7 +73,7 @@ export function slugFromPath(path: string) {
 }
 
 // Newest first; posts from the same day keep a stable order by slug.
-export function sortPosts<T extends PostMeta>(posts: T[]): T[] {
+function sortPosts<T extends PostMeta>(posts: T[]): T[] {
   return [...posts].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 }
 

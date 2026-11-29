@@ -56,7 +56,7 @@ function envValue(name: string) {
   return value ? value : undefined
 }
 
-export function configuredIpHeader() {
+function configuredIpHeader() {
   return envValue("CLIENT_IP_HEADER")?.trim() || FORWARDED_FOR
 }
 

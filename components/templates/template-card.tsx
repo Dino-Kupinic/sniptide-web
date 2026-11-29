@@ -40,7 +40,7 @@ function Logo({ logo }: { logo: TemplateLogo }) {
 // A template in the directory and in a page's related list. The cover holds the tool's logo, or an
 // icon and a short name, over a blurred glimpse of the main file, so the card hints at what is inside and the page reveals it.
 // The whole card opens the template's page, and Use template opens the editor directly.
-export function TemplateCard({ template }: { template: TemplateCardData }) {
+function TemplateCard({ template }: { template: TemplateCardData }) {
   const [first, ...rest] = template.files
   return (
     <li className="relative flex min-w-0 flex-col overflow-hidden rounded-lg border bg-background">

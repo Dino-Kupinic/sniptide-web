@@ -18,7 +18,7 @@ export type RenderedUnit =
 
 // How many rows the list shows at first and adds each time the reader reaches its end. A run of
 // maintenance releases counts as one row.
-export const pageSize = 20
+const pageSize = 20
 
 const kindLabels = { feature: "Feature", fix: "Fix", internal: "Maintenance" } as const
 

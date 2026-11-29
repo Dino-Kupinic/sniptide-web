@@ -1,4 +1,4 @@
-/// <reference types="bun-types" />
+/// <reference types="bun" />
 import { describe, expect, test } from "bun:test"
 import { NextRequest } from "next/server"
 import { headersForUpstream, isPreviewBot, revealBlock, visitorAddress } from "@/lib/share-proxy"

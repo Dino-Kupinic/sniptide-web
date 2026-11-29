@@ -32,7 +32,7 @@ const decode = async (src: string) => {
   }
 }
 
-export const loadImage = (src: string): Promise<HTMLImageElement> => {
+const loadImage = (src: string): Promise<HTMLImageElement> => {
   const cached = imageCache.get(src)
   if (cached) {
     return cached
@@ -41,8 +41,6 @@ export const loadImage = (src: string): Promise<HTMLImageElement> => {
   imageCache.set(src, promise)
   return promise
 }
-
-export type ImageStatus = "idle" | "loading" | "ready" | "error"
 
 /**
  * Load an image when `enabled` turns true (usually when its box nears the
@@ -112,28 +110,6 @@ const gridFor = (width: number, height: number, cell: number): DitherGrid => {
 
 const sameGrid = (a: DitherGrid | null, b: DitherGrid) =>
   a !== null && a.columns === b.columns && a.rows === b.rows && a.scale === b.scale
-
-/**
- * The same box on a grid `factor` times coarser, for the blocky first
- * frames of a resolve. Cells stay whole device pixels.
- */
-export const coarsen = (grid: DitherGrid, factor: number): DitherGrid => {
-  const step = Math.max(1, Math.round(factor))
-  if (step === 1) {
-    return grid
-  }
-  const ratio = (grid.columns * grid.scale) / grid.width
-  const scale = grid.scale * step
-  const columns = Math.max(1, Math.ceil(grid.columns / step))
-  const rows = Math.max(1, Math.ceil(grid.rows / step))
-  return {
-    columns,
-    height: (rows * scale) / ratio,
-    rows,
-    scale,
-    width: (columns * scale) / ratio,
-  }
-}
 
 /**
  * The cell grid for the element's current size, updated on resize and

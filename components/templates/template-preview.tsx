@@ -7,7 +7,7 @@ import { type TemplateFile, templatePreviewLines } from "@/lib/templates"
 
 // The first lines of a template's first file, highlighted, for its card. The cover blurs them
 // behind the tool's logo, so they read as a glimpse of the file rather than a code block.
-export async function templatePreview(file: TemplateFile): Promise<ReactNode> {
+async function templatePreview(file: TemplateFile): Promise<ReactNode> {
   const code = file.content.split("\n").slice(0, templatePreviewLines).join("\n")
   return highlight(code, {
     lang: file.language,

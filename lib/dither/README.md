@@ -6,6 +6,8 @@ Upstream: https://github.com/opencoredev/dithercn. MIT license: [LICENSE](LICENS
 The logo marquee and dithered logo in `components/dithercn` come from the matching
 `logo-marquee.json` and `dithered-logo.json` registry entries. `logo-image.ts` retains
 only the image loading, sizing and rasterization helpers from `dither-image.json`.
+The `dither-core` files keep only what these components use, so the static SVG pattern,
+bloom and series palette helpers are left out.
 Imports use the shared Sniptide utilities. Logos keep accessible link labels and a source image
 fallback. Hook dependencies are explicit for Biome. No shader or WebGL is used.
 
