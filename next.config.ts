@@ -1,7 +1,7 @@
 import { createMDX } from "fumadocs-mdx/next"
 import type { NextConfig } from "next"
 import { documentation } from "./lib/agent-docs"
-import { appUrl, installScriptUrl } from "./lib/links"
+import { appUrl } from "./lib/links"
 import { posthogAssetsHost, posthogHost, posthogProxyPath } from "./lib/posthog"
 
 // App pages: sniptide.com sends people to app.sniptide.com for these.
@@ -17,6 +17,10 @@ const appPages = [
   "trash",
   "collections",
 ].join("|")
+
+// Markdown twins, feeds and the web app manifest. app/install.sh/route.ts sets the header on the
+// install script's redirect.
+const machineFiles = ["/:path*.md", "/blog/feed.json", "/blog/rss.xml", "/manifest.json"]
 
 const nextConfig: NextConfig = {
   // Self-contained server for the Docker image (.next/standalone).
@@ -65,19 +69,24 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/api/auth/:rest*", destination: `${appUrl}/api/auth/:rest*`, permanent: true },
-      // `curl -fsSL https://sniptide.com/install.sh | sh` follows this to the self-host installer
-      // in the app repo. Temporary, so the script's location can change.
-      { source: "/install.sh", destination: installScriptUrl, permanent: false },
     ]
   },
 
-  // The app draws template logos as CSS masks in its own text color, and a mask from another
-  // origin loads only with CORS.
   async headers() {
-    return ["/logos/:file*", "/templates/icons/:file*"].map((source) => ({
-      source,
-      headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
-    }))
+    return [
+      // The app draws template logos as CSS masks in its own text color, and a mask from another
+      // origin loads only with CORS.
+      ...["/logos/:file*", "/templates/icons/:file*"].map((source) => ({
+        source,
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+      })),
+      // Files for agents and tools stay reachable, and search engines leave them out of results.
+      // Their HTML pages are the ones to index.
+      ...machineFiles.map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
+    ]
   },
 
   async rewrites() {
