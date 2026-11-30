@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
-import nextConfig from "../next.config"
 import { GET as installScript } from "../app/install.sh/route"
+import nextConfig from "../next.config"
 
 async function robotsTags(path: string) {
   const rules = (await nextConfig.headers?.()) ?? []
