@@ -435,6 +435,11 @@ p {
   min-width: 56rem;
 }
 
+/* Twelve products need more room again, so each column keeps space for a short note. */
+.blog-prose .blog-comparison table:has(th:nth-child(13)) {
+  min-width: 84rem;
+}
+
 .blog-prose .blog-comparison .blog-cell {
   min-width: 0;
 }
