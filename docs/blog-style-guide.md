@@ -22,7 +22,7 @@ How the guide maps to the blog:
 | Charts, screenshots and diagrams | `<Figure>` with a `caption` that follows the caption pattern in section 6, and a `darkSrc` when it shows the product |
 | Code | Fenced blocks with a `title`, `<Tabs>` for alternatives, and `<Steps>` for sequences |
 | Primary next step | One `<InlineCta>`, link or `<Callout>` where the reader has enough context to act, with a label that names the action. The footer under every post already carries the global sign-up prompt |
-| Evidence | A closing `## Sources` section with the date the facts were checked, the pages behind them and the versions any test ran on. A step that was not run is listed there as "Not yet run" and qualified where the post describes it |
+| Evidence | A closing `## Sources` section with the date the facts were checked, the public pages behind them and the versions any test ran on. It never lists files from the Sniptide repositories. A step that was not run is listed there as "Not yet run" and qualified where the post describes it |
 | Cover | `cover` and `coverDark` for the index, and `image` for the share card |
 
 ### House rules
@@ -37,6 +37,7 @@ These rules apply to every Sniptide post, on top of the sections below.
 - Generate example output from the commands shown above it. Flags, tags and descriptions in the output have to appear in the commands.
 - Give the reader every file a test needs. When a result depends on a Dockerfile, a fixture or a setting, show it or add it to the downloads in `public/blog/<slug>/`.
 - Scope a single measurement to its run, as in "in this run it finished in about 16 seconds".
+- List only public pages under Sources, such as the Sniptide docs, other products' docs and articles. Don't cite files, functions or commits from the Sniptide repositories there. When a fact comes from reading the code, describe the behavior in the post and link the docs page that covers it.
 
 **Product mentions**
 

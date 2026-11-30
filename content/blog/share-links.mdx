@@ -147,12 +147,7 @@ If you're designing share links of your own, the order we'd suggest is the one a
 
 ## Sources
 
-Checked on 29 November 2026 against the `sniptide` repository at commit `9df6f20`. The probabilities are computed from the alphabet and length in the code, not measured.
+Checked on 29 November 2026 against Sniptide's code. The probabilities are computed from the alphabet and length the generator uses, not measured.
 
-- Link generation: `apps/web/lib/pastes/links.ts` (`randomSlug`) and `apps/web/lib/pastes/mutations.ts` (`createPasteRecord`), with the `paste_slug_unique` index in `packages/db/src/schema/pastes.ts`
-- Access and limits: `canOpenLink` and `revealSharedPaste` in `apps/web/lib/pastes/store.ts`, the password limits in `apps/web/app/[slug]/unlock/route.ts`
-- Encryption: `packages/contracts/src/encryption.ts` and `apps/web/components/paste/encrypted-paste.tsx`
-- Headers and analytics: `apps/web/next.config.ts` and `apps/web/lib/pastes/hit.ts`
-- Env secret shares: `createSecretShare` in `apps/web/lib/env/web-store.ts`
 - Sniptide docs: [sharing](https://docs.sniptide.com/core-concepts/sharing) and [encrypted pastes](https://docs.sniptide.com/core-concepts/encrypted-pastes)
 - [MDN: `Crypto.getRandomValues()`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues) and [MDN: `Referrer-Policy`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy)
