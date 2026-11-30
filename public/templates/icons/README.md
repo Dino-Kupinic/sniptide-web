@@ -9,12 +9,25 @@ can size it.
 
 | File | Icon |
 | --- | --- |
+| `architecture.svg` | `architecture` |
 | `authors.svg` | `authors` |
 | `caddy.svg` | `caddy` |
 | `changelog.svg` | `changelog` |
+| `codeowners.svg` | `codeowners` |
+| `console.svg` | `console` |
 | `contributing.svg` | `contributing` |
+| `dependabot.svg` | `dependabot` |
+| `diff.svg` | `diff` |
+| `document.svg` | `document` |
 | `font.svg` | `font` |
+| `gemini-ai.svg` | `gemini-ai` |
+| `lock.svg` | `lock` |
+| `log.svg` | `log` |
+| `nginx.svg` | `nginx` |
+| `readme.svg` | `readme` |
 | `robot.svg` | `robot` |
 | `robots.svg` | `robots` |
 | `rocket.svg` | `rocket` |
+| `search.svg` | `search` |
+| `todo.svg` | `todo` |
 | `tune.svg` | `tune` |

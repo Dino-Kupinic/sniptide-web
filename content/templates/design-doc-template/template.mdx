@@ -1,0 +1,58 @@
+---
+title: Software design document template
+query: design doc template, software design document template
+description: A software design document template in Markdown with goals, non-goals, proposed design, alternatives, security, rollout and open questions, on a real feature.
+answer: A design doc explains how you plan to build something before you build it, so reviewers can catch problems while they are still cheap to fix. Copy the example below into docs/design, keep the section headings, and replace the scheduled exports feature with your own.
+category: specs
+department: engineering
+icon: document
+mark: "Design doc"
+updated: 2026-11-30
+files:
+  - docs/design/scheduled-exports.md
+related: [adr-template, prd-for-agents, user-stories, runbook-template]
+---
+
+## When to write one
+
+Write a design doc when the work takes more than a week, touches several systems, changes data that is hard to migrate, or has more than one reasonable approach. Skip it for work where the first idea is obviously right. The doc's job is to get disagreement out early: a reviewer's comment costs minutes now and weeks after launch.
+
+## What each section does
+
+| Section | What it settles | How to write it |
+| --- | --- | --- |
+| Summary | What you propose and what it costs. | Three sentences a busy reviewer can stop after. Include the estimate. |
+| Background | Why now. | The problem with evidence, such as support tickets, numbers and incidents. |
+| Goals and non-goals | What success means and what is deliberately left out. | Goals are checkable. Non-goals are the features people will assume come along. |
+| Proposed design | How it works. | Data model first, then the flow. Name tables, jobs and endpoints. Add a diagram when there are more than three moving parts. |
+| Alternatives considered | Why not the other approaches. | One short paragraph each, with the deciding reason. |
+| Security and privacy | What data moves and who can reach it. | Name the data, the credentials and the audit trail. |
+| Rollout | How it reaches users safely. | Flags, the first users and the metrics you watch. |
+| Open questions | What you still need decided. | Each question with the person who can answer it. Empty this section before you start building. |
+
+Keep the doc to what a reviewer needs to agree or disagree. Implementation details that won't change the decision belong in the pull requests.
+
+## Run the review
+
+Share the doc with the reviewers named at the top and give them a deadline, such as three working days. Resolve each comment in the doc. Once the open questions are empty, set the status to `Approved` and start building. Record the decisions that will outlive the feature, such as the scheduler approach, as [architecture decision records](/templates/adr-template).
+
+## Variant: a one-page design
+
+For a smaller change, keep four sections:
+
+```md title="docs/design/rate-limit-headers.md"
+# Design: Rate-limit headers
+
+## Problem
+API clients can't tell how close they are to the limit until they get a 429.
+
+## Proposal
+Return `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset` on every API response,
+computed from the existing limiter.
+
+## Alternatives
+A `/rate-limit` endpoint. Rejected: it costs a request to check.
+
+## Rollout
+Ship to all clients at once. The headers are additive, so no client breaks.
+```

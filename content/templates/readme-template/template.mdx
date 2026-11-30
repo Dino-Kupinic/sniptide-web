@@ -1,0 +1,60 @@
+---
+title: README template for GitHub projects
+query: readme template, readme template github
+description: A README.md template for a GitHub project with a one-line summary, screenshot, features, install, usage, configuration, development and license.
+answer: A good README says what the project does in one sentence, shows it, and gets a reader from install to a first result in a few commands. Copy the example below as README.md, replace Acme and its commands with your project, and cut any section your project doesn't need.
+category: project
+department: engineering
+icon: readme
+mark: "README.md"
+updated: 2026-11-30
+files:
+  - README.md
+related: [contributing-md, agents-md, github-actions-node-ci, release-notes]
+---
+
+## The order matters
+
+Most visitors read the first two lines and look at the screenshot, then decide. So the README answers their questions in the order they ask them: what is it, what does it look like, how do I install it, and how do I use it. Reference material, such as configuration, comes after the reader has seen it work.
+
+## What each section does
+
+| Section | What it answers | How to write it |
+| --- | --- | --- |
+| Title and summary | What the project does and for whom. | One sentence with a concrete result. "Turns CSV exports into monthly reports" beats "A modern finance toolkit". |
+| Screenshot | What it looks like. | A real screen with realistic data, and alt text that describes it. Use a terminal recording for a CLI. |
+| Features | Whether it covers the reader's case. | Four to six lines, each a capability. Include the limits people ask about. |
+| Install | What it needs and how to get it. | Name the prerequisites with versions, then one command. |
+| Usage | How to get a first result. | The shortest path to something visible, and what the reader should see. |
+| Configuration | What can change and the defaults. | A table, when there are more than two options. Move it to `docs/` when it outgrows one screen. |
+| Development | How to work on the project. | Clone to passing tests, then a link to [CONTRIBUTING.md](/templates/contributing-md). |
+| License | Whether the reader can use it. | The license name, linked to the file. |
+
+Test the install and usage commands in a fresh environment before each release. A README that fails at step one loses the reader.
+
+## Variant: a library README
+
+For a package people import, replace Usage with the smallest working code example and link the API reference:
+
+````md title="README.md"
+## Usage
+
+```ts
+import { parseStatement } from "acme-reports"
+
+const transactions = await parseStatement("statement.csv")
+console.log(transactions[0])
+// { date: "2026-10-01", amount: -12.5, description: "Coffee", category: "Food" }
+```
+
+See the [API reference](https://acme.example.com/docs) for every function.
+````
+
+## Variant: badges
+
+Add badges under the title only when they tell the reader something they need, such as the build status or the latest version. One row of two or three is enough.
+
+```md title="README.md"
+[![CI](https://github.com/acme/acme/actions/workflows/ci.yml/badge.svg)](https://github.com/acme/acme/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/acme-reports)](https://www.npmjs.com/package/acme-reports)
+```

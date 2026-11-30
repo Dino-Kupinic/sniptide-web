@@ -38,14 +38,27 @@ export type TemplateLogo = (typeof templateLogos)[number]
 
 // Icons for templates whose tool has no logo, from Material Icon Theme in public/templates/icons.
 export const templateIcons = [
+  "architecture",
   "authors",
   "caddy",
   "changelog",
+  "codeowners",
+  "console",
   "contributing",
+  "dependabot",
+  "diff",
+  "document",
   "font",
+  "gemini-ai",
+  "lock",
+  "log",
+  "nginx",
+  "readme",
   "robot",
   "robots",
   "rocket",
+  "search",
+  "todo",
   "tune",
 ] as const
 

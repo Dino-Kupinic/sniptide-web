@@ -1,0 +1,60 @@
+---
+title: Claude Code subagent template
+query: claude code subagents examples, claude code subagent template
+description: Two Claude Code subagent examples, a code reviewer and a test runner, with the frontmatter fields, tool limits, model choice and scopes explained.
+answer: A Claude Code subagent is a Markdown file that defines a helper with its own instructions, tools and model, which Claude hands a task to and gets a short report back from. Copy the two files below into .claude/agents, restart Claude Code, and ask it to review your changes.
+category: agents
+department: engineering
+logo: claude
+updated: 2026-11-30
+files:
+  - .claude/agents/code-reviewer.md
+  - .claude/agents/test-runner.md
+related: [claude-code-skill, claude-code-hooks, claude-md, agents-md]
+---
+
+## Why use one
+
+A subagent works in its own context window. Claude passes it a task, the subagent reads files and runs commands, and only its final report returns to your conversation. Long test output and file reads stay out of the main thread, so the session keeps room for your actual work.
+
+Run `/agents` in Claude Code to list the subagents it found. Ask "review my changes" after editing code, and Claude delegates to `code-reviewer` because the description matches. You can also name it directly: "Use the code-reviewer subagent on this branch." [Claude Code subagents](https://code.claude.com/docs/en/sub-agents)
+
+## What each field does
+
+| Field | What it does | How to set it |
+| --- | --- | --- |
+| `name` | The subagent's identifier. | Lowercase letters and hyphens. |
+| `description` | What Claude reads to decide when to delegate. | Say what it does, then when to use it, in the words you type. Add "use proactively" for Claude to call it without being asked. |
+| `tools` | The tools the subagent may use. Leave it out to inherit every tool from the main session. | List only what the job needs. Both examples omit `Edit` and `Write`, so they can't change files. |
+| `model` | The model the subagent runs on. | `haiku` for quick, mechanical jobs, `sonnet` for review, `opus` for hard reasoning, or `inherit` to match the main session. |
+
+The body is the subagent's system prompt. It doesn't see your conversation, so give it everything it needs: the steps, what to check and the exact report format.
+
+## Where the files go
+
+| Scope | Path | Use it for |
+| --- | --- | --- |
+| Project | `.claude/agents/` | Helpers for this codebase. Commit them and your team gets them. |
+| Personal | `~/.claude/agents/` | Your own helpers, in every project. A project subagent with the same name wins. |
+
+## Variant: a subagent that writes code
+
+Give a subagent edit tools when it owns a bounded job, such as writing tests for a module:
+
+```md title=".claude/agents/test-writer.md"
+---
+name: test-writer
+description: Writes missing unit tests for a given file or module. Use when asked to add tests.
+tools: Read, Grep, Glob, Edit, Write, Bash
+model: sonnet
+---
+
+Write tests for the file or module named in the task.
+
+1. Read the code and its existing tests. Match their framework, style and file names.
+2. Cover each public function's main path, its edge cases and its errors.
+3. Run the new tests. Fix the tests, never the code under test, until they pass.
+4. Report the test file you changed and the cases you added, one line each.
+```
+
+To keep changes reviewable, ask it for one module at a time and read the diff before you commit.

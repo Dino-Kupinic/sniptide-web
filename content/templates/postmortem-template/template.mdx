@@ -1,0 +1,51 @@
+---
+title: Incident postmortem template
+query: postmortem template, incident postmortem template
+description: A blameless incident postmortem template with summary, impact, timeline, root cause, what went well and action items, shown on a realistic outage.
+answer: A postmortem records what happened during an incident, why it happened and what will change so it doesn't happen again, without blaming the people involved. Copy the example below into docs/postmortems, fill it in within a few days of the incident, and give every action item an owner and a due date.
+category: writing
+department: engineering
+icon: log
+mark: "Postmortem"
+updated: 2026-11-30
+files:
+  - docs/postmortems/2026-11-18-checkout-errors.md
+related: [runbook-template, adr-template, design-doc-template, release-notes]
+---
+
+## Write it blameless
+
+People make reasonable decisions with the information and tools they have. A postmortem asks why the system let a mistake through, not who made it. "The migration and the code shipped in one deploy, and nothing checks for that" leads to a CI check. "An engineer forgot the rule" leads to people hiding mistakes next time.
+
+Write about what happened, using roles or teams rather than names. Write the postmortem within five working days, while logs and memories are fresh.
+
+## What each section does
+
+| Section | What it answers | How to write it |
+| --- | --- | --- |
+| Header | When, how long, how bad and whether it is finished. | Use your severity scale. Keep `Status` current until the action items close. |
+| Summary | The whole story in one paragraph. | What broke, the cause, how it ended and the impact in numbers. |
+| Impact | Who was affected and how much. | Users, requests, money and data, with numbers. Say explicitly when no data was lost. |
+| Timeline | What happened, in order. | Times in one time zone, from the trigger to the all-clear. Include detection and each response. |
+| Root cause | Why it happened. | Keep asking why until you reach something you can change. Usually there is more than one cause. |
+| What went well and what went wrong | What to keep and what to fix in the response itself. | Detection, communication, tools and runbooks. |
+| Action items | What will change. | Each item is specific, has one owner, a due date and a tracking issue. "Be more careful" isn't an action item. |
+
+## Review it together
+
+Hold a 30-minute review with the people involved and the owners of the affected systems. Read the timeline together, because people remember different moments. Agree the action items in the meeting, then track them like any other work. Check open action items in your weekly planning until they close, and set `Status` to `Complete` when they do.
+
+Put the steps that would have shortened the incident into a [runbook](/templates/runbook-template).
+
+## Variant: a short postmortem
+
+For a minor incident, five lines are enough:
+
+```md title="docs/postmortems/2026-11-22-stale-search.md"
+# Postmortem: Stale search results (SEV-4)
+
+**What happened:** Search showed results up to 2 hours old on 22 November, 09:10 to 11:05 UTC.
+**Cause:** The indexing worker crashed on a malformed document and didn't restart.
+**Impact:** Search only. No data lost.
+**Fix:** Skip and log malformed documents (#1420). Alert when the index is more than 10 minutes behind (#1421).
+```
