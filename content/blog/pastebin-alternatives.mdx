@@ -2,10 +2,10 @@
 title: Best Pastebin alternatives in 2026
 description: Compare Pastebin alternatives for private links, self-hosting and agents, with sourced trade-offs and a clear pick for each job.
 date: 2026-11-07
-updated: 2026-11-25
+updated: 2026-11-30
 author: dino
 category: product
-tags: [comparison, pastebin, self-hosting, privatebin, gist, hastebin]
+tags: [comparison, pastebin, self-hosting, privatebin, gist, gitlab, hastebin, mcp]
 cover: /blog/pastebin-alternatives/cover-v3.webp
 coverAlt: The words “Best Pastebin alternatives for code” above six blue stripes that widen from left to right, on a near-black background.
 image: /blog/pastebin-alternatives/share-v3.png
@@ -18,7 +18,7 @@ Question or task: which Pastebin alternative fits the way I share code?
 Primary mode: Operator
 Article type: practical guide, comparison
 Central claim: the right replacement depends on the job (browser encryption, Git, a tiny self-hosted box, or a library you and your agents reuse), and each tool here wins one of them.
-Evidence and sources: first-party READMEs and docs, last verified 9 November 2026 (Sources section). Sniptide facts from docs.sniptide.com. The Discord example is Dino's own habit, from the project thread.
+Evidence and sources: first-party READMEs and docs, last verified 9 November 2026, and dpaste, GitLab Snippets, ctxt.io and ShareNotes on 30 November 2026 (Sources section). Sniptide facts from docs.sniptide.com. The Discord example is Dino's own habit, from the project thread.
 Opening move: problem
 Main sections: why people switch, best for, comparison, what "private" means, best fit per tool, everything Sniptide does, moving over, first step
 Running example: a three-file Express health check with fake values
@@ -47,10 +47,11 @@ That's the real reason most developers go looking for a Pastebin alternative. Pa
 These picks are my recommendations, and the comparison table below sticks to documented facts.
 
 - **A secret the server can't read:** PrivateBin or Sniptide
-- **Snippets you keep in Git:** Gist, or Opengist to self-host
+- **Snippets you keep in Git:** Gist, GitLab Snippets if your code already lives on GitLab, or Opengist to self-host
 - **The smallest self-hosted pastebin:** MicroBin
 - **A screenshot or file without an account:** Pastes.io
-- **A quick public text link:** Hastebin or Pastebin
+- **A quick public text link:** Hastebin, Pastebin or dpaste
+- **A short-lived link your agent shares:** ctxt.io or ShareNotes
 - **A library for you and your agents:** [Sniptide](/blog/introducing-sniptide)
 
 ## How we compared them
@@ -89,7 +90,7 @@ APP_NAME=health-demo
 </Tab>
 </Tabs>
 
-For each tool I asked whether it can **save** all three files together, **share** them with the right people, keep the **old version** when a file changes, and get the files **back** later, from the browser, a terminal or an agent. The answers come from each project's README or documentation, last verified on 9 November 2026. I haven't run the task by hand in every product yet, so the table reports what each tool documents. The Pastebin column's sharing rows were also checked by hand against its paste form on 15 November 2026. Sniptide publishes this comparison, so weigh the Sniptide column with that in mind.
+For each tool I asked whether it can **save** all three files together, **share** them with the right people, keep the **old version** when a file changes, and get the files **back** later, from the browser, a terminal or an agent. The answers come from each project's README or documentation, last verified on 9 November 2026, and on 30 November 2026 for dpaste, GitLab Snippets, ctxt.io and ShareNotes. I haven't run the task by hand in every product yet, so the table reports what each tool documents. The Pastebin column's sharing rows were also checked by hand against its paste form on 15 November 2026. Sniptide publishes this comparison, so weigh the Sniptide column with that in mind.
 
 This is a three-file save, revise and retrieve task, so it says nothing about security audits, scale or enterprise needs such as SSO.
 
@@ -97,50 +98,50 @@ This is a three-file save, revise and retrieve task, so it says nothing about se
 
 ## The comparison
 
-<Comparison highlight={1} caption="From each tool's docs, updated 25 November 2026. A dash means no, and a question mark means the docs don't say.">
+<Comparison highlight={1} caption="From each tool's docs, updated 30 November 2026. A dash means no, and a question mark means the docs don't say.">
 
-| | Sniptide | PrivateBin | Opengist | MicroBin | GitHub Gist | Pastebin | Hastebin | Pastes.io |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Sharing** | | | | | | | | |
-| Paste without an account | – | ✓ | – | ✓ | – | ✓ | ✓ | ✓ |
-| Several files per paste | Up to 10 | ~Off by default | ✓ | ✓ | ✓ | – | – | ~One text plus files |
-| Images and file uploads | – | ~Off by default | – | ✓ | – | – | – | ✓ |
-| Screen capture and recording | – | – | – | – | – | – | – | ✓ |
-| Custom link | ✓ | – | ✓ | – | – | – | – | – |
-| Password per paste | ✓ | ✓ | – | ✓ | – | ✓ | – | ~Pro |
-| Expiry | ✓ | ✓ | ✓ | ✓ | – | ✓ | ~7 or 30 days | ~1 month on Free |
-| Burn after reading | ✓ | ✓ | – | ✓ | – | ✓ | – | ~Pro |
-| Invite named people | View or edit | – | – | – | – | – | – | – |
-| Warns before you share a key | ✓ | – | – | – | – | – | – | – |
-| Encrypted in the browser | Opt-in per paste | ✓ | – | ~Optional mode | – | – | – | ? |
-| **Posting it** | | | | | | | | |
-| Code preview in link unfurls | ✓ | – | ~Text preview | – | – | – | ? | ? |
-| Post to Slack or Discord | ✓ | – | – | – | – | – | – | – |
-| Embed on a page | ✓ | – | ✓ | – | ✓ | ✓ | – | – |
-| Print or save as PDF | ✓ | – | – | – | – | ✓ | – | – |
-| **Finding it again** | | | | | | | | |
-| Revision history | Compare and restore | – | ✓ | – | ✓ | – | – | – |
-| Collections | ✓ | – | ~Topics | – | – | ~Folders | – | ~Folders (Pro) |
-| Stars | ✓ | – | ✓ | – | ✓ | – | – | – |
-| Search your snippets | ✓ | – | ✓ | – | ✓ | ? | – | ~Titles on Free |
-| Trash with restore | 30 days | – | – | – | – | – | – | – |
-| View analytics | Views, copies, referrers | – | – | – | – | ~View count | – | ~View count |
-| **Agents and developers** | | | | | | | | |
-| MCP server | First-party | – | ~Community | – | First-party | – | – | First-party |
-| Install a collection as an agent skill | ✓ | – | – | – | – | – | – | – |
-| Markdown for agents | ✓ | – | – | – | – | – | – | – |
-| Sync .env files | ✓ | – | – | – | – | – | – | – |
-| CLI or API | CLI, SDKs, API | ~Community CLIs | REST API, OpenAPI | – | gh, API | API | API | CLI, API |
-| Browser extension | Chrome | – | – | – | – | ~Community | – | Chrome, Edge |
-| Editor extension | VS Code | – | – | – | ~Community | ~Community | – | – |
-| Raycast extension | ~Beta | ~Community | – | – | ~Community | ~Community | – | – |
-| Raw file links | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ~Pro |
-| Git clone and push | – | – | ✓ | – | ✓ | – | – | – |
-| **Hosting** | | | | | | | | |
-| Hosted service | ✓ | ~Third-party instances | – | – | ✓ | ✓ | ✓ | ✓ |
-| No ads | ✓ | ✓ | ✓ | ✓ | ✓ | ~Pro only | ✓ | ~Pro only |
-| Self-host | One command | ✓ | ✓ | ✓ | – | – | ~Community fork | – |
-| Open source | AGPL-3.0 | zlib | AGPL-3.0 | BSD-3-Clause | – | – | ~MIT fork | ~CLI only |
+| | Sniptide | PrivateBin | Opengist | MicroBin | dpaste | GitHub Gist | GitLab Snippets | Pastebin | Hastebin | Pastes.io | ctxt.io | ShareNotes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Sharing** | | | | | | | | | | | | |
+| Paste without an account | – | ✓ | – | ✓ | ✓ | – | – | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Several files per paste | Up to 10 | ~Off by default | ✓ | ✓ | – | ✓ | Up to 10 | – | – | ~One text plus files | – | – |
+| Images and file uploads | – | ~Off by default | – | ✓ | – | – | – | – | – | ✓ | ~Pasted images | – |
+| Screen capture and recording | – | – | – | – | – | – | – | – | – | ✓ | – | – |
+| Custom link | ✓ | – | ✓ | – | – | – | – | – | – | – | ~Pro | ~API only |
+| Password per paste | ✓ | ✓ | – | ✓ | – | – | – | ✓ | – | ~Pro | ~Pro | ~PIN |
+| Expiry | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ~7 or 30 days | ~1 month on Free | ~1 day on Free | ✓ |
+| Burn after reading | ✓ | ✓ | – | ✓ | ✓ | – | – | ✓ | – | ~Pro | – | ✓ |
+| Invite named people | View or edit | – | – | – | – | – | ~Project members | – | – | – | – | – |
+| Warns before you share a key | ✓ | – | – | – | – | – | – | – | – | – | – | – |
+| Encrypted in the browser | Opt-in per paste | ✓ | – | ~Optional mode | – | – | – | – | – | ? | – | – |
+| **Posting it** | | | | | | | | | | | | |
+| Code preview in link unfurls | ✓ | – | ~Text preview | – | ? | – | ? | – | ? | ? | ? | ? |
+| Post to Slack or Discord | ✓ | – | – | – | – | – | – | – | – | – | – | – |
+| Embed on a page | ✓ | – | ✓ | – | ~Slim view in an iframe | ✓ | ✓ | ✓ | – | – | – | – |
+| Print or save as PDF | ✓ | – | – | – | – | – | – | ✓ | – | – | – | – |
+| **Finding it again** | | | | | | | | | | | | |
+| Revision history | Compare and restore | – | ✓ | – | ~Diff against the parent | ✓ | ~Git commits, not in the UI | – | – | – | – | – |
+| Collections | ✓ | – | ~Topics | – | – | – | – | ~Folders | – | ~Folders (Pro) | – | – |
+| Stars | ✓ | – | ✓ | – | – | ✓ | – | – | – | – | – | – |
+| Search your snippets | ✓ | – | ✓ | – | – | ✓ | – | ? | – | ~Titles on Free | – | – |
+| Trash with restore | 30 days | – | – | – | – | – | – | – | – | – | – | – |
+| View analytics | Views, copies, referrers | – | – | – | – | – | – | ~View count | – | ~View count | ? | ~Open count |
+| **Agents and developers** | | | | | | | | | | | | |
+| MCP server | First-party | – | ~Community | – | – | First-party | – | – | – | First-party | First-party | First-party |
+| Install a collection as an agent skill | ✓ | – | – | – | – | – | – | – | – | – | – | – |
+| Markdown for agents | ✓ | – | – | – | – | – | – | – | – | – | ✓ | – |
+| Sync .env files | ✓ | – | – | – | – | – | – | – | – | – | – | – |
+| CLI or API | CLI, SDKs, API | ~Community CLIs | REST API, OpenAPI | – | API | gh, API | glab, API | API | API | CLI, API | ~MCP, read-only JSON | API |
+| Browser extension | Chrome | – | – | – | – | – | – | ~Community | – | Chrome, Edge | Chrome, Firefox | – |
+| Editor extension | VS Code | – | – | – | ~Community | ~Community | VS Code | ~Community | – | – | – | – |
+| Raycast extension | ~Beta | ~Community | – | – | – | ~Community | – | ~Community | – | – | – | – |
+| Raw file links | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~Pro | ✓ | ✓ |
+| Git clone and push | – | – | ✓ | – | – | ✓ | ✓ | – | – | – | – | – |
+| **Hosting** | | | | | | | | | | | | |
+| Hosted service | ✓ | ~Third-party instances | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| No ads | ✓ | ✓ | ✓ | ✓ | ~Self-host only | ✓ | ✓ | ~Pro only | ✓ | ~Pro only | ~Terms allow ads | ✓ |
+| Self-host | One command | ✓ | ✓ | ✓ | ✓ | – | ✓ | – | ~Community fork | – | – | – |
+| Open source | AGPL-3.0 | zlib | AGPL-3.0 | BSD-3-Clause | MIT | – | ~MIT core | – | ~MIT fork | ~CLI only | ~Client plugins only | – |
 
 </Comparison>
 
@@ -165,7 +166,7 @@ The word covers three different guarantees, and mixing them up is how secrets le
 
 ## When each tool is the better choice
 
-**Sniptide** fits when you'll need the code again. Multi-file pastes with passwords, expiry and invites cover the handoff, while collections, search and revisions keep it findable months later. Gist and Pastes.io also have first-party MCP servers, and Opengist has a community one. Among the tools compared, Sniptide is the only one whose own MCP server also runs on your own server. For a secret, an end-to-end encrypted paste keeps the content away from the server, though only in the web app and without editing. Nobody who opens a Sniptide link sees ads. The trade-off is an account: Sniptide has no anonymous pastes, and it holds code and text, not screenshots or files.
+**Sniptide** fits when you'll need the code again. Multi-file pastes with passwords, expiry and invites cover the handoff, while collections, search and revisions keep it findable months later. Gist, Pastes.io, ctxt.io and ShareNotes also have first-party MCP servers, and Opengist has a community one. Among the tools compared, Sniptide is the only one whose own MCP server also runs on your own server. For a secret, an end-to-end encrypted paste keeps the content away from the server, though only in the web app and without editing. Nobody who opens a Sniptide link sees ads. The trade-off is an account: Sniptide has no anonymous pastes, and it holds code and text, not screenshots or files.
 
 **PrivateBin** fits when the person running the server shouldn't be able to read the paste and you don't want an account. Every paste is encrypted and the server holds only ciphertext, so there is nothing to search and no place to collect your pastes. It suits a one-time handoff.
 
@@ -178,6 +179,14 @@ The word covers three different guarantees, and mixing them up is how secrets le
 **Pastes.io** is the better pick when the problem is visual. It captures and annotates a screenshot or records your screen, attaches files and needs no account, and it has a CLI and a first-party MCP server. Passwords, burn after reading, raw links and longer expiry need the Pro plan, a paste holds one text body rather than several files, and it only runs as a hosted service.
 
 **Hastebin** is a blank page that turns text into a link, with no account and no options. Toptal runs it now, pastes expire after 7 days, or 30 when the API is used with a token, and there are no passwords or private pastes. The original haste-server repository is no longer on GitHub, so self-hosting means a community fork whose last npm release dates from 2022.
+
+**GitLab Snippets** is the Gist equivalent for teams already on GitLab. A snippet holds up to 10 files, clones and pushes over Git, embeds on a page when public, and works on GitLab.com or your own GitLab. A private project snippet is open to that project's members, which is the closest it comes to inviting people. It has no passwords, expiry or burn after reading, and revisions are Git commits that the web interface doesn't show.
+
+**dpaste** is a small open-source Django pastebin that runs dpaste.org and installs like any Django project. Pastes need no account, expire from one hour to never, can be one-time and come back as raw text or a slim view to embed. It holds one text per paste, has no passwords, and dpaste.org shows a sponsor banner that a self-hosted copy leaves out.
+
+**ctxt.io**, which calls itself Context, is built for the moment an agent needs to hand someone a link. Its hosted MCP server needs no account or key, every paste also reads as Markdown or JSON, and browser extensions capture text and images from a page. Free links last a day at most. The $1 Pro upgrade is paid per paste and adds 30 days, a custom name and a password. Its terms allow ads on pastes, and the service itself isn't open source.
+
+**ShareNotes** is a no-account notepad with a free remote MCP server and a REST API. A note can carry a 4 to 6 digit PIN, expire after up to 30 days or burn after the first read, and it shows how often it was opened. Its own privacy page says notes are not end-to-end encrypted and asks you not to store keys there. There is one text body per note and no library, search or self-hosting.
 
 **Pastebin.com** is still the fastest route for a short, public, single-file paste. It stops fitting once you need several files, your own server or real control over who reads it.
 
@@ -256,5 +265,9 @@ Last verified on 9 November 2026, and Sniptide's encrypted pastes on 12 November
 - Extensions, checked 15 November 2026: [Pastebin tools page](https://pastebin.com/tools), [Pastes.io extensions](https://pastes.io/), Raycast Store pages for [PrivateBin](https://www.raycast.com/sedlacek-martin/privatebin), [GitHub Gist](https://www.raycast.com/koinzhang/github-gist) and [Pastebin](https://www.raycast.com/vimtor/pastebin), [GistPad](https://github.com/lostintangent/gistpad) for VS Code, Sniptide's [VS Code Marketplace listing](https://marketplace.visualstudio.com/items?itemName=sniptide.sniptide-vscode), and Sniptide's [browser](https://docs.sniptide.com/browser-extension), [VS Code](https://docs.sniptide.com/vscode-extension) and [Raycast](https://docs.sniptide.com/raycast-extension) docs
 - Pastebin: [new paste form](https://pastebin.com/), [FAQ with folders, limits and paste sizes](https://pastebin.com/faq) (checked by hand on 15 November), [Pro limits](https://pastebin.com/pro)
 - Hastebin: [API documentation and retention](https://www.toptal.com/developers/hastebin/documentation), [haste-server community fork](https://github.com/jirutka/haste-server)
-- No ads, checked 25 November 2026: [Pastebin Pro](https://pastebin.com/pro) says Pro members never see ads, [Pastes.io's plan comparison](https://pastes.io/pricing) shows ads on the Free plan,, the self-hosted tools ship without ads, and [Gist](https://gist.github.com/) and [Hastebin](https://www.toptal.com/developers/hastebin) showed none when checked by hand. Sniptide has no ads, as its [vision](/vision) says.
+- No ads, checked 25 November 2026: [Pastebin Pro](https://pastebin.com/pro) says Pro members never see ads, [Pastes.io's plan comparison](https://pastes.io/pricing) shows ads on the Free plan, the self-hosted tools ship without ads, and [Gist](https://gist.github.com/) and [Hastebin](https://www.toptal.com/developers/hastebin) showed none when checked by hand. Sniptide has no ads, as its [vision](/vision) says.
 - Pastes.io: [plan comparison](https://pastes.io/pricing), [API documentation](https://pastes.io/docs), [MCP server](https://pastes.io/docs/mcp)
+- dpaste, checked 30 November 2026: [README](https://github.com/DarrenOfficial/dpaste), [settings with one-time snippets and raw mode](https://docs.dpaste.org/settings/), [API and community editor plugins](https://docs.dpaste.org/api/), [changelog with the slim view and replies](https://docs.dpaste.org/changelog/), [dpaste.org](https://dpaste.org/), which showed an EthicalAds sponsor banner when checked by hand
+- GitLab Snippets, checked 30 November 2026: [snippets documentation](https://docs.gitlab.com/user/snippets), [snippets API](https://docs.gitlab.com/api/snippets), [project snippets API](https://docs.gitlab.com/api/project_snippets), [GitLab MCP server toolsets](https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/), [licensing](https://docs.gitlab.com/development/licensing/). GitLab.com showed no ads when checked by hand
+- ctxt.io, checked 30 November 2026: [home page](https://ctxt.io/), [FAQ with Pro, passwords and Markdown twins](https://ctxt.io/faq), [MCP documentation](https://ctxt.io/mcp/docs), [terms of service](https://ctxt.io/tos)
+- ShareNotes, checked 30 November 2026: [home page and FAQ](https://sharenotes.dev/), [MCP server](https://sharenotes.dev/mcp/), [REST API](https://sharenotes.dev/for-developers/), [privacy page](https://sharenotes.dev/privacy/)
