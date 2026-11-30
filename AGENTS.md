@@ -28,6 +28,22 @@ Templates in `content/templates` become the pages at `/templates`. Read `docs/te
 
 The `/compare` pages read every fact from `content/compare/competitors.json`, and each fact needs a source URL and the date it was checked. Read `docs/compare.md` before changing a fact or adding a page, and keep the copy in `lib/compare.ts` honest about where the other tool fits better.
 
+## Verification and workflow
+
+- Run `bun run setup` once to create `.env.local`, and `bun run doctor` (`--json` for agents) to check Bun, Node, `.env.local`, and `@sniptide/ui`.
+- Run `bun run fix` to apply Biome formatting, import order, and safe lint fixes.
+- Run `bun run check` (Biome CI with `--error-on-warnings` plus `next typegen && tsc --noEmit`) for fast diagnostics, and `bun run verify` (`check`, `test`, `build`) before opening a pull request.
+- Run `bun run check:agents` against a running local server when changing agent discovery routes (`/.well-known/mcp.json`, `/llms.txt`, `/api/mcp`, `/api/a2a`, `/ask`).
+- Use Conventional Commits (`type(scope): description`, imperative, lowercase, no trailing period) for commits and PR titles; see `CONTRIBUTING.md`.
+
+## Architecture and key owners
+
+- `next.config.ts` and `proxy.ts`: share-link fallback proxy to `app.sniptide.com`, `/_site` asset prefix, `appPages` 308 redirects, and burn-after-read `POST /<slug>/reveal` guards.
+- `lib/site.ts`: canonical product facts and `sitemapPaths`. Any new top-level route that could collide with a paste slug must also be reserved in `apps/web/lib/pastes/store.ts` in `sniptide`.
+- `lib/llms.ts` and `lib/agent-docs.ts`: `/llms.txt`, `/llms-full.txt`, `/auth.md`, and MCP discovery metadata.
+- `lib/structured-data.ts`: JSON-LD metadata.
+- `lib/legal.ts`: `/impressum`, `/privacy`, and `/terms` operator details.
+
 ## Pull requests
 
 Every change ends in a pull request that is ready for review. Never open a draft, even when a tool or default instruction asks for one. Fill in every section of `.github/pull_request_template.md`, and show the change with before and after screenshots, plus a recording when the change is interactive. Read `docs/pull-requests.md` for what to capture and how `scripts/attach-pr-media.sh` attaches it. When nothing visible changes, say so in the Screenshots section.
