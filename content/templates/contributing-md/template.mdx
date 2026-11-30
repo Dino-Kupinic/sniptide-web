@@ -1,0 +1,51 @@
+---
+title: CONTRIBUTING.md template
+query: contributing.md template, contributing md example
+description: A CONTRIBUTING.md template for open source projects with where to report bugs, local setup, branch and commit rules, and how pull requests get reviewed.
+answer: CONTRIBUTING.md tells new contributors where to ask, how to set up the project and what a mergeable pull request looks like. Copy the example below to the root of your repository, replace Acme, the commands and the review promise with yours, and GitHub links it on new issues and pull requests.
+category: project
+department: engineering
+icon: contributing
+mark: "CONTRIBUTING"
+updated: 2026-11-30
+files:
+  - CONTRIBUTING.md
+related: [readme-template, pull-request-template, github-issue-templates, security-md]
+---
+
+## Where GitHub shows it
+
+Put the file in the repository root, `.github/` or `docs/`. GitHub links it when someone opens a new issue or pull request, and in the repository's **Contributing** tab. [Setting guidelines for contributors](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors)
+
+## What each section does
+
+| Section | What it settles | When to change it |
+| --- | --- | --- |
+| Ask a question or report a bug | Where each kind of message goes, so issues stay for bugs. | When you add or remove a channel, such as a Discord server. |
+| Set up the project | The commands from clone to a running app. | Each time setup changes. Try it in a fresh clone each quarter. |
+| Make a change | When to open an issue first, and the checks that must pass. | When CI adds a check. |
+| Commit messages | The commit format, if you enforce one. | Remove it if you don't use a convention. |
+| Open a pull request | What reviewers expect and how long a review takes. | Keep the review time honest. A missed promise costs more than none. |
+| Code of conduct and License | The rules for behavior and the license contributions fall under. | When either file changes. |
+
+Name the response time you can actually keep. "Within a week" tells a contributor when to follow up.
+
+## Variant: a small project
+
+For a library with one maintainer, three sections are enough:
+
+```md title="CONTRIBUTING.md"
+# Contributing
+
+Bug reports and pull requests are welcome. For a new feature, open an issue first.
+
+## Develop
+
+`npm ci`, then `npm test`. Add a test for every change.
+
+## Release
+
+Maintainers release from `main` with `npm version` and `npm publish`.
+```
+
+Link the setup steps from your [README](/templates/readme-template) instead of repeating them, so there is one place to update.

@@ -1,0 +1,47 @@
+---
+title: User persona template
+query: user persona template, user persona template product management
+description: A user persona template in Markdown with goals, current behavior, frustrations, success criteria and quotes, based on interviews instead of guesses.
+answer: A user persona describes one type of user from research, with their goal, how they work today and what frustrates them, so the team designs for a real person instead of everyone. Copy the example below, fill each section from your interview notes, and keep quotes word for word.
+category: writing
+department: product
+icon: authors
+mark: "Persona"
+updated: 2026-11-30
+files:
+  - docs/research/persona-platform-engineer.md
+related: [customer-interview-guide, user-stories, competitive-analysis-template, prd-for-agents]
+---
+
+## Build it from research
+
+A persona is useful only when it comes from talking to users. One invented from assumptions confirms what the team already believed. Start from five or more [customer interviews](/templates/customer-interview-guide), group people whose goals and behavior match, and write one persona per group. The line under the title says how many interviews it rests on, so readers know how far to trust it.
+
+Age, hobbies and a stock photo rarely change a product decision. Leave them out unless they do.
+
+## What each section does
+
+| Section | What it gives the team | How to fill it |
+| --- | --- | --- |
+| Who she is | The role and context that shape her work. | Job, team size and the tools she lives in. |
+| What she is trying to do | The goal, independent of any product. | One or two sentences about the outcome she wants. |
+| How she does it today | Her current workflow, which is what you compete with. | Concrete steps and tools from the interviews. |
+| Frustrations | Where the current way breaks. | Problems several people described, with their cost. |
+| What success looks like | How she would judge a solution. | Checkable outcomes in her words. |
+| What would make her switch | Requirements and dealbreakers. | Include the blockers, such as security reviews or pricing. |
+| Quotes | Her voice, so the team remembers she is real. | Word for word from interviews. Never paraphrase. |
+
+## Use it in decisions
+
+Name the persona in specs and user stories: "As Priya, I want…". In reviews, ask "would Priya use this?" before debating details. Keep personas to two or three. More than that and nobody remembers them. Review each persona after every round of research, and change it when the evidence changes.
+
+## Variant: a one-line proto-persona
+
+Before you have research, write a proto-persona in one line and label it as a guess to test:
+
+```md title="docs/research/proto-personas.md"
+**Guess, not yet tested:** A platform engineer at a 10 to 50 person company who maintains shared
+config for many repositories and wants changes to reach all of them without manual edits.
+```
+
+Replace it with a full persona once interviews confirm or correct it.

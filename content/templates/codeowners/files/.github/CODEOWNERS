@@ -1,0 +1,25 @@
+# Each line is a file pattern followed by one or more owners.
+# The last matching pattern takes precedence, so general rules go first.
+
+# Default owners for everything in the repository.
+*                       @acme/maintainers
+
+# Application code
+/apps/web/              @acme/frontend
+/apps/api/              @acme/backend
+/packages/ui/           @acme/design-system
+
+# Database migrations need a backend review on top of the default.
+/apps/api/migrations/   @acme/backend @acme/database
+
+# Infrastructure and CI
+/infra/                 @acme/platform
+/.github/workflows/     @acme/platform
+Dockerfile              @acme/platform
+
+# Documentation
+/docs/                  @acme/docs
+*.md                    @acme/docs
+
+# Ownership rules change only with a maintainer's review.
+/.github/CODEOWNERS     @acme/maintainers

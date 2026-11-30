@@ -1,0 +1,55 @@
+---
+title: Competitive analysis template
+query: competitive analysis template, competitor analysis template
+description: A competitive analysis template in Markdown with a summary, competitor list, feature table, strengths and weaknesses, the opening, risks and dated sources.
+answer: A competitive analysis compares the options your customers already use, including doing nothing, to find where they fall short and where your product fits. Copy the example below, replace the competitors and rows with your market, and link a dated source for every fact.
+category: writing
+department: product
+icon: diff
+mark: "Competitors"
+updated: 2026-11-30
+files:
+  - docs/research/competitive-analysis.md
+related: [customer-interview-guide, user-persona-template, prd-for-agents, launch-announcement]
+---
+
+## Compare what customers actually use
+
+Your real competitors are what people use today, which you learn in [customer interviews](/templates/customer-interview-guide). That often includes free tools, spreadsheets and doing it by hand, not only companies that look like yours. The example compares a free GitHub feature, a wiki and paste sites alongside a dedicated product, because that is where the interviews said the work happens.
+
+## What each section does
+
+| Section | What it answers | How to write it |
+| --- | --- | --- |
+| Header | What question the analysis answers, who owns it and when it was checked. | One question. "Everything about our market" never finishes. |
+| Summary | The conclusion. | Three sentences a reader can act on without the tables. |
+| Who we compared | The options and who each one serves. | Four to six. Group the long tail into one row. |
+| Feature comparison | The capabilities your customers care about, side by side. | Rows come from interview pain points, not from your own feature list. |
+| Strengths and weaknesses | What each option does well, so you don't underestimate it. | Be fair. A one-sided table convinces nobody, including you. |
+| Opening | Where the options fall short for a specific group. | Name the group and what they need. |
+| Risks | What could close the opening. | What a competitor could ship, and how likely that is. |
+| Sources | Where each fact comes from and when it was checked. | A link and a date per fact. Prices and features change often. |
+
+## Keep it honest and current
+
+Check every fact on the competitor's own pricing page, documentation or changelog, and write down the date. Mark anything you couldn't confirm as unverified. Re-check the analysis every quarter or before it informs a big decision. A table that was true last year leads to the wrong call this year.
+
+If you publish comparisons on your website, keep the same discipline and say where another tool fits better. Readers trust a comparison that admits trade-offs.
+
+## Variant: a positioning grid
+
+To show the market on one screen, place the options on the two axes your customers care about most:
+
+```text title="Positioning grid"
+                 Built for teams
+                       |
+     Internal wiki     |     (opening)
+                       |
+ Generic ------------- + ------------- Built for code
+                       |
+     Pastebin sites    |     GitHub Gist
+                       |     Snippet manager A
+                 Built for individuals
+```
+
+Choose axes from interview evidence. Axes picked to put your product alone in a corner don't tell you anything.

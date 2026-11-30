@@ -1,0 +1,64 @@
+---
+title: GEMINI.md template
+query: GEMINI.md file, GEMINI.md example
+description: A GEMINI.md template for Gemini CLI with commands, layout and rules for a project, plus how imports, global context and AGENTS.md fit in.
+answer: GEMINI.md is the context file Gemini CLI loads at the start of every session, so the agent knows your commands, layout and rules. Save the example below as GEMINI.md at the root of your repository, replace the commands and rules with your own, and run /memory show to check what Gemini loaded.
+category: agents
+department: engineering
+icon: gemini-ai
+mark: "GEMINI.md"
+updated: 2026-11-30
+files:
+  - GEMINI.md
+related: [agents-md, claude-md, copilot-instructions, cursor-rules]
+---
+
+## How Gemini CLI loads it
+
+Gemini CLI combines every context file it finds and sends the result with each prompt. It reads them in this order:
+
+| Location | Scope |
+| --- | --- |
+| `~/.gemini/GEMINI.md` | Your own preferences, in every project. |
+| `GEMINI.md` in the project root and its parent folders | Rules for the whole repository. Commit it. |
+| `GEMINI.md` in a subfolder | Rules for that part of the codebase, such as `frontend/GEMINI.md`. |
+
+Start `gemini` in the repository and run `/memory show` to print the combined context. After you edit a file, run `/memory refresh` to reload it. [Gemini CLI repository](https://github.com/google-gemini/gemini-cli)
+
+## What each section does
+
+**The opening line** names the stack and package manager, so the agent doesn't reach for `pip` in a uv project.
+
+**Commands** lists the exact commands to install, run and check the project. The line after them asks the agent to run the checks itself and report failures.
+
+**Layout** says where each kind of code lives, so new code lands in the right module.
+
+**Rules** covers what the code can't show, such as where configuration comes from and which files never change. The last rule names the actions that need your approval.
+
+**`@docs/style.md`** imports another file into the context. Use imports to keep GEMINI.md short and to share one style guide between several files. Paths are relative to the file that imports them.
+
+## Variant: share AGENTS.md with other agents
+
+If your repository already has an [AGENTS.md](/templates/agents-md) for other coding agents, point Gemini CLI at it instead of keeping two copies. Add this to `.gemini/settings.json` in the project:
+
+```json title=".gemini/settings.json"
+{
+  "context": {
+    "fileName": ["AGENTS.md", "GEMINI.md"]
+  }
+}
+```
+
+Gemini CLI then loads both names in every folder it searches. Keep shared rules in AGENTS.md and put Gemini-specific notes in GEMINI.md.
+
+## Variant: a personal context file
+
+Put rules that are about you rather than the project in `~/.gemini/GEMINI.md`, so they follow you into every repository:
+
+```md title="~/.gemini/GEMINI.md"
+# Personal preferences
+
+- Explain a plan in a few bullet points before editing more than three files.
+- Use British English in comments and documentation.
+- Never run `git push`. I push myself.
+```

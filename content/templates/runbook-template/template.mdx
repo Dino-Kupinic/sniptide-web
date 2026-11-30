@@ -1,0 +1,50 @@
+---
+title: Runbook template
+query: runbook template, runbook template markdown
+description: A runbook template in Markdown for an on-call alert, with what it means, the first five minutes, diagnosis steps, fixes, verification and escalation.
+answer: A runbook tells the person on call exactly what to do when an alert fires, from the first check to the fix and when to escalate. Copy the example below into docs/runbooks, write one runbook per alert, and link it from the alert so it opens with the page.
+category: writing
+department: engineering
+icon: console
+mark: "Runbook"
+updated: 2026-11-30
+files:
+  - docs/runbooks/api-high-error-rate.md
+related: [postmortem-template, adr-template, docker-compose-postgres, design-doc-template]
+---
+
+## Write it for 3 a.m.
+
+The reader was just woken up and doesn't know this service well. Every step is a command to copy or a link to click, in the order to try them. Explanations stay short and come after the action. A runbook that says "investigate the database" leaves the reader where they started. "Open the database dashboard and check active connections" gets them moving.
+
+## What each section does
+
+| Section | What it settles | How to write it |
+| --- | --- | --- |
+| Header | Which alert and service this covers, who owns it and when it was last tested. | Copy the alert rule exactly, so a search for it finds this page. |
+| What the alert means | The impact on users. | Two sentences. The reader decides how urgent it is from this. |
+| First five minutes | Acknowledge, look, check the most common cause and communicate. | Numbered steps, four or five at most. |
+| Diagnose | Checks in order of likelihood, each pointing to a fix. | A table with the check, the exact command or link and where to go next. |
+| Fixes | The actions that resolve each cause. | Commands in code blocks, what success looks like and what the fix doesn't undo. |
+| Verify | When the incident is over. | A number and a time window, such as "under 0.5% for 15 minutes". |
+| Escalate | Who to call when nothing works. | A time limit and the next person or team. |
+
+## Keep it working
+
+Link the runbook from the alert itself, so the page carries the URL. Most alerting tools have a runbook or annotation field for this. Test each runbook every quarter by following it step by step in staging, and update `Last tested`. After each incident, add the step that would have helped to the runbook, and record the rest in a [postmortem](/templates/postmortem-template).
+
+Commands in the example use Kubernetes. Replace them with your platform's equivalents, such as `docker compose` or your host's CLI, and test that they work with on-call permissions.
+
+## Variant: a task runbook
+
+Not every runbook answers an alert. For a routine task, such as rotating a secret, use numbered steps with a check after each:
+
+```md title="docs/runbooks/rotate-database-password.md"
+# Runbook: Rotate the database password
+
+1. Create the new password: `openssl rand -base64 32`.
+2. Set it on the role: `ALTER ROLE app PASSWORD '<new password>';`
+3. Update `DATABASE_URL` in the secret store and redeploy the API.
+4. Check the API dashboard shows no connection errors for 10 minutes.
+5. Record the rotation date in the secrets inventory.
+```

@@ -1,0 +1,53 @@
+---
+title: Architecture decision record template
+query: adr template, architecture decision record template
+description: An architecture decision record (ADR) template in Markdown with status, context, decision, consequences and alternatives, shown on a real example.
+answer: An architecture decision record captures one significant technical decision, the context that forced it and its consequences, in a short file kept next to the code. Copy the example below into docs/adr, number it after your last record, and replace the context, decision and consequences with yours.
+category: specs
+department: engineering
+icon: architecture
+mark: "ADR"
+updated: 2026-11-30
+files:
+  - docs/adr/0007-use-postgres-for-background-jobs.md
+related: [design-doc-template, prd-for-agents, agents-md, runbook-template]
+---
+
+## When to write one
+
+Write an ADR when a decision is expensive to reverse or will confuse someone in a year: a database, a framework, an API style, a hosting choice or a security model. The record answers the question a new teammate asks first, "why is it built like this?", without finding the person who decided.
+
+One decision per file. Records are numbered and never deleted. When a decision changes, write a new record that supersedes the old one, and set the old one's status to `Superseded by` with a link. The history stays readable from start to finish.
+
+## What each section does
+
+| Section | What it settles | How to write it |
+| --- | --- | --- |
+| Title | The decision itself. | A short imperative phrase: "Use Postgres for background jobs", not "Job queue discussion". |
+| Status and metadata | Whether the decision holds, when it was made and by whom. | `Proposed`, `Accepted`, `Deprecated` or `Superseded by N`. Link the record it supersedes. |
+| Context | The forces at play: the problem, constraints and numbers. | Facts a reader can check, such as load, cost and incidents. Leave the decision out of this section. |
+| Decision | What you will do. | One paragraph, starting "We will". |
+| Consequences | What becomes easier, what becomes harder and what you will watch. | Include the bad consequences. A record without them reads as a sales pitch. |
+| Alternatives considered | Options you rejected and why. | One line each, so nobody proposes them again without new information. |
+
+This layout follows [Michael Nygard's original format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), with alternatives added because they are the part readers search for most.
+
+## Keep them with the code
+
+Store records in `docs/adr/` and change them through pull requests, so a decision gets the same review as code. Name each file with a four-digit number and the title in kebab-case. Link the record from the code it explains when the reason isn't obvious from the code, such as a comment above the queue setup.
+
+Coding agents read the folder too. A line in [AGENTS.md](/templates/agents-md) such as "Read `docs/adr/` before changing infrastructure" stops an agent from undoing a decision it doesn't know about.
+
+## Variant: a lightweight record
+
+For smaller decisions, a short form is enough:
+
+```md title="docs/adr/0008-use-zod-for-validation.md"
+# 8. Use Zod for request validation
+
+Accepted, 2026-11-30.
+
+We will validate every request body with Zod schemas in `lib/validation`, because the schemas also
+give us TypeScript types and we already use Zod in the frontend. Hand-written checks are removed as
+the routes are touched.
+```

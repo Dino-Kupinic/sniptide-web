@@ -1,0 +1,50 @@
+---
+title: copilot-instructions.md template
+query: copilot instructions md, copilot-instructions.md example
+description: A copilot-instructions.md example for GitHub Copilot with build commands, layout, code style and PR rules, plus a path-specific instructions file.
+answer: GitHub Copilot reads .github/copilot-instructions.md and adds it to every chat, agent and code review request in the repository. Copy the example below, replace the commands and rules with your own, and add files under .github/instructions for rules that apply only to some paths.
+category: agents
+department: engineering
+logo: github
+updated: 2026-11-30
+files:
+  - .github/copilot-instructions.md
+  - .github/instructions/tests.instructions.md
+related: [agents-md, claude-md, cursor-rules, gemini-md]
+---
+
+## Where Copilot reads it
+
+Commit the file at `.github/copilot-instructions.md` on your default branch. Copilot Chat in VS Code and other supported editors, the Copilot coding agent and Copilot code review all add it to their requests in this repository. Check which surfaces your editor version supports in [GitHub's custom instructions documentation](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions).
+
+To check that it loaded, ask Copilot Chat a question about the repository and open the references under the answer. `.github/copilot-instructions.md` appears in the list when Copilot used it.
+
+## What each section does
+
+| Section | What it gives Copilot | When to change it |
+| --- | --- | --- |
+| Opening paragraph | The stack in two sentences, so suggestions use the right framework and package manager. | When you change frameworks or package managers. |
+| Build and test | The exact commands to install, run and check the project. The agent runs them before it finishes. | When a script in `package.json` changes. |
+| Project layout | Where each kind of code lives. | When you add or move a top-level folder. |
+| Code style | Rules a linter can't enforce, such as when to use client components. | When a review comment repeats. Turn it into a rule here. |
+| Testing | Where tests go and what a good one checks. | When your test setup changes. |
+| Pull requests | What the coding agent's pull requests must include. | When your review process changes. |
+
+Keep each rule short and checkable. "Write clean code" changes nothing. "Validate every request body with the Zod schemas in `lib/validation`" changes the code Copilot writes.
+
+## Path-specific instructions
+
+Files in `.github/instructions/` that end in `.instructions.md` apply only to the paths in their `applyTo` frontmatter. The example applies to test files, so test rules stay out of requests about other code. `applyTo` takes glob patterns separated by commas.
+
+## Variant: one file for every agent
+
+Copilot also reads `AGENTS.md`. When your team uses several agents, keep the shared rules in an [AGENTS.md](/templates/agents-md) and leave only Copilot-specific notes in `copilot-instructions.md`:
+
+```md title=".github/copilot-instructions.md"
+# Copilot instructions
+
+Follow the project rules in `AGENTS.md` at the repository root.
+
+When you review a pull request, comment only on correctness, security and missing tests.
+Formatting is handled by the linter.
+```
