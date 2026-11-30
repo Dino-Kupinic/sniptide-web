@@ -26,17 +26,15 @@ app, and start the dev server on [localhost:3001](http://localhost:3001):
 
 ```bash
 bun install
-cp .env.example .env.local
+bun run setup    # creates .env.local from .env.example if missing
+bun run doctor   # checks Bun, Node, .env.local, and @sniptide/ui
 bun dev
 ```
 
-Run the same checks as CI before you push:
+Run the same checks as CI before you push (or `bun run fix` to format and sort imports):
 
 ```bash
-bunx biome ci .
-bun run typecheck
-bun run test
-bun run build
+bun run verify
 ```
 
 ## How it fits with the app
