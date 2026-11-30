@@ -43,8 +43,9 @@ deploy, with no further step.
    query: CLAUDE.md template        # the target query, for upkeep
    description: One sentence of 50 to 160 characters for search results and the directory.
    answer: Two sentences under the H1 that answer the query before the files.
-   category: agents                 # agents, deploy, project, specs, discovery or writing
-   department: engineering          # engineering, product or marketing
+   category: agents                 # agents, deploy, project, specs, discovery, writing, email,
+                                   # strategy, planning, research, hiring or meetings
+   department: engineering          # engineering, product, marketing, sales, people or operations
    logo: claude                     # claude, cursor, openai, github, docker or grok-bot
    # or, for a tool without a logo in public/logos:
    # icon: robots                     # an icon from public/templates/icons

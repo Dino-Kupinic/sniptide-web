@@ -66,17 +66,18 @@ export function TemplateIndex({ templates }: { templates: IndexTemplate[] }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        {/* On phones the tabs share the full width and drop their counts, so all four fit at 360px
-            without scrolling. */}
-        <div className="flex min-w-0">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        {/* Six departments don't fit beside the search field below lg, so the tabs scroll sideways
+            there and bleed into the page gutter to let the last tab scroll fully into view. Phones
+            also drop the counts. */}
+        <div className="-mx-5 flex min-w-0 overflow-x-auto px-5 [scrollbar-width:none] md:-mx-10 md:px-10 lg:mx-0 lg:overflow-visible lg:px-0">
           <RadioGroup
             aria-label="Department"
             value={department ?? "all"}
             onValueChange={(value) =>
               pick(isDepartment(value as string) ? (value as TemplateDepartment) : null)
             }
-            className="flex w-full gap-0.5 rounded-lg bg-muted p-[3px] md:w-auto"
+            className="flex w-max min-w-full shrink-0 gap-0.5 rounded-lg bg-muted p-[3px] lg:w-auto lg:min-w-0"
           >
             {(["all", ...departments] as const).map((key) => (
               <Radio.Root
@@ -92,7 +93,7 @@ export function TemplateIndex({ templates }: { templates: IndexTemplate[] }) {
             ))}
           </RadioGroup>
         </div>
-        <div className="relative md:w-72">
+        <div className="relative lg:w-72 lg:shrink-0">
           <SearchIcon
             aria-hidden="true"
             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"

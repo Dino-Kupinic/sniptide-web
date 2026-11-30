@@ -12,6 +12,7 @@ can size it.
 | `architecture.svg` | `architecture` |
 | `authors.svg` | `authors` |
 | `caddy.svg` | `caddy` |
+| `certificate.svg` | `certificate` |
 | `changelog.svg` | `changelog` |
 | `codeowners.svg` | `codeowners` |
 | `console.svg` | `console` |
@@ -19,15 +20,18 @@ can size it.
 | `dependabot.svg` | `dependabot` |
 | `diff.svg` | `diff` |
 | `document.svg` | `document` |
+| `email.svg` | `email` |
 | `font.svg` | `font` |
 | `gemini-ai.svg` | `gemini-ai` |
 | `lock.svg` | `lock` |
 | `log.svg` | `log` |
 | `nginx.svg` | `nginx` |
 | `readme.svg` | `readme` |
+| `roadmap.svg` | `roadmap` |
 | `robot.svg` | `robot` |
 | `robots.svg` | `robots` |
 | `rocket.svg` | `rocket` |
 | `search.svg` | `search` |
+| `table.svg` | `table` |
 | `todo.svg` | `todo` |
 | `tune.svg` | `tune` |

@@ -14,6 +14,7 @@ import {
   languageFor,
   matchesTemplateQuery,
   nameFromPath,
+  templateDepartments,
   templateEditorUrl,
   templateStructuredData,
 } from "@/lib/templates"
@@ -32,48 +33,78 @@ const params = (name: string) => ({ params: Promise.resolve({ name }) })
 describe("template content", () => {
   test("every template is published", () => {
     expect(templates.map((template) => template.name).sort()).toEqual([
+      "30-60-90-day-plan-template",
       "adr-template",
       "agents-md",
       "brand-voice-guide",
       "caddyfile-reverse-proxy",
+      "case-study-template",
       "claude-code-hooks",
       "claude-code-skill",
       "claude-code-subagent",
       "claude-md",
       "codeowners",
+      "cold-email-templates",
       "competitive-analysis-template",
       "content-brief-template",
+      "content-calendar-template",
       "contributing-md",
       "copilot-instructions",
+      "creative-brief-template",
       "cursor-rules",
       "customer-interview-guide",
+      "customer-journey-map-template",
       "dependabot-yml",
       "design-doc-template",
+      "discovery-call-script",
       "docker-compose-postgres",
       "docker-compose-redis",
+      "employee-onboarding-checklist",
       "env-example",
+      "follow-up-email-templates",
       "gemini-md",
       "github-actions-docker",
       "github-actions-node-ci",
       "github-issue-templates",
+      "go-to-market-plan-template",
       "grok-bot",
+      "interview-scorecard-template",
+      "job-description-template",
       "launch-announcement",
+      "lean-canvas-template",
       "llms-txt",
+      "marketing-plan-template",
       "mcp-json",
+      "meeting-agenda-template",
+      "newsletter-template",
       "nextjs-dockerfile",
       "nginx-reverse-proxy",
+      "okr-template",
+      "one-on-one-meeting-template",
+      "performance-review-template",
+      "positioning-statement-template",
       "postmortem-template",
       "prd-for-agents",
       "press-release-template",
+      "product-hunt-launch-checklist",
+      "product-market-fit-survey",
+      "product-one-pager-template",
+      "product-roadmap-template",
       "pull-request-template",
       "python-dockerfile",
+      "raci-chart-template",
       "readme-template",
       "release-notes",
       "robots-txt-ai-crawlers",
       "runbook-template",
+      "sales-battlecard-template",
+      "sales-proposal-template",
       "security-md",
+      "swot-analysis-template",
       "user-persona-template",
       "user-stories",
+      "weekly-status-report-template",
+      "welcome-email-template",
     ])
   })
 
@@ -118,8 +149,8 @@ describe("template content", () => {
   })
 
   test("every department has a template", () => {
-    const departments = new Set(templates.map((template) => template.department))
-    expect([...departments].sort()).toEqual(["engineering", "marketing", "product"])
+    const departments = new Set<string>(templates.map((template) => template.department))
+    expect([...departments].sort()).toEqual(Object.keys(templateDepartments).sort())
   })
 
   test("the sitemap lists the directory and every template", async () => {

@@ -11,6 +11,12 @@ export const templateCategories = {
   specs: "Specs",
   discovery: "Discovery",
   writing: "Writing",
+  email: "Email",
+  strategy: "Strategy",
+  planning: "Planning",
+  research: "Research",
+  hiring: "Hiring and onboarding",
+  meetings: "Meetings and reviews",
 } as const
 
 // Who the template is for. The directory filters by it, in this order.
@@ -18,6 +24,9 @@ export const templateDepartments = {
   engineering: "Engineering",
   product: "Product",
   marketing: "Marketing",
+  sales: "Sales",
+  people: "People",
+  operations: "Operations",
 } as const
 
 export type TemplateDepartment = keyof typeof templateDepartments
@@ -41,6 +50,7 @@ export const templateIcons = [
   "architecture",
   "authors",
   "caddy",
+  "certificate",
   "changelog",
   "codeowners",
   "console",
@@ -48,16 +58,19 @@ export const templateIcons = [
   "dependabot",
   "diff",
   "document",
+  "email",
   "font",
   "gemini-ai",
   "lock",
   "log",
   "nginx",
   "readme",
+  "roadmap",
   "robot",
   "robots",
   "rocket",
   "search",
+  "table",
   "todo",
   "tune",
 ] as const
