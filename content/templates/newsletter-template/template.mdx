@@ -1,0 +1,53 @@
+---
+title: Email newsletter template
+query: newsletter template, email newsletter template
+description: An email newsletter template with subject line, preview text, a lead story, short updates, a quote, one tip and the footer that email law requires.
+answer: A good newsletter leads with one story worth opening for, keeps everything else short, and asks the reader to do one thing. Copy the example below into your email tool, replace the stories with this month's news, and keep the footer with your address and unsubscribe link.
+category: email
+department: marketing
+icon: email
+mark: "Newsletter"
+updated: 2026-11-30
+files:
+  - newsletter.md
+related: [welcome-email-template, content-calendar-template, launch-announcement, brand-voice-guide]
+---
+
+## Write the subject line last
+
+Most readers decide from the subject line and the preview text, which inboxes show next to it. Write both after the content, name the lead story in the subject, and use the preview to add a detail the subject leaves out. Keep the subject under about 50 characters so phones don't cut it.
+
+## What each part does
+
+| Part | What it does | How to write it |
+| --- | --- | --- |
+| Subject and preview text | Gets the email opened. | Name the most useful thing inside. Avoid "Monthly update #12". |
+| Greeting | Makes it personal. | Use a merge field such as `{{first_name}}` with a fallback for people without one. |
+| Lead story | The reason this issue exists. | One change or idea, what it does for the reader and one button. |
+| Also new | Smaller updates. | One line each, bold first. Three to five lines at most. |
+| From our users | Proof from someone else. | A real quote you have permission to use. |
+| One tip | Something the reader can use today. | A shortcut or feature most people miss. |
+| Coming up | A reason to open the next issue. | One sentence, and invite replies. Replies help deliverability too. |
+| Footer | Why they get it and how to stop. | A preferences link, an unsubscribe link and your postal address. |
+
+The footer isn't optional. US CAN-SPAM rules require a working unsubscribe and a physical address, and GDPR in the EU requires consent for marketing email. Check the rules where your readers live.
+
+## Track what works
+
+The UTM parameters on the main link (`utm_source`, `utm_medium` and `utm_campaign`) show newsletter visits in your analytics. Use the same campaign value for every link in an issue. Compare clicks on the lead story across issues to learn which topics your readers want.
+
+## Variant: a plain-text newsletter
+
+A short email that looks like a personal note often gets more replies than a designed one. It works well for founders and small teams:
+
+```md title="newsletter.md"
+Subject: What we shipped in November
+
+Hi {{first_name}},
+
+Quick one this month. You can now schedule reports to arrive by email: open a report and choose
+Schedule. Reply and tell me what you'd like scheduled next.
+
+Alex
+Founder, Acme
+```

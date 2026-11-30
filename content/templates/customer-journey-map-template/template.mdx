@@ -1,0 +1,47 @@
+---
+title: Customer journey map template
+query: customer journey map template, customer journey map example
+description: A customer journey map template as a Markdown table with stages, actions, touchpoints, thoughts, feelings, pain points, opportunities and actions.
+answer: A customer journey map follows one type of customer through every stage of using your product, from first search to paying, and marks where they struggle. Copy the example below, fill each row from research rather than guesses, and turn the biggest pain points into owned actions.
+category: research
+department: product
+icon: roadmap
+mark: "Journey map"
+updated: 2026-11-30
+files:
+  - journey-map.md
+related: [user-persona-template, customer-interview-guide, product-market-fit-survey, user-stories]
+---
+
+## One persona, one scenario
+
+A journey map that tries to cover every customer ends up describing nobody. Pick one [persona](/templates/user-persona-template) and one scenario with a clear start and end, such as "from first search to paying". Make another map for another persona.
+
+## What each row does
+
+| Row | What it captures | Where it comes from |
+| --- | --- | --- |
+| Stages | The steps from start to finish, as the customer sees them. | Interviews. Use their words, not your funnel names. |
+| What she does | The actions in each stage. | Interviews and product analytics. |
+| Touchpoints | Where she meets you. | Pages, emails, the product and support. |
+| What she thinks | The question on her mind. | Quotes from interviews. |
+| How she feels | Her mood at each stage. | Interviews. A single word is enough. |
+| Pain points | What goes wrong. | Interviews, support tickets and drop-off in analytics. |
+| Opportunities | What you could change. | Your team, after reading the rows above. |
+
+The header lists the sources. A map without them is a guess that looks like research.
+
+## Find the moments that matter
+
+Most stages are fine. Look for the one or two where many customers stall or leave, and back each with numbers from analytics or support. The example's proxy login problem shows up in interviews, tickets and setup completion, which is what earns it first place. Turn each into an action with an owner and a measure, then revisit the map after the fixes ship.
+
+## Variant: a quick journey sketch
+
+In a workshop, start with one line per stage before building the full table:
+
+```md title="journey-map.md"
+Discover → searches, finds a comparison post (skeptical)
+Evaluate → checks self-hosting (cautious). Pain: docs hard to find
+Set up → CLI login fails behind proxy (frustrated). Pain: biggest drop-off
+First value → pulls a file into a project (pleased)
+```
