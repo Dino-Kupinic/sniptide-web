@@ -56,6 +56,8 @@ checks the app's `/api/health` and links nowhere.
   They are generated once at build time, and Next adds the tags to every page.
 - **Crawling.** `app/robots.ts` allows everything and links the sitemap, and `app/sitemap.ts` lists
   the paths in `sitemapPaths` (`lib/site.ts`). Add a page's path there when it ships.
+- **Previews.** Responses from `pr-<number>.sniptide.com` carry `X-Robots-Tag: noindex, nofollow,
+  noarchive`, matched by host in `next.config.ts`. Production has no such header.
 - **Files for agents.** The Markdown twins (`*.md`), `blog/feed.json`, `blog/rss.xml`,
   `manifest.json` and `install.sh` answer with `X-Robots-Tag: noindex`, so search engines list the
   HTML pages and leave these files out. They stay reachable and robots.txt still allows them.

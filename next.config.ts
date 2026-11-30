@@ -80,6 +80,14 @@ const nextConfig: NextConfig = {
         source,
         headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
       })),
+      // Per-pull-request previews (pr-<number>.sniptide.com) are for reviewers. Every response from
+      // one asks search engines to keep it out. The host is read per request, so the production
+      // image is unaffected.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "pr-.*" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
       // Files for agents and tools stay reachable, and search engines leave them out of results.
       // Their HTML pages are the ones to index.
       ...machineFiles.map((source) => ({
