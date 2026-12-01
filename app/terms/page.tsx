@@ -102,8 +102,8 @@ export default function Terms() {
       <p>
         If a paste infringes your copyright, send a notice as described on the{" "}
         <a href="/copyright">copyright page</a>. We remove or disable the paste, tell its owner and
-        let them send a counter-notice. We close the accounts of people who repeatedly infringe
-        copyright.
+        let them appeal as described under <a href="#reporting">Reporting a paste</a>. We close the
+        accounts of people who repeatedly infringe copyright.
       </p>
 
       <h2>Availability and changes to the service</h2>
