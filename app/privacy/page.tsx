@@ -134,12 +134,22 @@ export default function Privacy() {
         We do this to provide the service you asked for (Art. 6(1)(b) GDPR).
       </p>
       <p>
-        If you turn on email notifications, or ask for a password reset or an email confirmation, we
-        send the email through {emailProvider}.
+        If you turn on email notifications, or ask for a password reset or an email confirmation,{" "}
+        {emailProvider} sends the email for us.
       </p>
       <p>
         You can delete your account in the settings, which removes this data, your pastes and your
         secrets.
+      </p>
+
+      <h3>Product emails</h3>
+      <p>
+        If you turn them on in the notification settings, we email you product updates, surveys or
+        guides, which {emailProvider} delivers for us. We send only the kinds you chose, and only to
+        a confirmed email address, which {emailProvider} keeps on our mailing list while you are
+        subscribed. Every email has an unsubscribe link, and you can turn each kind off in the
+        settings at any time. Deleting your account removes your address from the list. The legal
+        basis is your consent (Art. 6(1)(a) GDPR and § 174 TKG 2021).
       </p>
 
       <h3>Your pastes</h3>
@@ -297,7 +307,10 @@ export default function Privacy() {
           address, and is based in {cdn.country}.
         </li>
         <li>PostHog processes the analytics events and error reports described above.</li>
-        <li>{emailProvider}, based in the United States, delivers the app&apos;s emails.</li>
+        <li>
+          {emailProvider}, based in the United States, delivers the app&apos;s emails and the
+          product emails you subscribe to.
+        </li>
         <li>Linear stores bug reports and feedback, and Anthropic answers support questions.</li>
         <li>
           OpenAI, based in the United States, screens the text of public and unlisted pastes, and

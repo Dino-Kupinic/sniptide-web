@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { LegalPage } from "@/components/legal-page"
 import { minimumAge, operator } from "@/lib/legal"
+import { app } from "@/lib/links"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
@@ -75,23 +76,26 @@ export default function Terms() {
       <h2 id="reporting">Reporting a paste</h2>
       <p>
         To report a paste you believe is illegal or breaks the{" "}
-        <a href="/acceptable-use">acceptable use policy</a>, write to{" "}
-        <a href={`mailto:${operator.email}`}>{operator.email}</a> with the link to the paste, why
-        you think it is illegal or breaks the policy, your name and email address, and a statement
-        that you are acting in good faith. For an encrypted paste, send the full link with its key
-        if you have it, because we cannot read the paste otherwise. We confirm that we received your
-        report and tell you what we decided. The same address is our point of contact for
-        authorities and for users under Articles 11 and 12 of the Digital Services Act, in English
-        and German.
+        <a href="/acceptable-use">acceptable use policy</a>, use the{" "}
+        <a href={app("/abuse")}>report form</a>, which every shared paste links to as Report abuse.
+        You can also write to <a href={`mailto:${operator.email}`}>{operator.email}</a> with the
+        link to the paste, why you think it is illegal or breaks the policy, your name and email
+        address, and a statement that you are acting in good faith. For an encrypted paste, send the
+        full link with its key if you have it, because we cannot read the paste otherwise. We
+        confirm that we received your report and tell you what we decided. The same address is our
+        point of contact for authorities and for users under Articles 11 and 12 of the Digital
+        Services Act, in English and German.
       </p>
       <p>
         When we restrict a paste or an account, we email the account&apos;s owner a statement of
         reasons. It says what we restricted and for how long, the facts behind the decision, whether
-        it followed a report, the rule or law it rests on, and how to contest it. We decide each
-        case ourselves and do not use automated detection or decisions. You can contest a decision
-        by replying to that email within six months, and we review it again with a person. You can
-        also take it to an out-of-court dispute settlement body certified under Article 21 of the
-        Digital Services Act, or to court.
+        it followed a report, the rule or law it rests on, and how to contest it. We screen public
+        and unlisted pastes automatically, and a strong match can hide a paste until a person
+        reviews it. A person makes every final decision, and the statement says when automated means
+        were involved. You can contest a decision within six months by replying to that email or by
+        choosing Appeal a moderation decision in the report form, and a person reviews it again. You
+        can also take it to an out-of-court dispute settlement body certified under Article 21 of
+        the Digital Services Act, or to court.
       </p>
 
       <h2 id="copyright">Copyright</h2>
@@ -106,8 +110,9 @@ export default function Terms() {
       <p>
         The service is free of charge and we run it with care, but we do not promise it will always
         be available or that nothing will be lost. Keep your own copy of anything you cannot do
-        without. The command line tool can export your pastes. We may change or end features, and if
-        we end the whole service we announce it in the app and on this page at least 30 days before.
+        without. You can download any paste from its page, and the command line tool can pull pastes
+        and whole collections. We may change or end features, and if we end the whole service we
+        announce it in the app and on this page at least 30 days before.
       </p>
 
       <h2>Ending your use</h2>
