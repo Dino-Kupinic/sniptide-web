@@ -32,6 +32,7 @@ services:
       BETTER_AUTH_SECRET: benchmark-secret-benchmark-secret-benchmark-secret
       BETTER_AUTH_URL: http://localhost:3000
       CLIENT_IP_SOURCE: x-forwarded-for
-      TRUSTED_PROXIES: private
+      # Docker's bridge networks, where the load generator connects from.
+      TRUSTED_PROXIES: 172.16.0.0/12
     ports:
       - "127.0.0.1:3000:3000"

@@ -1,5 +1,6 @@
-# PrivateBin's official image (nginx and PHP-FPM) with a configuration that differs from the
-# defaults only in reading the visitor address from X-Forwarded-For for its traffic limiter.
+# PrivateBin's official image (nginx and PHP-FPM). conf.php is PrivateBin's sample configuration,
+# which holds the defaults, with the traffic limiter reading the visitor address from
+# X-Forwarded-For.
 services:
   app:
     image: privatebin/nginx-fpm-alpine:latest

@@ -145,6 +145,9 @@ async function measure(adapter: Adapter, browser: Awaited<ReturnType<typeof laun
     browser: summarizePages(samples),
     browserSamples: samples,
   }
+  console.log(
+    `  create ${create.p50} ms, raw ${rawRead.p50} ms, raw load ${JSON.stringify(rawThroughput.statuses)}, page load ${JSON.stringify(pageThroughput.statuses)}, browser failures ${result.browser.failures} ${result.browser.errors.join("; ")}`,
+  )
   await composeDown(adapter.id)
   return result
 }
