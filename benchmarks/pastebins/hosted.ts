@@ -1,10 +1,10 @@
 import { mkdir, writeFile } from "node:fs/promises"
 import { join } from "node:path"
+import hosted from "./hosted.json"
 import { launch, type PageSample, samplePage } from "./lib/browser"
 import { timedFetch } from "./lib/http"
 import { median, summarize } from "./lib/stats"
 import { MARKER } from "./snippet"
-import hosted from "./hosted.json"
 
 // Loads each hosted service's pages from one machine, so they share a network path. The request
 // rate stays at what one person clicking around would cause: a few page loads and raw reads per
@@ -40,7 +40,11 @@ function summarizePages(samples: PageSample[]) {
   }
 }
 
-async function pages(browser: Awaited<ReturnType<typeof launch>>, url: string, marker: string | null) {
+async function pages(
+  browser: Awaited<ReturnType<typeof launch>>,
+  url: string,
+  marker: string | null,
+) {
   const samples: PageSample[] = []
   for (let i = 0; i < PAGE_SAMPLES; i++) {
     samples.push(await samplePage(browser, url, marker))

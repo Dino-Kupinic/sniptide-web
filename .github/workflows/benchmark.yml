@@ -61,16 +61,16 @@ jobs:
         env:
           ROUNDS: ${{ inputs.rounds || '3' }}
           ONLY: ${{ inputs.only }}
-        run: taskset -c "$BENCH_CLIENT_CPUS" bun run.ts --rounds "$ROUNDS" ${ONLY:+--only "$ONLY"} $QUICK
+        run: taskset -c "$BENCH_CLIENT_CPUS" bun run selfhost --rounds "$ROUNDS" ${ONLY:+--only "$ONLY"} $QUICK
 
       - name: Hosted services
         if: ${{ !cancelled() }}
-        run: taskset -c "$BENCH_CLIENT_CPUS" bun hosted.ts
+        run: taskset -c "$BENCH_CLIENT_CPUS" bun run hosted
 
       - name: Report
         if: ${{ !cancelled() }}
         run: |
-          bun report.ts
+          bun run report
           cat results/RESULTS.md >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4

@@ -32,7 +32,10 @@ export function privatebin(): Adapter {
       if (result.status !== 0 || !result.id) {
         throw new Error(`PrivateBin create refused: ${result.message ?? JSON.stringify(result)}`)
       }
-      return { rawUrl: `${base}/?pasteid=${result.id}`, pageUrl: `${base}/?${result.id}#${fragment}` }
+      return {
+        rawUrl: `${base}/?pasteid=${result.id}`,
+        pageUrl: `${base}/?${result.id}#${fragment}`,
+      }
     },
   }
 }

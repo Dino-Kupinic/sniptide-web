@@ -169,7 +169,9 @@ async function main() {
     if (id === "hastebin") await composeBuild(id)
     else await composePull(id)
   }
-  const imageInfo = Object.fromEntries(await Promise.all(ids.map(async (id) => [id, await images(id)])))
+  const imageInfo = Object.fromEntries(
+    await Promise.all(ids.map(async (id) => [id, await images(id)])),
+  )
 
   const browser = await launch()
   const runs: Record<string, unknown[]> = Object.fromEntries(ids.map((id) => [id, []]))
@@ -185,7 +187,7 @@ async function main() {
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error)
         console.error(`  ${adapter.name} failed: ${message}`)
-        ;(failures[id] ??= []).push(message)
+        failures[id] = [...(failures[id] ?? []), message]
         await $`docker compose -p bench-${id} logs --tail 80`.nothrow()
         await composeDown(id)
       }

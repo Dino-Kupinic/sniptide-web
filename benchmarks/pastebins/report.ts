@@ -56,7 +56,10 @@ if (selfhost) {
           ["Raw read, median (ms)", "rawRead.p50", 2],
           ["Raw read, p95 (ms)", "rawRead.p95", 2],
           ["Share page HTML, median (ms)", "pageHtml.p50", 1],
-          [`Raw reads per second at ${env.plan.concurrency} concurrent`, "rawThroughput.okPerSecond"],
+          [
+            `Raw reads per second at ${env.plan.concurrency} concurrent`,
+            "rawThroughput.okPerSecond",
+          ],
           [
             `Share pages per second at ${env.plan.concurrency} concurrent`,
             "pageThroughput.okPerSecond",
