@@ -61,8 +61,11 @@ Every tool runs with its defaults, with three exceptions that apply the same ide
   per-visitor limits.
 - Sniptide and MicroBin have their telemetry and update checks switched off, so the run makes no
   outbound calls.
-- Sniptide's API token is written straight into the database, because tokens are otherwise created
-  in the settings page. The token is a normal token in every other respect.
+- Sniptide's API tokens are written straight into the database, because tokens are otherwise
+  created in the settings page. They are normal tokens in every other respect.
+- Sniptide lets one account create 30 pastes an hour, so the runner creates its pastes from eight
+  accounts in turn, as several people would. The limit is still checked on every create. The other
+  tools have no per-account create limit.
 
 ### Caveats
 
