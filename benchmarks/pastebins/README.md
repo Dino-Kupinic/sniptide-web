@@ -4,8 +4,8 @@ This benchmark measures Sniptide against the tools on the `/compare` pages with 
 every tool. It has two parts, because five of the tools can be self-hosted and three exist only as
 hosted services.
 
-The latest results are in [results/RESULTS.md](results/RESULTS.md), and the raw numbers behind them
-are in `results/selfhost.json` and `results/hosted.json`.
+The latest results are in [results/RESULTS.md](results/RESULTS.md). Each workflow run uploads the raw
+numbers behind them, `selfhost.json` and `hosted.json`, as the `pastebin-benchmark` artifact.
 
 ## What runs
 
@@ -79,7 +79,9 @@ Every tool runs with its defaults, with three exceptions that apply the same ide
 - Sniptide and Opengist need an account to create a paste and the others do not, so their create
   path does more work, such as checking the session or token.
 - GitHub-hosted runners share hardware with other jobs. Three rounds and medians reduce, but do not
-  remove, that noise, so treat differences under about 10% as ties.
+  remove, that noise, so treat differences under about 10% as ties. Throughput can differ by a
+  factor of two between runs on different runners, so compare tools within one run, never across
+  runs.
 
 ## Hosted part
 
