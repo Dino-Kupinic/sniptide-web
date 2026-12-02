@@ -14,8 +14,16 @@ export async function composeBuild(service: string) {
   await $`docker ${compose(service)} build --quiet`.quiet()
 }
 
+// Registries drop connections now and then, so a pull gets three attempts before the run fails.
 export async function composePull(service: string) {
-  await $`docker ${compose(service)} pull --quiet --ignore-buildable`.quiet()
+  for (let attempt = 1; ; attempt++) {
+    const result = await $`docker ${compose(service)} pull --quiet --ignore-buildable`
+      .quiet()
+      .nothrow()
+    if (result.exitCode === 0) return
+    if (attempt === 3) throw new Error(`Pulling ${service} failed: ${result.stderr.toString()}`)
+    await Bun.sleep(attempt * 5000)
+  }
 }
 
 export async function composeUp(service: string) {
