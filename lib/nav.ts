@@ -37,6 +37,8 @@ export type NavItem = {
   icon: ComponentType<{ className?: string }>
   // Leaves Sniptide's own sites, so the row shows an arrow and opens in a new tab.
   external?: boolean
+  // Asks crawlers not to follow the link, for pages that only work with cookies.
+  nofollow?: boolean
 }
 
 export type NavGroup = { label: string; items: NavItem[] }
@@ -112,9 +114,10 @@ export const navMenus: NavMenu[] = [
             icon: ChartColumnIcon,
           },
           {
-            label: "Guest editor",
-            description: "Write a paste in the editor, with no account to create.",
-            href: links.newPaste,
+            label: "Live demo",
+            description: "Try the app as a guest, with no account to create.",
+            href: links.demo,
+            nofollow: true,
             icon: MonitorPlayIcon,
           },
         ],
@@ -328,3 +331,16 @@ export function menuItems(menu: NavMenu): NavItem[] {
 // Plain links that sit after the menus.
 // Docs lives on its own site, so it carries an arrow like the other links that leave this one.
 export const navLinks = [{ label: "Docs", href: links.docs }]
+
+// The target and rel of a menu link: external links open in a new tab, and nofollow links tell
+// crawlers to skip them.
+export function linkAttributes(item: Pick<NavItem, "external" | "nofollow">) {
+  const rel = [
+    ...(item.external ? ["noopener", "noreferrer"] : []),
+    ...(item.nofollow ? ["nofollow"] : []),
+  ].join(" ")
+  return {
+    ...(item.external ? { target: "_blank" } : {}),
+    ...(rel ? { rel } : {}),
+  }
+}

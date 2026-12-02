@@ -6,17 +6,20 @@ import { cn } from "@sniptide/ui/lib/utils"
 import { ArrowRightIcon, ArrowUpRightIcon, ChevronDownIcon } from "lucide-react"
 import type { CSSProperties, RefObject } from "react"
 import { CopyButton, FeatureVisual } from "@/components/nav-visuals"
-import { type NavFeature, type NavItem, type NavMenu, type NavStrip, navLinks } from "@/lib/nav"
+import {
+  linkAttributes,
+  type NavFeature,
+  type NavItem,
+  type NavMenu,
+  type NavStrip,
+  navLinks,
+} from "@/lib/nav"
 
 export const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2a26ec] dark:focus-visible:outline-[#8f8cff]"
 const navLink =
   "flex h-8 items-center rounded-md px-3 text-sm leading-5 font-medium text-[#4a4747] transition-colors hover:bg-[#f4f4f4] hover:text-[#0a0a0a] dark:text-[#b0b0b0] dark:hover:bg-[#1c1c1c] dark:hover:text-white"
 const muted = "text-[#6b6b6b] dark:text-[#a3a3a3]"
-
-function linkTarget(item: NavItem) {
-  return item.external ? { target: "_blank", rel: "noopener noreferrer" } : {}
-}
 
 function ExternalMark() {
   return (
@@ -37,7 +40,7 @@ function MenuRow({ item }: { item: NavItem }) {
     <NavigationMenu.Link
       href={item.href}
       closeOnClick
-      {...linkTarget(item)}
+      {...linkAttributes(item)}
       className="group/row flex items-center gap-3 rounded-md p-2 outline-none transition-colors hover:bg-[#f4f4f4] focus-visible:bg-[#f4f4f4] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#2a26ec] dark:hover:bg-[#1c1c1c] dark:focus-visible:bg-[#1c1c1c] dark:focus-visible:outline-[#8f8cff]"
     >
       <span
@@ -66,7 +69,7 @@ function FeatureCard({ feature, stars }: { feature: NavFeature; stars: string | 
     <NavigationMenu.Link
       href={feature.href}
       closeOnClick
-      {...linkTarget(feature)}
+      {...linkAttributes(feature)}
       className={cn(
         "group/feature flex h-full flex-col overflow-hidden rounded-lg border bg-white outline-none transition-colors hover:border-[#d0d0d0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a26ec] dark:bg-[#121111] dark:hover:border-[#3a3737] dark:focus-visible:outline-[#8f8cff]",
         hairline,
@@ -288,7 +291,7 @@ function MobileRow({ item }: { item: NavItem }) {
   return (
     <a
       href={item.href}
-      {...linkTarget(item)}
+      {...linkAttributes(item)}
       className={cn(
         "flex h-11 items-center gap-3 text-sm leading-5 text-[#0a0a0a] transition-colors active:text-[#6b6b6b] dark:text-white dark:active:text-[#a3a3a3]",
         focusRing,

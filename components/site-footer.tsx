@@ -6,7 +6,7 @@ import { ConsentSettingsButton } from "@/components/consent-banner"
 import { StatusBadge } from "@/components/status-badge"
 import { ThemeSwitch } from "@/components/theme-switch"
 import { legalLinks } from "@/lib/legal"
-import { menuItems, navMenus, sectionHref } from "@/lib/nav"
+import { linkAttributes, menuItems, navMenus, sectionHref } from "@/lib/nav"
 import { heroTitle, repoUrl, xUrl } from "@/lib/site"
 
 // The header's menus as columns, with each menu's featured link last, then the profiles.
@@ -83,7 +83,7 @@ export function SiteFooter({ sectionBase = "" }: { sectionBase?: string }) {
                     <li key={item.label}>
                       <a
                         href={sectionHref(item.href, sectionBase)}
-                        {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        {...linkAttributes(item)}
                         className="inline-flex items-center gap-1 text-sm leading-5 text-[#6b6b6b] transition-colors hover:text-[#0a0a0a] dark:text-[#a3a3a3] dark:hover:text-white"
                       >
                         {item.label}

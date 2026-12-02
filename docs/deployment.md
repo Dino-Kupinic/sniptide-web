@@ -37,7 +37,8 @@ last hop of `X-Forwarded-For`, which is what a single reverse proxy appends, so 
 needs nothing else. If the chosen header is missing, no address is forwarded.
 
 Build-time settings: `NEXT_PUBLIC_APP_URL`, where buttons, redirects and the proxy point, defaults
-to `https://app.sniptide.com`.
+to `https://app.sniptide.com`. `NEXT_PUBLIC_DEMO_URL`, where "Try the demo" points, defaults to
+`https://demo.sniptide.com/demo` (an app instance running with `DEMO_MODE=true`).
 `SHARE_PROXY_SECRET`, `CLIENT_IP_HEADER`, `GITHUB_TOKEN` and `STATUS_PAGE_URL` are read at runtime.
 `GITHUB_TOKEN` is optional and raises the GitHub rate limit for the changelog, described under
 [the changelog guide](changelog.md). `STATUS_PAGE_URL` is the public Better Stack status page,
