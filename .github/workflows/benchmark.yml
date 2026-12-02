@@ -35,7 +35,6 @@ jobs:
         working-directory: benchmarks/pastebins
     env:
       BENCH_REGION: GitHub-hosted runner (Azure, United States)
-      QUICK: --quick
     steps:
       - uses: actions/checkout@v4
 
@@ -61,7 +60,7 @@ jobs:
         env:
           ROUNDS: ${{ inputs.rounds || '3' }}
           ONLY: ${{ inputs.only }}
-        run: taskset -c "$BENCH_CLIENT_CPUS" bun run selfhost --rounds "$ROUNDS" ${ONLY:+--only "$ONLY"} $QUICK
+        run: taskset -c "$BENCH_CLIENT_CPUS" bun run selfhost --rounds "$ROUNDS" ${ONLY:+--only "$ONLY"}
 
       - name: Hosted services
         if: ${{ !cancelled() }}

@@ -74,7 +74,7 @@ if (selfhost) {
           ["Peak memory under load (MiB)", "pageThroughput.peakMemoryMiB"],
         ]),
         [
-          "Image size (MiB)",
+          "Image size, with any database (MiB)",
           ...tools.map(([, t]) =>
             fmt((t.images as Json[]).reduce((sum, image) => sum + image.sizeMiB, 0)),
           ),
