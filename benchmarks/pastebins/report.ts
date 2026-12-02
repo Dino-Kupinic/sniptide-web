@@ -116,7 +116,12 @@ if (hosted) {
     `Loaded from ${hosted.region} on ${hosted.date.slice(0, 10)}, ${entries[0]?.start.n ?? 5} cold loads per page.`,
     "",
   )
-  const page = (p: Json, key: string, digits = 0) => (p ? fmt(p[key], digits) : "no fixture")
+  // A page that answered with an error, such as a bot challenge, has no load time worth showing.
+  const page = (p: Json, key: string, digits = 0) => {
+    if (!p) return "no fixture"
+    const refused = (p.statuses as (number | null)[]).filter((s) => s === null || s >= 400)
+    return refused.length ? `refused (${refused.join(", ")})` : fmt(p[key], digits)
+  }
   lines.push(
     table(
       ["Measure", ...entries.map((e) => e.name)],
