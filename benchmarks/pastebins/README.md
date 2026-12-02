@@ -1,0 +1,106 @@
+# Pastebin benchmark
+
+This benchmark measures Sniptide against the tools on the `/compare` pages with one method for
+every tool. It has two parts, because five of the tools can be self-hosted and three exist only as
+hosted services.
+
+The latest results are in [results/RESULTS.md](results/RESULTS.md), and the raw numbers behind them
+are in `results/selfhost.json` and `results/hosted.json`.
+
+## What runs
+
+| Tool | Self-hosted part | Hosted part |
+| --- | --- | --- |
+| Sniptide | `ghcr.io/dino-kupinic/sniptide` with PostgreSQL 18 | app.sniptide.com |
+| PrivateBin | `privatebin/nginx-fpm-alpine` | No official instance |
+| Opengist | `ghcr.io/thomiceli/opengist` with SQLite | No official instance |
+| MicroBin | `danielszabo99/microbin` | No official instance |
+| Hastebin | haste-server 0.2.1 from npm, the community fork | toptal.com/developers/hastebin |
+| GitHub Gist | Not self-hostable | gist.github.com |
+| Pastebin | Not self-hostable | pastebin.com |
+| Pastes.io | Not self-hostable | pastes.io |
+
+Every tool stores the same 1.7 KB TypeScript file from `snippet.ts`, created through the tool's own
+API or form with syntax highlighting on and the visibility closest to "unlisted".
+
+## Self-hosted part
+
+`run.ts` starts one tool at a time from its compose file in `services/`, on the same machine, with
+the same limits: the first half of the CPUs and 2 GiB of memory per container. The load generator
+and the browser run on the other half of the CPUs, so measuring never takes CPU time from the
+server. Sniptide's PostgreSQL container shares Sniptide's CPUs, because a self-hosted Sniptide needs
+it.
+
+Each round starts the tool from an empty volume, creates an account where the tool needs one, warms
+up with 10 pastes, and then measures:
+
+- **Create a paste:** 100 sequential creates through the API or form, median and p95.
+- **Raw read:** 300 sequential reads of the raw URL, rotating over the pastes, median and p95.
+- **Share page HTML:** 50 sequential requests for the share link's HTML.
+- **Throughput:** 20 seconds of a closed loop with 32 concurrent clients, for raw reads and for
+  share pages, counting only 200 responses, with peak memory sampled during the run.
+- **Browser:** 10 cold loads of share pages in Chromium with the cache disabled. "Code visible" is
+  the time from navigation until the snippet's function name is in the page's rendered text, which
+  also covers tools that render or decrypt the paste in the browser. The run also records first and
+  largest contentful paint, bytes transferred and request count.
+- **Cold start:** time from `docker compose up` until the tool answers, including database
+  migrations. Images are pulled before the clock starts.
+- **Memory at idle:** the containers' resident memory after warm-up and five quiet seconds.
+
+The run does three rounds and rotates the order each round. Each reported figure is the median of
+the three per-round figures.
+
+### Configuration
+
+Every tool runs with its defaults, with three exceptions that apply the same idea to each tool:
+
+- Every request carries a different `X-Forwarded-For` address, as traffic from many visitors behind
+  a reverse proxy would. Sniptide (`CLIENT_IP_SOURCE`, `TRUSTED_PROXIES`) and PrivateBin
+  (`[traffic] header`) are configured to read it, so their per-visitor limits stay switched on and
+  keep their cost, but do not refuse the benchmark as one visitor. The other tools have no
+  per-visitor limits.
+- Sniptide and MicroBin have their telemetry and update checks switched off, so the run makes no
+  outbound calls.
+- Sniptide's API token is written straight into the database, because tokens are otherwise created
+  in the settings page. The token is a normal token in every other respect.
+
+### Caveats
+
+- This compares the software on one small machine, which is how most people self-host. It says
+  nothing about how each tool scales across machines.
+- PrivateBin's raw read returns the encrypted paste, and the reader decrypts it, so its raw read is
+  cheaper for the server than a plain read. Its share page HTML is the same static page for every
+  paste.
+- MicroBin runs with its default of one worker thread, and Opengist uses SQLite, as their defaults
+  do. Tuning either would change their numbers.
+- Sniptide and Opengist need an account to create a paste and the others do not, so their create
+  path does more work, such as checking the session or token.
+- GitHub-hosted runners share hardware with other jobs. Three rounds and medians reduce, but do not
+  remove, that noise, so treat differences under about 10% as ties.
+
+## Hosted part
+
+`hosted.ts` loads each hosted service from the same runner, so every service shares one network
+path. It loads the page where a visitor starts a new paste, and, where `hosted.json` lists a
+fixture, the share page and raw URL of the benchmark snippet. Fixtures are pastes made by hand in
+each service's own interface.
+
+The request rate stays at what one person clicking around would cause: 5 page loads per page, two
+seconds apart, and 20 raw reads, half a second apart. The script creates nothing on these services.
+
+These numbers mostly reflect each service's hosting and CDN and how far its servers are from the
+runner, which is in the United States. They don't say how fast the software is.
+
+## Run it
+
+GitHub Actions runs the workflow `.github/workflows/benchmark.yml` by hand, and on pull requests
+that change this folder. To run it locally you need Docker and Bun:
+
+```sh
+cd benchmarks/pastebins
+bun install
+bunx playwright install chromium
+BENCH_SERVER_CPUS=0,1 taskset -c 2,3 bun run.ts      # add --quick for a fast check, --only sniptide,microbin to pick tools
+taskset -c 2,3 bun hosted.ts
+bun report.ts
+```

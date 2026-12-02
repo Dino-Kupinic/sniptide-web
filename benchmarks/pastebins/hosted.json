@@ -1,0 +1,38 @@
+{
+  "$comment": "Hosted services from the comparison pages. startUrl is where a visitor starts a new paste. A fixture is a share link and raw link for the benchmark snippet (snippet.ts), created by hand in the service's own interface; leave it null until one exists.",
+  "targets": [
+    {
+      "id": "sniptide",
+      "name": "Sniptide",
+      "startUrl": "https://app.sniptide.com/new",
+      "fixture": {
+        "pageUrl": "https://app.sniptide.com/4KL3hwAd",
+        "rawUrl": "https://app.sniptide.com/4KL3hwAd/raw"
+      }
+    },
+    {
+      "id": "gist",
+      "name": "GitHub Gist",
+      "startUrl": "https://gist.github.com/",
+      "fixture": null
+    },
+    {
+      "id": "pastebin",
+      "name": "Pastebin",
+      "startUrl": "https://pastebin.com/",
+      "fixture": null
+    },
+    {
+      "id": "hastebin",
+      "name": "Hastebin (Toptal)",
+      "startUrl": "https://www.toptal.com/developers/hastebin",
+      "fixture": null
+    },
+    {
+      "id": "pastesio",
+      "name": "Pastes.io",
+      "startUrl": "https://pastes.io/",
+      "fixture": null
+    }
+  ]
+}

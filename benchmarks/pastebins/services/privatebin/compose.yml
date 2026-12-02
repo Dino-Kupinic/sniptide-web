@@ -1,0 +1,11 @@
+# PrivateBin's official image (nginx and PHP-FPM) with a configuration that differs from the
+# defaults only in reading the visitor address from X-Forwarded-For for its traffic limiter.
+services:
+  app:
+    image: privatebin/nginx-fpm-alpine:latest
+    cpuset: ${BENCH_SERVER_CPUS:-0,1}
+    mem_limit: 2g
+    volumes:
+      - ./conf.php:/srv/cfg/conf.php:ro
+    ports:
+      - "127.0.0.1:8081:8080"

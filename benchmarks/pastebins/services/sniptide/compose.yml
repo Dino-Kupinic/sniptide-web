@@ -1,0 +1,37 @@
+# Sniptide as its docker-compose.yml runs it: the app and its PostgreSQL database. Both share the
+# CPUs and memory every tool gets. CLIENT_IP_SOURCE and TRUSTED_PROXIES make per-visitor limits
+# read the simulated visitor address, as they would behind a reverse proxy.
+x-limits: &limits
+  cpuset: ${BENCH_SERVER_CPUS:-0,1}
+  mem_limit: 2g
+
+services:
+  db:
+    <<: *limits
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: sniptide
+      POSTGRES_PASSWORD: sniptide
+      POSTGRES_DB: sniptide
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sniptide -d sniptide"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  app:
+    <<: *limits
+    image: ${SNIPTIDE_IMAGE:-ghcr.io/dino-kupinic/sniptide:latest}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SNIPTIDE_EDITION: selfhost
+      TELEMETRY: "off"
+      DATABASE_URL: postgres://sniptide:sniptide@db:5432/sniptide
+      BETTER_AUTH_SECRET: benchmark-secret-benchmark-secret-benchmark-secret
+      BETTER_AUTH_URL: http://localhost:3000
+      CLIENT_IP_SOURCE: x-forwarded-for
+      TRUSTED_PROXIES: private
+    ports:
+      - "127.0.0.1:3000:3000"

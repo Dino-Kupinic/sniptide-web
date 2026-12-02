@@ -1,0 +1,80 @@
+name: Pastebin benchmark
+
+# Runs benchmarks/pastebins on a GitHub-hosted runner, which pulls every tool's image and reaches
+# every hosted service from one region. It runs by hand, and on pull requests that change the
+# benchmark, so a change to the runner is measured before it merges. The results are uploaded as an
+# artifact and printed in the job summary.
+on:
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: Rounds per tool
+        default: "3"
+      only:
+        description: Comma-separated tool ids (empty runs all)
+        default: ""
+  pull_request:
+    paths:
+      - benchmarks/pastebins/**
+      - .github/workflows/benchmark.yml
+
+concurrency:
+  group: benchmark-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    name: Benchmark self-hosted and hosted pastebins
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: benchmarks/pastebins
+    env:
+      BENCH_REGION: GitHub-hosted runner (Azure, United States)
+      QUICK: --quick
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.13
+
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      - run: bun test
+      - run: bunx tsc --noEmit
+
+      # The servers get the first half of the CPUs and the load generator and browser the second
+      # half, so measuring never competes with serving.
+      - name: Split the CPUs
+        run: |
+          n=$(nproc)
+          half=$((n / 2))
+          echo "BENCH_SERVER_CPUS=$(seq -s, 0 $((half - 1)))" >> "$GITHUB_ENV"
+          echo "BENCH_CLIENT_CPUS=$(seq -s, $half $((n - 1)))" >> "$GITHUB_ENV"
+
+      - name: Self-hosted tools
+        env:
+          ROUNDS: ${{ inputs.rounds || '3' }}
+          ONLY: ${{ inputs.only }}
+        run: taskset -c "$BENCH_CLIENT_CPUS" bun run.ts --rounds "$ROUNDS" ${ONLY:+--only "$ONLY"} $QUICK
+
+      - name: Hosted services
+        if: ${{ !cancelled() }}
+        run: taskset -c "$BENCH_CLIENT_CPUS" bun hosted.ts
+
+      - name: Report
+        if: ${{ !cancelled() }}
+        run: |
+          bun report.ts
+          cat results/RESULTS.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: pastebin-benchmark
+          path: benchmarks/pastebins/results/
