@@ -1,6 +1,6 @@
 # Pastebin benchmark results
 
-Run on 2026-12-03 on a 4-CPU AMD EPYC 9V45 96-Core Processor (GitHub Actions 1000017271, GitHub-hosted runner (Azure, United States)). Each tool ran alone with CPUs 0,1 and 2 GiB of memory; the load generator and browser used the other CPUs. Figures are medians across 3 rounds. Commit 613c993.
+Run on 2026-12-03 on a 4-CPU AMD EPYC 9V45 96-Core Processor (GitHub Actions 1000017271, GitHub-hosted runner (Azure, United States)). Each tool ran alone with CPUs 0,1 and 2 GiB of memory; the load generator and browser used the other CPUs. Figures are medians across 3 rounds. Commit 613c993, [workflow run 47078893315](https://github.com/Dino-Kupinic/sniptide-web/actions/runs/47078893315).
 
 ## Self-hosted, same machine
 
