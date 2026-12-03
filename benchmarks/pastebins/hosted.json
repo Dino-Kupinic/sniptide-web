@@ -14,13 +14,19 @@
       "id": "gist",
       "name": "GitHub Gist",
       "startUrl": "https://gist.github.com/",
-      "fixture": null
+      "fixture": {
+        "pageUrl": "https://gist.github.com/Dino-Kupinic/f8bccd0cc570bfc323c31a86f73d7c28",
+        "rawUrl": "https://gist.githubusercontent.com/Dino-Kupinic/f8bccd0cc570bfc323c31a86f73d7c28/raw"
+      }
     },
     {
       "id": "pastebin",
       "name": "Pastebin",
       "startUrl": "https://pastebin.com/",
-      "fixture": null
+      "fixture": {
+        "pageUrl": "https://pastebin.com/mAAFEdnf",
+        "rawUrl": "https://pastebin.com/raw/mAAFEdnf"
+      }
     },
     {
       "id": "hastebin",
@@ -32,7 +38,10 @@
       "id": "pastesio",
       "name": "Pastes.io",
       "startUrl": "https://pastes.io/",
-      "fixture": null
+      "fixture": {
+        "pageUrl": "https://pastes.io/nGLLmr9V",
+        "rawUrl": "https://pastes.io/raw/nGLLmr9V"
+      }
     }
   ]
 }
