@@ -11,6 +11,7 @@ export function microbin(): Adapter {
   return {
     id: "microbin",
     name: "MicroBin",
+    storage: "JSON file",
     baseUrl: base,
     readyUrl: `${base}/`,
     async create() {

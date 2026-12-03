@@ -19,6 +19,7 @@ export function opengist(): Adapter {
   return {
     id: "opengist",
     name: "Opengist",
+    storage: "SQLite + Git",
     baseUrl: base,
     readyUrl: `${base}/`,
     async setup() {
@@ -39,10 +40,17 @@ export function opengist(): Adapter {
         throw new Error(`Opengist register answered ${response.status}: ${await response.text()}`)
       }
     },
-    async create() {
+    async prepareCreate() {
       const home = await expectOk(await jar.fetch(`${base}/`), "Opengist home")
+      return csrf(await home.text())
+    },
+    async create(prepared) {
+      const token =
+        typeof prepared === "string"
+          ? prepared
+          : csrf(await (await expectOk(await jar.fetch(`${base}/`), "Opengist home")).text())
       const form = new URLSearchParams({
-        _csrf: csrf(await home.text()),
+        _csrf: token,
         title: FILE_NAME,
         description: "",
         private: "1",

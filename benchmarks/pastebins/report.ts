@@ -40,9 +40,30 @@ if (selfhost) {
     spec.map(([label, path, digits]) => [label, ...metric(path, digits)])
   const names = tools.map(([, t]) => t.name)
 
+  const runRef = env.workflowRunUrl
+    ? `, [workflow run ${env.workflowRunId}](${env.workflowRunUrl})`
+    : ""
+  const peakOf = (run: Json) =>
+    Number.isFinite(run.peakMemoryMiB)
+      ? run.peakMemoryMiB
+      : Math.max(
+          Number(run.idleMemoryMiB) || 0,
+          Number(run.rawThroughput?.peakMemoryMiB) || 0,
+          Number(run.pageThroughput?.peakMemoryMiB) || 0,
+        )
+  const loadErrorPct = (run: Json) => {
+    const rawTotal = Number(run.rawThroughput?.requests) || 0
+    const rawOk = Number(run.rawThroughput?.statuses?.["200"]) || 0
+    const pageTotal = Number(run.pageThroughput?.requests) || 0
+    const pageOk = Number(run.pageThroughput?.statuses?.["200"]) || 0
+    const total = rawTotal + pageTotal
+    const failed = Math.max(0, rawTotal - rawOk) + Math.max(0, pageTotal - pageOk)
+    return total > 0 ? (failed / total) * 100 : 0
+  }
+
   lines.push("# Pastebin benchmark results", "")
   lines.push(
-    `Run on ${env.date.slice(0, 10)} on a ${env.cpuCount}-CPU ${env.cpuModel} (${env.runner}, ${env.region}). Each tool ran alone with CPUs ${env.serverCpus} and 2 GiB of memory; the load generator and browser used the other CPUs. Figures are medians across ${env.plan.rounds} rounds. Commit ${String(env.commit).slice(0, 7)}.`,
+    `Run on ${env.date.slice(0, 10)} on a ${env.cpuCount}-CPU ${env.cpuModel} (${env.runner}, ${env.region}). Each tool ran alone with CPUs ${env.serverCpus} and 2 GiB of memory; the load generator and browser used the other CPUs. Figures are medians across ${env.plan.rounds} rounds. Commit ${String(env.commit).slice(0, 7)}${runRef}.`,
     "",
   )
   lines.push("## Self-hosted, same machine", "")
@@ -50,6 +71,7 @@ if (selfhost) {
     table(
       ["Measure", ...names],
       [
+        ["Storage", ...tools.map(([, t]) => String(t.storage ?? "n/a"))],
         ...rows([
           ["Create a paste, median (ms)", "create.p50", 1],
           ["Create a paste, p95 (ms)", "create.p95", 1],
@@ -71,23 +93,29 @@ if (selfhost) {
           ["Share page requests", "browser.requests"],
           ["Cold start to first response (ms)", "coldStartMs"],
           ["Memory at idle (MiB)", "idleMemoryMiB"],
-          ["Peak memory under load (MiB)", "pageThroughput.peakMemoryMiB"],
         ]),
         [
-          "Image size, with any database (MiB)",
+          "Peak memory under load (MiB)",
+          ...tools.map(([, t]) =>
+            fmt((t.runs as Json[]).length ? median((t.runs as Json[]).map(peakOf)) : Number.NaN),
+          ),
+        ],
+        [
+          "Image size, uncompressed with any database (MiB)",
           ...tools.map(([, t]) =>
             fmt((t.images as Json[]).reduce((sum, image) => sum + image.sizeMiB, 0)),
           ),
         ],
         [
           "Errors under load",
-          ...tools.map(([, t]) =>
-            fmt(
-              across(t.runs, "rawThroughput.errorRate") * 100 +
-                across(t.runs, "pageThroughput.errorRate") * 100,
+          ...tools.map(([id, t]) => {
+            const pct = fmt(
+              (t.runs as Json[]).length ? median((t.runs as Json[]).map(loadErrorPct)) : Number.NaN,
               2,
-            ).concat(" %"),
-          ),
+            ).concat(" %")
+            const failedRounds = ((selfhost.failures as Record<string, string[]>)[id] ?? []).length
+            return failedRounds > 0 ? `${pct} (${failedRounds}/${env.plan.rounds} failed)` : pct
+          }),
         ],
       ],
     ),

@@ -111,8 +111,9 @@ async function measure(adapter: Adapter, browser: Awaited<ReturnType<typeof laun
   const idleMemoryMiB = await memoryMiB(adapter.id)
 
   const create = await sequential(plan.creates, async () => {
+    const prepared = await adapter.prepareCreate?.()
     const start = performance.now()
-    pastes.push(await adapter.create())
+    pastes.push(await adapter.create(prepared))
     return { ms: performance.now() - start }
   })
   const rawUrls = pastes.map((p) => p.rawUrl)
@@ -137,6 +138,11 @@ async function measure(adapter: Adapter, browser: Awaited<ReturnType<typeof laun
   const result = {
     coldStartMs,
     idleMemoryMiB,
+    peakMemoryMiB: Math.max(
+      idleMemoryMiB,
+      rawThroughput.peakMemoryMiB,
+      pageThroughput.peakMemoryMiB,
+    ),
     create,
     rawRead: { ...rawRead, bytes: sizeOfPaste.bytes },
     pageHtml,
@@ -154,6 +160,8 @@ async function measure(adapter: Adapter, browser: Awaited<ReturnType<typeof laun
 
 async function main() {
   const serverCpus = process.env.BENCH_SERVER_CPUS ?? "0,1"
+  const runId = process.env.GITHUB_RUN_ID
+  const repo = process.env.GITHUB_REPOSITORY
   const environment = {
     date: new Date().toISOString(),
     cpuModel: cpus()[0]?.model ?? "unknown",
@@ -162,6 +170,8 @@ async function main() {
     runner: process.env.RUNNER_NAME ?? "local",
     region: process.env.BENCH_REGION ?? "unknown",
     commit: process.env.GITHUB_SHA ?? (await $`git rev-parse HEAD`.quiet().nothrow().text()).trim(),
+    workflowRunId: runId ?? null,
+    workflowRunUrl: runId && repo ? `https://github.com/${repo}/actions/runs/${runId}` : null,
     bun: Bun.version,
     docker: (await $`docker version --format ${"{{.Server.Version}}"}`.quiet().text()).trim(),
     plan: { ...plan, concurrency: CONCURRENCY, rounds },
@@ -205,7 +215,13 @@ async function main() {
         const adapter = (factories[id] as () => Adapter)()
         return [
           id,
-          { name: adapter.name, rawNote: adapter.rawNote, images: imageInfo[id], runs: runs[id] },
+          {
+            name: adapter.name,
+            storage: adapter.storage,
+            rawNote: adapter.rawNote,
+            images: imageInfo[id],
+            runs: runs[id],
+          },
         ]
       }),
     ),

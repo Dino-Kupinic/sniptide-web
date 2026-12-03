@@ -12,6 +12,7 @@ export function hastebin(): Adapter {
   return {
     id: "hastebin",
     name: "Hastebin (haste-server fork)",
+    storage: "Flat files",
     baseUrl: base,
     readyUrl: `${base}/`,
     async create() {

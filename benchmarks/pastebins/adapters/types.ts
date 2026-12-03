@@ -11,6 +11,8 @@ export interface Paste {
 export interface Adapter {
   id: string
   name: string
+  // Storage backend used in the benchmark compose setup, shown in the results table for context.
+  storage: string
   baseUrl: string
   // The first URL that answers once the tool is ready for requests.
   readyUrl: string
@@ -19,5 +21,8 @@ export interface Adapter {
   // How the raw read differs from the others, shown next to the results.
   rawNote?: string
   setup?: () => Promise<void>
-  create: () => Promise<Paste>
+  // Optional client-side prep run before starting the create timer (e.g. CSRF token fetch or
+  // client-side payload encryption), so create latency measures the create HTTP request itself.
+  prepareCreate?: () => Promise<unknown>
+  create: (prepared?: unknown) => Promise<Paste>
 }

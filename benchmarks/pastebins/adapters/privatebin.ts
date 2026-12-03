@@ -14,12 +14,19 @@ export function privatebin(): Adapter {
   return {
     id: "privatebin",
     name: "PrivateBin",
+    storage: "Flat files",
     baseUrl: base,
     readyUrl: `${base}/`,
     rawHeaders: json,
-    rawNote: "Returns the encrypted paste as JSON, which the reader decrypts itself.",
-    async create() {
-      const { body, fragment } = await encryptPaste(SNIPPET)
+    rawNote:
+      "Encrypts on the client before POST and returns encrypted JSON on raw read, which the reader decrypts itself.",
+    async prepareCreate() {
+      return encryptPaste(SNIPPET)
+    },
+    async create(prepared) {
+      const { body, fragment } =
+        (prepared as Awaited<ReturnType<typeof encryptPaste>> | undefined) ??
+        (await encryptPaste(SNIPPET))
       const response = await expectOk(
         await fetch(`${base}/`, {
           method: "POST",

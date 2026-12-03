@@ -26,19 +26,23 @@ API or form with syntax highlighting on and the visibility closest to "unlisted"
 ## Self-hosted part
 
 `run.ts` starts one tool at a time from its compose file in `services/`, on the same machine, with
-the same limits: the first half of the CPUs and 2 GiB of memory per container. The load generator
-and the browser run on the other half of the CPUs, so measuring never takes CPU time from the
-server. Sniptide's PostgreSQL container shares Sniptide's CPUs, because a self-hosted Sniptide needs
-it.
+the same limits: the first half of the CPUs and 2 GiB of total memory (Sniptide splits that 2 GiB
+budget across its app and PostgreSQL containers, 1 GiB each). The load generator and the browser
+run on the other half of the CPUs, so measuring never takes CPU time from the server. Sniptide's
+PostgreSQL container shares Sniptide's CPUs, because a self-hosted Sniptide needs it.
 
 Each round starts the tool from an empty volume, creates an account where the tool needs one, warms
 up with 10 pastes, and then measures:
 
-- **Create a paste:** 100 sequential creates through the API or form, median and p95.
+- **Create a paste:** 100 sequential creates through the API or form, median and p95. Client-side
+  preparation before the create POST (Opengist's CSRF page fetch and PrivateBin's client-side
+  encryption) runs before the timer starts so create latency measures the create HTTP request
+  itself.
 - **Raw read:** 300 sequential reads of the raw URL, rotating over the pastes, median and p95.
 - **Share page HTML:** 50 sequential requests for the share link's HTML.
 - **Throughput:** 20 seconds of a closed loop with 32 concurrent clients, for raw reads and for
-  share pages, counting only 200 responses, with peak memory sampled during the run.
+  share pages, counting only 200 responses, with peak memory sampled across idle, raw load and
+  share-page load.
 - **Browser:** 10 cold loads of share pages in Chromium with the cache disabled. "Code visible" is
   the time from navigation until the snippet's function name is in the page's rendered text, which
   also covers tools that render or decrypt the paste in the browser. The run also records first and
@@ -46,6 +50,8 @@ up with 10 pastes, and then measures:
 - **Cold start:** time from `docker compose up` until the tool answers, including database
   migrations. Images are pulled before the clock starts.
 - **Memory at idle:** the containers' resident memory after warm-up and five quiet seconds.
+- **Image size:** uncompressed image size reported by `docker image inspect`, summed across all
+  containers in the compose file.
 
 The run does three rounds and rotates the order each round. Each reported figure is the median of
 the three per-round figures.

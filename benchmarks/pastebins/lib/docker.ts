@@ -43,6 +43,25 @@ async function containerIds(service: string) {
   return out.split("\n").filter(Boolean)
 }
 
+const MEM_UNIT_BYTES: Record<string, number> = {
+  B: 1,
+  KB: 1_000,
+  MB: 1_000_000,
+  GB: 1_000_000_000,
+  TB: 1_000_000_000_000,
+  KiB: 1024,
+  MiB: 1024 ** 2,
+  GiB: 1024 ** 3,
+  TiB: 1024 ** 4,
+}
+
+export function parseMemMiB(used: string) {
+  const match = /([\d.]+)\s*(Ti?B|Gi?B|Mi?B|Ki?B|B)\b/.exec(used)
+  if (!match) return 0
+  const bytes = Number(match[1]) * (MEM_UNIT_BYTES[match[2] as string] ?? 0)
+  return bytes / (1024 * 1024)
+}
+
 // Resident memory of every container in the service, in MiB, as the kernel's cgroup reports it.
 export async function memoryMiB(service: string) {
   const ids = await containerIds(service)
@@ -51,11 +70,7 @@ export async function memoryMiB(service: string) {
   let total = 0
   for (const line of out.split("\n").filter(Boolean)) {
     const used = line.split("/")[0]?.trim() ?? ""
-    const match = /([\d.]+)\s*([KMG]i?B)/.exec(used)
-    if (!match) continue
-    const value = Number(match[1])
-    const unit = match[2] as string
-    total += unit.startsWith("G") ? value * 1024 : unit.startsWith("K") ? value / 1024 : value
+    total += parseMemMiB(used)
   }
   return Math.round(total)
 }
