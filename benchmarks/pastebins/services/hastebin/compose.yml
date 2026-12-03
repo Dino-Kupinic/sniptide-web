@@ -1,0 +1,10 @@
+# haste-server 0.2.1 from npm, the community fork of Hastebin, with its bundled configuration
+# (file storage). There is no official image, so the Dockerfile next to this file installs it.
+services:
+  app:
+    build: .
+    image: bench-hastebin:0.2.1
+    cpuset: ${BENCH_SERVER_CPUS:-0,1}
+    mem_limit: 2g
+    ports:
+      - "127.0.0.1:7777:7777"

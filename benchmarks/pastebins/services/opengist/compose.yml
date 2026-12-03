@@ -1,0 +1,8 @@
+# Opengist's official image with its default configuration and SQLite database.
+services:
+  app:
+    image: ghcr.io/thomiceli/opengist:latest
+    cpuset: ${BENCH_SERVER_CPUS:-0,1}
+    mem_limit: 2g
+    ports:
+      - "127.0.0.1:6157:6157"
