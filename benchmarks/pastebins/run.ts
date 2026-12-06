@@ -16,8 +16,9 @@ import {
   composePull,
   composeUp,
   images,
-  memoryMiB,
-  peakMemoryMiB,
+  type Memory,
+  memory,
+  peakMemory,
 } from "./lib/docker"
 import { nextVisitor, timedFetch, waitForHttp } from "./lib/http"
 import { closedLoop } from "./lib/load"
@@ -90,6 +91,13 @@ function summarizePages(samples: PageSample[]) {
 async function measure(adapter: Adapter, browser: Awaited<ReturnType<typeof launch>>) {
   await composeDown(adapter.id)
   const started = performance.now()
+  // A separate database starts on its own first, so its start time can be told apart from the
+  // app's. The app's compose file waits for the database's health check either way.
+  let databaseStartMs: number | null = null
+  if (adapter.database) {
+    await composeUp(adapter.id, [adapter.database.container], true)
+    databaseStartMs = round(performance.now() - started, 0)
+  }
   await composeUp(adapter.id)
   await waitForHttp(adapter.readyUrl, 180_000)
   const coldStartMs = round(performance.now() - started, 0)
@@ -108,7 +116,7 @@ async function measure(adapter: Adapter, browser: Awaited<ReturnType<typeof laun
     plan.warm,
   )
   await Bun.sleep(5000)
-  const idleMemoryMiB = await memoryMiB(adapter.id)
+  const idle = await memory(adapter.id)
 
   const create = await sequential(plan.creates, async () => {
     const prepared = await adapter.prepareCreate?.()
@@ -122,12 +130,14 @@ async function measure(adapter: Adapter, browser: Awaited<ReturnType<typeof laun
   const pageHtml = await readAll(pageUrls, plan.pages)
 
   const rawLoadRun = closedLoop(rawUrls, CONCURRENCY, plan.loadSeconds * 1000, rawHeaders)
-  const rawPeak = peakMemoryMiB(adapter.id, rawLoadRun)
-  const rawThroughput = { ...(await rawLoadRun), peakMemoryMiB: await rawPeak }
+  const rawPeak = peakMemory(adapter.id, rawLoadRun)
+  const rawThroughput = { ...(await rawLoadRun), peakMemoryMiB: (await rawPeak).total }
+  const rawPeakMemory = await rawPeak
 
   const pageLoadRun = closedLoop(pageUrls, CONCURRENCY, plan.loadSeconds * 1000)
-  const pagePeak = peakMemoryMiB(adapter.id, pageLoadRun)
-  const pageThroughput = { ...(await pageLoadRun), peakMemoryMiB: await pagePeak }
+  const pagePeak = peakMemory(adapter.id, pageLoadRun)
+  const pageThroughput = { ...(await pageLoadRun), peakMemoryMiB: (await pagePeak).total }
+  const pagePeakMemory = await pagePeak
 
   const samples: PageSample[] = []
   for (let i = 0; i < plan.browser; i++) {
@@ -135,14 +145,23 @@ async function measure(adapter: Adapter, browser: Awaited<ReturnType<typeof laun
   }
   const sizeOfPaste = await timedFetch(rawUrls[0] as string, { headers: rawHeaders })
 
+  const peakByContainer = (samples: Memory[]) => {
+    const peak: Record<string, number> = {}
+    for (const sample of samples) {
+      for (const [name, value] of Object.entries(sample.byContainer)) {
+        peak[name] = Math.max(peak[name] ?? 0, value)
+      }
+    }
+    return peak
+  }
   const result = {
     coldStartMs,
-    idleMemoryMiB,
-    peakMemoryMiB: Math.max(
-      idleMemoryMiB,
-      rawThroughput.peakMemoryMiB,
-      pageThroughput.peakMemoryMiB,
-    ),
+    databaseStartMs,
+    appStartMs: databaseStartMs === null ? coldStartMs : coldStartMs - databaseStartMs,
+    idleMemoryMiB: idle.total,
+    idleMemoryByContainer: idle.byContainer,
+    peakMemoryMiB: Math.max(idle.total, rawPeakMemory.total, pagePeakMemory.total),
+    peakMemoryByContainer: peakByContainer([idle, rawPeakMemory, pagePeakMemory]),
     create,
     rawRead: { ...rawRead, bytes: sizeOfPaste.bytes },
     pageHtml,
@@ -218,6 +237,7 @@ async function main() {
           {
             name: adapter.name,
             storage: adapter.storage,
+            database: adapter.database ?? null,
             rawNote: adapter.rawNote,
             images: imageInfo[id],
             runs: runs[id],

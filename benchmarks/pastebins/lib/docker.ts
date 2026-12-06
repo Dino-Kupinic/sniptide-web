@@ -26,8 +26,11 @@ export async function composePull(service: string) {
   }
 }
 
-export async function composeUp(service: string) {
-  await $`docker ${compose(service)} up -d --no-build`.quiet()
+// Starts the whole service, or only the named containers. With `wait`, returns once those
+// containers report healthy, which is how the runner times a database on its own.
+export async function composeUp(service: string, containers: string[] = [], wait = false) {
+  const flags = wait ? ["--wait"] : []
+  await $`docker ${compose(service)} up -d --no-build ${flags} ${containers}`.quiet()
 }
 
 export async function composeDown(service: string) {
@@ -38,9 +41,17 @@ export async function composeExec(service: string, container: string, args: stri
   return (await $`docker ${compose(service)} exec -T ${container} ${args}`.quiet()).text()
 }
 
-async function containerIds(service: string) {
-  const out = await $`docker ${compose(service)} ps -q`.quiet().text()
-  return out.split("\n").filter(Boolean)
+// Container ids of the service, keyed by the compose service name inside it (such as "app" or "db").
+async function containers(service: string) {
+  const out = await $`docker ${compose(service)} ps --format ${"{{.Service}} {{.ID}}"}`
+    .quiet()
+    .text()
+  const result: Record<string, string> = {}
+  for (const line of out.split("\n").filter(Boolean)) {
+    const [name, id] = line.trim().split(/\s+/)
+    if (name && id) result[name] = id
+  }
+  return result
 }
 
 const MEM_UNIT_BYTES: Record<string, number> = {
@@ -62,28 +73,52 @@ export function parseMemMiB(used: string) {
   return bytes / (1024 * 1024)
 }
 
-// Resident memory of every container in the service, in MiB, as the kernel's cgroup reports it.
-export async function memoryMiB(service: string) {
-  const ids = await containerIds(service)
-  if (ids.length === 0) return 0
-  const out = await $`docker stats --no-stream --format ${"{{.MemUsage}}"} ${ids}`.quiet().text()
-  let total = 0
-  for (const line of out.split("\n").filter(Boolean)) {
-    const used = line.split("/")[0]?.trim() ?? ""
-    total += parseMemMiB(used)
-  }
-  return Math.round(total)
+export interface Memory {
+  // All containers of the service together, in MiB.
+  total: number
+  // Each container on its own, keyed by its compose service name.
+  byContainer: Record<string, number>
 }
 
-// Samples memory until `until` settles, and returns the highest reading.
-export async function peakMemoryMiB(service: string, until: Promise<unknown>) {
-  let peak = 0
+// Resident memory of every container in the service, in MiB, as the kernel's cgroup reports it.
+export async function memory(service: string): Promise<Memory> {
+  const ids = await containers(service)
+  const names = Object.keys(ids)
+  if (names.length === 0) return { total: 0, byContainer: {} }
+  const out =
+    await $`docker stats --no-stream --format ${"{{.ID}} {{.MemUsage}}"} ${Object.values(ids)}`
+      .quiet()
+      .text()
+  const byContainer: Record<string, number> = {}
+  for (const line of out.split("\n").filter(Boolean)) {
+    const [shortId, ...rest] = line.trim().split(/\s+/)
+    if (!shortId) continue
+    // `ps` and `stats` may print the same id at different lengths.
+    const name = names.find((n) => {
+      const id = ids[n] as string
+      return id.startsWith(shortId) || shortId.startsWith(id)
+    })
+    if (!name) continue
+    byContainer[name] = Math.round(parseMemMiB(rest.join(" ").split("/")[0] ?? ""))
+  }
+  const total = Object.values(byContainer).reduce((sum, v) => sum + v, 0)
+  return { total, byContainer }
+}
+
+// Samples memory until `until` settles, and returns the highest reading for the whole service and
+// for each container. A container's peak can fall at a different moment than the total's.
+export async function peakMemory(service: string, until: Promise<unknown>): Promise<Memory> {
+  const peak: Memory = { total: 0, byContainer: {} }
   let done = false
   until.finally(() => {
     done = true
   })
   while (!done) {
-    peak = Math.max(peak, await memoryMiB(service))
+    const sample = await memory(service)
+    peak.total = Math.max(peak.total, sample.total)
+    for (const [name, value] of Object.entries(sample.byContainer)) {
+      peak.byContainer[name] = Math.max(peak.byContainer[name] ?? 0, value)
+    }
     await Bun.sleep(500)
   }
   return peak

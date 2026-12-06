@@ -13,6 +13,10 @@ export interface Adapter {
   name: string
   // Storage backend used in the benchmark compose setup, shown in the results table for context.
   storage: string
+  // A database container the tool needs beside its own, such as Sniptide's PostgreSQL. The runner
+  // starts it first and reports its start time and memory apart from the app's, so a tool that
+  // embeds SQLite and a tool that runs a database server can be compared part by part.
+  database?: { container: string; name: string }
   baseUrl: string
   // The first URL that answers once the tool is ready for requests.
   readyUrl: string

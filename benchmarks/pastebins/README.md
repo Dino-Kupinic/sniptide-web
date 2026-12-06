@@ -48,8 +48,11 @@ up with 10 pastes, and then measures:
   also covers tools that render or decrypt the paste in the browser. The run also records first and
   largest contentful paint, bytes transferred and request count.
 - **Cold start:** time from `docker compose up` until the tool answers, including database
-  migrations. Images are pulled before the clock starts.
-- **Memory at idle:** the containers' resident memory after warm-up and five quiet seconds.
+  migrations. Images are pulled before the clock starts. For a tool with a separate database
+  container, the runner starts the database first and waits for its health check, so the report
+  gives the database's start time, the app's start time after it and the sum.
+- **Memory at idle:** the containers' resident memory after warm-up and five quiet seconds, for the
+  whole stack and for the app without its database container.
 - **Image size:** uncompressed image size reported by `docker image inspect`, summed across all
   containers in the compose file.
 
@@ -82,6 +85,10 @@ Every tool runs with its defaults, with three exceptions that apply the same ide
   paste.
 - MicroBin runs with its default of one worker thread, and Opengist uses SQLite, as their defaults
   do. Tuning either would change their numbers.
+- Sniptide runs a PostgreSQL server in its own container, while the other self-hosted tools keep
+  their pastes in files or an embedded SQLite database inside the app's process. A database server
+  adds start time and memory that an embedded store does not, so the report shows Sniptide's app
+  and its PostgreSQL apart as well as together. The whole-stack figures are what a self-hoster runs.
 - Sniptide and Opengist need an account to create a paste and the others do not, so their create
   path does more work, such as checking the session or token.
 - GitHub-hosted runners share hardware with other jobs. Three rounds and medians reduce, but do not

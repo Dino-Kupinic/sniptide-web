@@ -51,6 +51,23 @@ if (selfhost) {
           Number(run.rawThroughput?.peakMemoryMiB) || 0,
           Number(run.pageThroughput?.peakMemoryMiB) || 0,
         )
+  // The database container's share of a run, so the "app only" rows can leave it out. Tools without
+  // a separate database have none, and their app figure is the whole stack.
+  const dbOf = (tool: Json, run: Json, key: "idleMemoryByContainer" | "peakMemoryByContainer") =>
+    tool.database ? Number(run[key]?.[tool.database.container]) || 0 : 0
+  const appOnly = (tool: Json, pick: (run: Json) => number) => {
+    const runs = tool.runs as Json[]
+    return fmt(runs.length ? median(runs.map(pick)) : Number.NaN)
+  }
+  const appStart = (run: Json) => Number(run.appStartMs ?? run.coldStartMs)
+  const appIdle = (tool: Json) => (run: Json) =>
+    Number(run.idleMemoryMiB) - dbOf(tool, run, "idleMemoryByContainer")
+  const appPeak = (tool: Json) => (run: Json) =>
+    run.peakMemoryByContainer
+      ? Object.entries(run.peakMemoryByContainer as Record<string, number>)
+          .filter(([name]) => name !== tool.database?.container)
+          .reduce((sum, [, value]) => sum + value, 0)
+      : peakOf(run)
   const loadErrorPct = (run: Json) => {
     const rawTotal = Number(run.rawThroughput?.requests) || 0
     const rawOk = Number(run.rawThroughput?.statuses?.["200"]) || 0
@@ -91,15 +108,18 @@ if (selfhost) {
           ["Largest contentful paint (ms)", "browser.lcpMs"],
           ["Share page transfer, cold cache (KiB)", "browser.transferKiB"],
           ["Share page requests", "browser.requests"],
-          ["Cold start to first response (ms)", "coldStartMs"],
-          ["Memory at idle (MiB)", "idleMemoryMiB"],
+          ["Cold start to first response, whole stack (ms)", "coldStartMs"],
         ]),
+        ["Cold start, app only (ms)", ...tools.map(([, t]) => appOnly(t, appStart))],
+        ...rows([["Memory at idle, whole stack (MiB)", "idleMemoryMiB"]]),
+        ["Memory at idle, app only (MiB)", ...tools.map(([, t]) => appOnly(t, appIdle(t)))],
         [
-          "Peak memory under load (MiB)",
+          "Peak memory under load, whole stack (MiB)",
           ...tools.map(([, t]) =>
             fmt((t.runs as Json[]).length ? median((t.runs as Json[]).map(peakOf)) : Number.NaN),
           ),
         ],
+        ["Peak memory under load, app only (MiB)", ...tools.map(([, t]) => appOnly(t, appPeak(t)))],
         [
           "Image size, uncompressed with any database (MiB)",
           ...tools.map(([, t]) =>
@@ -121,6 +141,22 @@ if (selfhost) {
     ),
     "",
   )
+  // Explains the "app only" rows for each tool that runs its own database server.
+  for (const [, t] of tools.filter(([, tool]) => tool.database)) {
+    const runs = t.runs as Json[]
+    if (!runs.some((run) => Number.isFinite(run.databaseStartMs))) continue
+    const db = t.database.name
+    const others = tools
+      .filter(([, other]) => !other.database)
+      .map(([, other]) => `${other.name} (${other.storage})`)
+    const list =
+      others.length > 1 ? `${others.slice(0, -1).join(", ")} and ${others.at(-1)}` : others[0]
+    const m = (pick: (run: Json) => number) => fmt(median(runs.map(pick)))
+    lines.push(
+      `${t.name} runs ${db} in a second container, while ${list} keep their pastes inside the app's own process and files. Of ${t.name}'s ${m((r) => r.coldStartMs)} ms cold start, ${db} took ${m((r) => r.databaseStartMs)} ms to accept connections and the app took ${m(appStart)} ms after that, including its migrations. At idle, ${db} used ${m((r) => dbOf(t, r, "idleMemoryByContainer"))} MiB and the app ${m(appIdle(t))} MiB. The whole-stack rows are what a self-hoster runs. The app-only rows leave the database server out, which is the closer comparison with a tool that embeds its storage, but ${t.name} can't run without one.`,
+      "",
+    )
+  }
   const notes = tools.filter(([, t]) => t.rawNote).map(([, t]) => `- ${t.name}: ${t.rawNote}`)
   if (notes.length) lines.push(...notes, "")
   const failures = Object.entries(selfhost.failures as Record<string, string[]>)

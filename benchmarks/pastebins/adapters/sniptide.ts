@@ -25,6 +25,7 @@ export function sniptide(): Adapter {
     id: "sniptide",
     name: "Sniptide",
     storage: "PostgreSQL 18",
+    database: { container: "db", name: "PostgreSQL" },
     baseUrl: base,
     readyUrl: `${base}/api/health`,
     async setup() {
