@@ -146,14 +146,12 @@ if (selfhost) {
     const runs = t.runs as Json[]
     if (!runs.some((run) => Number.isFinite(run.databaseStartMs))) continue
     const db = t.database.name
-    const others = tools
-      .filter(([, other]) => !other.database)
-      .map(([, other]) => `${other.name} (${other.storage})`)
+    const others = tools.filter(([, other]) => !other.database).map(([, other]) => other.name)
     const list =
       others.length > 1 ? `${others.slice(0, -1).join(", ")} and ${others.at(-1)}` : others[0]
     const m = (pick: (run: Json) => number) => fmt(median(runs.map(pick)))
     lines.push(
-      `${t.name} runs ${db} in a second container, while ${list} keep their pastes inside the app's own process and files. Of ${t.name}'s ${m((r) => r.coldStartMs)} ms cold start, ${db} took ${m((r) => r.databaseStartMs)} ms to accept connections and the app took ${m(appStart)} ms after that, including its migrations. At idle, ${db} used ${m((r) => dbOf(t, r, "idleMemoryByContainer"))} MiB and the app ${m(appIdle(t))} MiB. The whole-stack rows are what a self-hoster runs. The app-only rows leave the database server out, which is the closer comparison with a tool that embeds its storage, but ${t.name} can't run without one.`,
+      `${t.name} runs ${db} in a second container, while ${list} keep their pastes in their own container, in files or an embedded database. Of ${t.name}'s ${m((r) => r.coldStartMs)} ms cold start, ${db} took ${m((r) => r.databaseStartMs)} ms to accept connections and the app took ${m(appStart)} ms after that, including its migrations. At idle, ${db} used ${m((r) => dbOf(t, r, "idleMemoryByContainer"))} MiB and the app ${m(appIdle(t))} MiB. The whole-stack rows are what a self-hoster runs. The app-only rows leave the database server out, which is the closer comparison with a tool that embeds its storage, but ${t.name} can't run without one.`,
       "",
     )
   }
