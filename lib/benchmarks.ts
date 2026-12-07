@@ -85,7 +85,7 @@ export function benchmarkRows(
   }
 }
 
-export function inBenchmark(table: BenchmarkTable, toolId: string) {
+function inBenchmark(table: BenchmarkTable, toolId: string) {
   return table.tools.some((tool) => tool.id === toolId)
 }
 
