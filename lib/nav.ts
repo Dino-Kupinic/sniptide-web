@@ -10,7 +10,6 @@ import {
   LayoutTemplateIcon,
   LibraryBigIcon,
   Link2Icon,
-  LockKeyholeIcon,
   MailIcon,
   MonitorPlayIcon,
   NewspaperIcon,
@@ -29,6 +28,7 @@ import type { ComponentType } from "react"
 import { GitHubMark } from "@/components/github-mark"
 import { documentation, mcpEndpoint } from "./agent-docs"
 import { docsPages, links } from "./links"
+import { templatesPath } from "./templates"
 
 export type NavItem = {
   label: string
@@ -46,7 +46,7 @@ export type NavGroup = { label: string; items: NavItem[] }
 // The last column of a menu: one link with a picture, a sentence and a call to action.
 export type NavFeature = NavItem & {
   action: string
-  visual: "encrypted" | "terminal" | "github"
+  visual: "templates" | "terminal" | "github"
 }
 
 // The line under a menu's columns: an identifier worth copying, such as a command, or one link
@@ -124,13 +124,13 @@ export const navMenus: NavMenu[] = [
       },
     ],
     feature: {
-      label: "End-to-end encrypted pastes",
+      label: "New templates",
       description:
-        "Encrypt a paste in your browser, so the server stores only ciphertext and never the key.",
-      action: "See how it works",
-      href: docsPages.encryptedPastes,
-      icon: LockKeyholeIcon,
-      visual: "encrypted",
+        "Start a paste from more than 70 templates for agent files, deploys, docs and team plans.",
+      action: "Browse templates",
+      href: templatesPath,
+      icon: LayoutTemplateIcon,
+      visual: "templates",
     },
     strip: {
       kind: "copy",
@@ -225,7 +225,7 @@ export const navMenus: NavMenu[] = [
           {
             label: "Templates",
             description: "Copy agent files and config, from CLAUDE.md to Compose.",
-            href: "/templates",
+            href: templatesPath,
             icon: LayoutTemplateIcon,
           },
           {
