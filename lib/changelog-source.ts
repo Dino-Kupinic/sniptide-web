@@ -4,6 +4,7 @@ import {
   type ChangelogEntry,
   type GithubRelease,
   pickAnnouncement,
+  pickSiteAnnouncement,
   releasesRepo,
   toEntries,
 } from "./changelog"
@@ -52,6 +53,8 @@ export async function getChangelog(): Promise<ChangelogEntry[] | null> {
 
 // The bar above the header. Read through the same hourly cache as the changelog.
 export async function getAnnouncement(): Promise<Announcement | null> {
+  const site = pickSiteAnnouncement()
+  if (site) return site
   const entries = await getChangelog()
   return entries ? pickAnnouncement(entries) : null
 }

@@ -5,6 +5,7 @@ import {
   groupEntries,
   parseRelease,
   pickAnnouncement,
+  pickSiteAnnouncement,
   toEntries,
 } from "./changelog"
 
@@ -179,6 +180,7 @@ describe("announcement", () => {
       version: "0.77.0",
       title: "Custom links under your handle",
       href: "/changelog#v0.77.0",
+      action: "Read the changelog",
     })
   })
 
@@ -208,5 +210,21 @@ describe("announcement", () => {
     expect(
       pickAnnouncement(toEntries([release("v0.75.2", fix, "2026-11-09T00:00:00Z")]), now),
     ).toBeNull()
+  })
+})
+
+describe("site announcement", () => {
+  test("takes the bar while it runs and links to the templates", () => {
+    expect(pickSiteAnnouncement(Date.parse("2026-12-10T00:00:00Z"))).toEqual({
+      version: "templates-2026-12",
+      title: "New templates for agent files, deploys, docs and team plans",
+      href: "/templates",
+      action: "Browse templates",
+    })
+  })
+
+  test("is absent before it starts and after it ends", () => {
+    expect(pickSiteAnnouncement(Date.parse("2026-12-06T00:00:00Z"))).toBeNull()
+    expect(pickSiteAnnouncement(Date.parse("2026-12-21T00:00:00Z"))).toBeNull()
   })
 })
