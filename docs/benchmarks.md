@@ -4,7 +4,7 @@
 comparison pages, with the same method for every tool. The harness lives in
 `benchmarks/pastebins`, and its `README.md` explains the method and how anyone can rerun it with
 `./benchmarks/pastebins/bench.sh`. The blog post `content/blog/pastebin-benchmark.mdx` reports one
-run and says where Sniptide is slower.
+run, where Sniptide is faster and what its features cost.
 
 ## Where the figures come from
 
@@ -15,6 +15,9 @@ run and says where Sniptide is slower.
 - `RESULTS.md`, the report the workflow also prints in its job summary.
 - `summary.json`, every table cell as the report prints it, keyed by a row key such as
   `share-page-code-visible`, plus the run's date, runner and workflow run URL.
+
+Tables bold each row's best figure: the highest for a rate per second and the lowest for
+everything else.
 
 The site reads only `summary.json`, through `lib/benchmarks.ts`. `/benchmarks` shows its tables,
 and each comparison page shows Sniptide next to its tool through `compareBenchmark`. A row key that
@@ -29,8 +32,8 @@ leave an empty cell.
    `benchmarks/pastebins/results`, and run `bun report.ts` in `benchmarks/pastebins`. The report
    reads the run URL from the raw results, so `summary.json` links the right run.
 3. Read the prose on `/benchmarks` (`app/benchmarks/page.tsx`) against the new tables. The ranks in
-   the opening sentence come from the data, and the paragraphs on caching, PostgreSQL and where
-   Sniptide is slower are written by hand.
+   the opening sentence and the figures in the lists come from the data, and the table captions and
+   the paragraphs on caching and on which tools Sniptide is compared with are written by hand.
 4. Update `pageUpdated["/benchmarks"]` in `lib/sitemap.ts`.
 
 The blog post reports the run named in its Sources section. Leave its figures alone after a rerun,

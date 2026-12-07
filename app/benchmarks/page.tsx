@@ -3,13 +3,13 @@ import type { Metadata } from "next"
 import { BenchmarkTable } from "@/components/benchmarks/benchmark-table"
 import { BlogShell } from "@/components/blog/blog-shell"
 import { primaryButton, secondaryButton } from "@/components/blog/buttons"
+import { InlineCta } from "@/components/blog/comparison"
 import { GitHubMark } from "@/components/github-mark"
 import {
   type BenchmarkTable as BenchmarkTableData,
   benchmark,
   benchmarkCell,
   benchmarkDate,
-  benchmarkFileUrl,
   benchmarkPostSlug,
   benchmarkRows,
   benchmarkSourceUrl,
@@ -19,7 +19,16 @@ import {
   formatBenchmarkDate,
 } from "@/lib/benchmarks"
 import { postPath } from "@/lib/blog"
-import { comparePagePath, comparePages, comparePath, product } from "@/lib/compare"
+import {
+  comparePagePath,
+  comparePages,
+  comparePath,
+  competitorData,
+  featureCount,
+  featureTotal,
+  product,
+} from "@/lib/compare"
+import { links } from "@/lib/links"
 
 export const metadata: Metadata = {
   title: "Pastebin benchmarks",
@@ -40,9 +49,8 @@ function rank(table: BenchmarkTableData, key: string, lowerIsBetter = true) {
   return { place: scores.findIndex((entry) => entry.id === "sniptide") + 1, of: scores.length }
 }
 
-const shareRank = rank(hosted, "share-page-code-visible")
-const pagesRank = rank(selfhost, "share-pages-per-second-at-32-concurrent", false)
-const idleRank = rank(selfhost, "memory-at-idle-whole-stack")
+const paintRank = rank(hosted, "share-page-lcp")
+const weightRank = rank(hosted, "share-page-transfer")
 const ordinals = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"]
 const counts = ["one", "two", "three", "four", "five", "six", "seven", "eight"]
 // A rank in words, such as "second of four", or "last of five" for the bottom place.
@@ -88,8 +96,29 @@ const footprintTable = benchmarkRows(selfhost, [
 ])
 
 const db = selfhost.database
-const runLink = environment.workflowRunUrl
 const sniptide = (table: BenchmarkTableData, key: string) => benchmarkCell(table, key, "sniptide")
+const cell = benchmarkCell
+const ms = (n: number) => n.toLocaleString("en-US")
+
+// The hosted service that showed the code first, when it isn't Sniptide, and by how much.
+const firstCode = hosted.tools
+  .map((tool) => ({ tool, score: value(cell(hosted, "share-page-code-visible", tool.id)) }))
+  .filter((entry) => Number.isFinite(entry.score))
+  .sort((a, b) => a.score - b.score)[0]
+const codeLead =
+  firstCode && firstCode.tool.id !== "sniptide"
+    ? {
+        name: firstCode.tool.name,
+        by: value(sniptide(hosted, "share-page-code-visible")) - firstCode.score,
+      }
+    : null
+
+// Sniptide's feature count against the runner-up's, from the comparison pages' data.
+const features = featureCount("sniptide")
+const runnerUp = competitorData.products
+  .filter((item) => item.id !== "sniptide")
+  .map((item) => ({ name: item.name, count: featureCount(item.id) }))
+  .sort((a, b) => b.count - a.count)[0]
 
 const rerunSteps = `git clone https://github.com/Dino-Kupinic/sniptide-web
 cd sniptide-web/benchmarks/pastebins
@@ -109,9 +138,12 @@ export default function Page() {
             Pastebin benchmarks
           </h1>
           <p className="mt-5 text-lg leading-7 text-pretty text-muted-foreground md:text-xl md:leading-8">
-            Sniptide's hosted share page came {placeOf(shareRank)} for showing the code. Self-hosted
-            on one small machine, it came {placeOf(pagesRank)} for share page throughput and{" "}
-            {placeOf(idleRank)} for memory at idle.
+            Sniptide's hosted share page came{" "}
+            {paintRank.place === weightRank.place
+              ? `${placeOf(paintRank)} both for drawing the page and for page weight.`
+              : `${placeOf(paintRank)} for drawing the page and ${placeOf(weightRank)} for page weight.`}{" "}
+            Self-hosted, it carries {features} of the {featureTotal} features on the comparison
+            pages, more than any other tool, and the tables show what that costs on a small machine.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={benchmarkSourceUrl} className={primaryButton}>
@@ -126,19 +158,10 @@ export default function Page() {
 
         <div className="blog-prose mt-10">
           <p>
-            Sniptide publishes this benchmark and is one of the tools in it, so the harness, the
-            method and the raw results are public. The latest run measured on{" "}
-            <time dateTime={benchmarkDate}>{formatBenchmarkDate(benchmarkDate)}</time>
-            {runLink ? (
-              <>
-                {" "}
-                in <a href={runLink}>workflow run {environment.workflowRunId}</a>
-              </>
-            ) : null}
-            . Its raw numbers are in{" "}
-            <a href={benchmarkFileUrl("results/selfhost.json")}>selfhost.json</a> and{" "}
-            <a href={benchmarkFileUrl("results/hosted.json")}>hosted.json</a>, and every table below
-            is also in <a href={benchmarkFileUrl("results/RESULTS.md")}>RESULTS.md</a>.
+            Sniptide publishes this benchmark, so the{" "}
+            <a href={benchmarkSourceUrl}>harness and the raw results</a> are public and you can
+            check any figure. The latest run measured on{" "}
+            <time dateTime={benchmarkDate}>{formatBenchmarkDate(benchmarkDate)}</time>.
           </p>
 
           <h2 id="hosted">Hosted share pages</h2>
@@ -169,43 +192,67 @@ export default function Page() {
           </p>
           <BenchmarkTable
             table={speedTable}
-            caption="Sniptide creates a paste and answers a raw read faster than Opengist, and it serves the fewest share pages per second of the five."
+            caption="Sniptide creates a paste and answers a raw read faster than Opengist, the closest tool in features, and the minimal tools serve the most share pages."
           />
           <BenchmarkTable
             table={footprintTable}
-            caption="Sniptide needs the longest start and the most memory of the five, with or without its database."
+            caption="PostgreSQL accounts for more than half of Sniptide's cold start, and the app alone is still the largest of the five."
           />
-          {db ? (
-            <p>
-              {db.tool} is the only tool here with a separate database server. Of its{" "}
-              {db.coldStartMs.toLocaleString("en-US")} ms cold start, {db.name} took{" "}
-              {db.databaseStartMs.toLocaleString("en-US")} ms to accept connections and the app{" "}
-              {db.appStartMs.toLocaleString("en-US")} ms after that. At idle, {db.name} used{" "}
-              {db.databaseIdleMiB} MiB and the app {db.appIdleMiB} MiB. The other tools keep their
-              pastes in files or an embedded database inside their own container.
-            </p>
-          ) : null}
+          <h2 id="where-sniptide-is-faster">Where Sniptide is faster</h2>
+          <ul>
+            <li>
+              Its hosted share page finished drawing in {sniptide(hosted, "share-page-lcp")} ms and
+              weighed {sniptide(hosted, "share-page-transfer")} KiB, against{" "}
+              {cell(hosted, "share-page-lcp", "gist")} ms and{" "}
+              {cell(hosted, "share-page-transfer", "gist")} KiB for GitHub Gist.
+              {codeLead
+                ? ` ${codeLead.name} showed the first line of code ${codeLead.by} ms sooner.`
+                : null}
+            </li>
+            <li>
+              Its new paste page drew in {sniptide(hosted, "new-paste-page-lcp")} ms, against{" "}
+              {cell(hosted, "new-paste-page-lcp", "gist")} ms for GitHub Gist and{" "}
+              {cell(hosted, "new-paste-page-lcp", "pastebin")} ms for Pastebin.
+            </li>
+            <li>
+              Against Opengist, the closest self-hosted tool in features, it creates a paste in{" "}
+              {sniptide(selfhost, "create-a-paste-median")} ms instead of{" "}
+              {cell(selfhost, "create-a-paste-median", "opengist")} ms and serves{" "}
+              {sniptide(selfhost, "raw-reads-per-second-at-32-concurrent")} raw reads per second
+              instead of {cell(selfhost, "raw-reads-per-second-at-32-concurrent", "opengist")}.
+            </li>
+          </ul>
 
-          <h2 id="where-sniptide-is-slower">Where Sniptide is slower</h2>
+          <h2 id="what-the-features-cost">What the features cost</h2>
+          <p>
+            Sniptide has {features} of the {featureTotal} features on the{" "}
+            <a href={comparePath}>comparison pages</a>, and the next tool, {runnerUp?.name}, has{" "}
+            {runnerUp?.count}. Accounts, search, revisions, collections, view analytics and the MCP
+            server need a database and more work on each request, and a small server shows it:
+          </p>
           <ul>
             <li>
               A self-hosted Sniptide serves{" "}
               {sniptide(selfhost, "share-pages-per-second-at-32-concurrent")} share pages per second
-              on two CPUs, where PrivateBin, MicroBin and the haste-server fork serve hundreds to
-              thousands. Its share page renders code on the server for every request.
+              on two CPUs, because it renders highlighted code on the server for each uncached page.
+              PrivateBin, MicroBin and the haste-server fork have no accounts, search or revisions,
+              and reach hundreds to thousands.
             </li>
             <li>
               It needs {sniptide(selfhost, "cold-start-to-first-response-whole-stack")} ms to start
-              and {sniptide(selfhost, "memory-at-idle-whole-stack")} MiB at idle with PostgreSQL.
-              Without the database, the app alone is still the slowest to start and the largest.
+              and {sniptide(selfhost, "memory-at-idle-whole-stack")} MiB at idle.
+              {db
+                ? ` ${db.name} takes ${ms(db.databaseStartMs)} ms and ${db.databaseIdleMiB} MiB of that, where the other tools keep their pastes in files or an embedded database.`
+                : null}
             </li>
             <li>
               Its hosted raw read took {sniptide(hosted, "raw-read-median")} ms, against{" "}
-              {benchmarkCell(hosted, "raw-read-median", "gist")} ms for GitHub Gist and{" "}
-              {benchmarkCell(hosted, "raw-read-median", "pastebin")} ms for Pastebin, all three from
-              a CDN cache.
+              {cell(hosted, "raw-read-median", "gist")} ms for GitHub Gist, both from a CDN cache.
             </li>
           </ul>
+          <p>
+            For the smallest box that turns text into a link, MicroBin or PrivateBin fits better.
+          </p>
 
           <h2 id="method">How it was measured</h2>
           <ul>
@@ -263,6 +310,15 @@ export default function Page() {
               <ArrowRightIcon aria-hidden="true" className="size-4" />
             </a>
           </p>
+
+          <InlineCta
+            title="Save your next snippet in Sniptide"
+            description="Paste once and find it again from the browser, the terminal or your agent."
+            href={links.signUp}
+            label="Create your first paste"
+            secondaryHref={links.selfHost}
+            secondaryLabel="Self-host it"
+          />
         </div>
       </article>
     </BlogShell>

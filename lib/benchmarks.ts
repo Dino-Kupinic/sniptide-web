@@ -11,7 +11,6 @@ export const benchmarksDescription =
 
 const repo = "https://github.com/Dino-Kupinic/sniptide-web"
 export const benchmarkSourceUrl = `${repo}/tree/main/benchmarks/pastebins`
-export const benchmarkFileUrl = (file: string) => `${repo}/blob/main/benchmarks/pastebins/${file}`
 export const benchmarkWorkflowUrl = `${repo}/actions/workflows/benchmark.yml`
 
 export type BenchmarkTable = {

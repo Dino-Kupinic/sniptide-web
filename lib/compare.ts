@@ -458,3 +458,13 @@ export function compareStructuredData(page: ComparePage) {
 
 export const compareDescription =
   "How Sniptide compares to Gist, Pastebin, PrivateBin, Opengist, MicroBin, Hastebin and Pastes.io, with a source for every fact and when each tool fits better."
+
+// How many rows of the comparison tables a product fully supports: every fact that is a yes or a
+// note such as "Up to 10", leaving out no, not documented and partial support.
+export function featureCount(id: string) {
+  return Object.values(product(id).facts).filter(
+    (fact) => fact.value !== "–" && fact.value !== "?" && !fact.value.startsWith("~"),
+  ).length
+}
+
+export const featureTotal = competitorData.features.length

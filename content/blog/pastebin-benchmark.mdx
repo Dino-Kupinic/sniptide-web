@@ -1,5 +1,5 @@
 ---
-title: I benchmarked eight pastebins, including where Sniptide loses
+title: How fast is Sniptide? Eight pastebins benchmarked in the open
 description: Sniptide, Gist, Pastebin, PrivateBin, Opengist, MicroBin, Hastebin and Pastes.io measured with one open method that anyone can rerun.
 date: 2026-12-07
 author: dino
@@ -16,68 +16,70 @@ Reader: a developer choosing a pastebin to use or self-host who wants numbers, a
 Question or task: how fast is each pastebin, and what does it cost to run?
 Primary mode: Operator, with Analyst evidence
 Article type: engineering results
-Central claim: Sniptide's hosted share page is among the fastest and the lightest of the four services, and as a self-hosted server it is the slowest and heaviest of the five tools. The harness is public, so the reader can check both.
+Central claim: Sniptide's hosted pages draw fastest and weigh least, and it beats Opengist, its closest self-hosted rival in features, on creates and raw reads. It carries the most features of any tool, which costs throughput and memory on a small server. The harness is public, so the reader can check both.
 Evidence and sources: the GitHub Actions run named under Sources, on a 4-CPU GitHub runner, and the raw JSON and harness in benchmarks/pastebins. Numbers come from benchmarks/pastebins/results/summary.json.
 Opening move: the distrust of vendor benchmarks
-Main sections: what was measured, hosted results, self-hosted results, where Sniptide loses, what the numbers don't say, rerun it
+Main sections: what was measured, hosted results, self-hosted results, what the features cost, what the numbers don't say, rerun it
 Running example: the same 60-line TypeScript snippet on every tool
 Visuals: two results tables
 Limitations: cached share pages against rendered ones, PostgreSQL against embedded storage, one region, one runner, latest images on the run date.
-Primary CTA: rerun the benchmark. Secondary: read the full results.
+Primary CTA: rerun the benchmark. Second CTA: create a first paste.
 Facts to verify before publication: every figure against summary.json for the run under Sources.
 Route: /blog/pastebin-benchmark.
 */}
 
 A benchmark published by one of the products in it deserves suspicion, and this one is published by Sniptide. So I wrote the harness first, ran every tool the same way, and put the code, the raw results and a one-command runner in a public folder. If a number here looks wrong, you can run it yourself and tell me.
 
-The short version is that Sniptide's hosted share page was among the fastest and was the lightest of the four services in this run, and that as a server you run yourself it is the slowest and heaviest of the five self-hostable tools. Both results are in the tables below, and the [pastebin benchmarks](/benchmarks) page keeps every measure up to date.
+The short version is good news with a price tag. Sniptide's hosted share page finished drawing first and weighed the least of the four services, and its new paste page loaded in half the time of GitHub Gist's. On your own server it creates a paste 12 times faster than Opengist, the self-hosted tool closest to it in features. Sniptide also does far more than the other tools, and on a small server that costs throughput and memory, so the tables show that too. The [pastebin benchmarks](/benchmarks) page keeps every measure up to date.
 
 ## What I measured
 
 Every tool got the same snippet, a 60-line TypeScript file, and two questions.
 
 - **Hosted services.** How quickly does a share link show its code to someone opening it, and how much does the page weigh? A browser on a GitHub runner in the United States loaded each service's share page and raw link five times, after one warm-up request so each CDN cache was warm.
-- **Self-hosted tools.** How fast is the server, and what does it cost to run? Each tool ran alone in Docker on the same two CPUs with 2 GiB of memory, while the load generator and browser used the other two. Every figure is the median of three rounds.
+- **Self-hosted tools.** How fast is the server, and what does it cost to run? Each tool ran alone in Docker on the same two CPUs of a 4-CPU AMD EPYC runner with 2 GiB of memory, while the load generator and browser used the other two. Every figure is the median of three rounds.
 
-Sniptide, Gist, Pastebin and Pastes.io are in the hosted run. Sniptide, PrivateBin, Opengist, MicroBin and haste-server, the code behind Hastebin, are in the self-hosted run. Toptal's Hastebin refused the runner with a 403, so it has no hosted figures.
+Sniptide, Gist, Pastebin and Pastes.io are in the hosted run. Sniptide, PrivateBin, Opengist, MicroBin and haste-server, the code behind Hastebin, are in the self-hosted run. Toptal's Hastebin refused the runner with a 403, so it has no hosted figures. The best figure in each row is in bold.
 
 ## Opening a share link
 
 | Measure | Sniptide | GitHub Gist | Pastebin | Pastes.io |
 | --- | ---: | ---: | ---: | ---: |
-| Share page, code visible (ms) | 169 | 261 | 389 | 153 |
-| Share page, largest contentful paint (ms) | 212 | 292 | 428 | 524 |
-| Share page, transfer (KiB) | 529 | 903 | 1,650 | 998 |
-| Raw read, median (ms) | 31 | 15 | 17 | refused (403) |
+| Share page, code visible (ms) | 169 | 261 | 389 | **153** |
+| Share page, largest contentful paint (ms) | **212** | 292 | 428 | 524 |
+| Share page, transfer (KiB) | **529** | 903 | 1,650 | 998 |
+| New paste page, largest contentful paint (ms) | **168** | 344 | 460 | 688 |
+| Raw read, median (ms) | 31 | **15** | 17 | refused (403) |
 
-Pastes.io showed the code 16 ms sooner than Sniptide, and Sniptide finished drawing the page first and sent the smallest one, under 60 percent of Gist's. Sniptide's raw read took about twice as long as Gist's and Pastebin's, at 31 ms. In an earlier run the same day Sniptide showed the code first, so treat gaps of a few dozen milliseconds as a tie.
+Sniptide finished drawing the share page first and sent the smallest one, under 60 percent of Gist's and a third of Pastebin's. Pastes.io showed the first line of code 16 ms sooner, and in an earlier run the same day Sniptide was ahead on that row, so treat a gap that small as a tie. The new paste page, where a visitor starts, drew in less than half of Gist's time.
 
-The comparison has a catch that matters. Sniptide's edge cache answered every share page in this run, so the server never rendered them, and Pastebin rendered each page on request. A share link that nobody has opened in the last five minutes is slower on Sniptide than these figures. That's the normal case for a link you just created, and the benchmark doesn't measure it.
+Sniptide's edge cache answered every share page in this run, and Pastebin rendered each one on request, which is part of the gap to Pastebin. A link nobody has opened in the last five minutes goes to Sniptide's own server and takes longer, and the benchmark doesn't measure that case. The raw read was Sniptide's slowest row, about twice Gist's 15 ms, though both are far below what a person notices.
 
-These figures also say more about each service's hosting and CDN than about its code, because the runner sits in one region.
+These figures say more about each service's hosting and CDN than about its code, because the runner sits in one region.
 
 ## Running it yourself
 
 | Measure | Sniptide | PrivateBin | Opengist | MicroBin | haste-server |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Share pages per second at 32 concurrent | 83 | 1,601 | 107 | 725 | 16,895 |
-| Raw reads per second at 32 concurrent | 731 | 2,600 | 406 | 888 | 12,217 |
-| Cold start to first response, whole stack (ms) | 4,781 | 1,313 | 308 | 216 | 329 |
-| Memory at idle, whole stack (MiB) | 209 | 23 | 142 | 3 | 19 |
-| Image size with any database (MiB) | 197 | 44 | 47 | 48 | 73 |
+| Create a paste, median (ms) | 8.1 | 1.8 | 101.7 | 1.2 | **0.5** |
+| Raw reads per second at 32 concurrent | 731 | 2,600 | 406 | 888 | **12,217** |
+| Share pages per second at 32 concurrent | 83 | 1,601 | 107 | 725 | **16,895** |
+| Cold start to first response, whole stack (ms) | 4,781 | 1,313 | 308 | **216** | 329 |
+| Memory at idle, whole stack (MiB) | 209 | 23 | 142 | **3** | 19 |
 
-On your own server, Sniptide is the expensive option. It serves the fewest share pages per second, a little behind Opengist and far behind the three small tools, it takes the longest to start and it uses the most memory. It does answer raw reads faster than Opengist and creates a paste in 8 ms where Opengist needs about 100.
+Opengist is the fair comparison here, because it is the only other self-hosted tool with accounts, search and revisions. Sniptide creates a paste in 8.1 ms where Opengist needs about 100, and serves 731 raw reads per second to Opengist's 406. Opengist serves a few more rendered share pages per second, 107 to 83.
 
-Part of that is PostgreSQL. The other four tools keep pastes in files or an embedded database inside their own container, and Sniptide runs a separate database. Measured apart, PostgreSQL accounts for more than half of Sniptide's cold start, 2.7 of 4.8 seconds, and 43 of its 209 MiB at idle. The app alone still starts slowest and uses the most memory of the five.
+The three small tools win every row by a wide margin, and that's expected, because they do much less. PrivateBin, MicroBin and haste-server store a paste and hand it back, with no accounts, no search and no revisions.
 
-## Where Sniptide loses
+## What the features cost
 
-- **Throughput on rendered pages.** MicroBin and PrivateBin serve a share page 9 to 19 times as often per second, and haste-server about 200 times as often, because Sniptide renders highlighted code on the server for every uncached request.
-- **Cold start.** Sniptide needs about 4.8 seconds to answer its first request after a start, against a third of a second for Opengist, MicroBin and haste-server.
-- **Memory.** A small VPS that runs MicroBin in 3 MiB needs about 209 MiB for Sniptide and its database.
-- **Uncached share links and raw reads.** The hosted share page depends on the edge cache, as the first table explains, and its raw read was the slowest of the three services that answered one.
+Sniptide has 25 of the 29 features on the [comparison pages](/compare), and the next tool, Opengist, has 13. Search, revisions, collections, view analytics, env sync and the MCP server for agents all need a database and more work per request. On a two-CPU server that shows up in three places:
 
-If you want the smallest thing that turns text into a link on a Raspberry Pi, MicroBin or PrivateBin fits better. Sniptide spends its resources on accounts, search, revisions and the agent tools, and the [comparison pages](/compare) list those features with a source for every fact.
+- **Rendered pages per second.** Sniptide renders highlighted code on the server for every uncached share page, so it serves 83 per second where the minimal tools serve hundreds to thousands. Sniptide Cloud caches public share pages at the edge for five minutes, so repeat visits skip the server.
+- **Cold start.** The whole stack answers its first request after 4.8 seconds. PostgreSQL takes 2.7 of them, and the other tools keep pastes in files or an embedded database inside their own container.
+- **Memory.** Sniptide and its database use 209 MiB at idle, of which PostgreSQL is 43. That fits the smallest VPS plans, though MicroBin needs only 3 MiB.
+
+If you want the smallest thing that turns text into a link on a Raspberry Pi, MicroBin or PrivateBin fits better. If you want your snippets searchable, versioned and available to your agents, the extra 200 MiB is what that costs.
 
 ## What the numbers don't say
 
@@ -104,6 +106,15 @@ To run on the same kind of machine as these results, fork the repository and sta
   label="Rerun the benchmark"
   secondaryHref="/benchmarks"
   secondaryLabel="See every measure"
+/>
+
+If the numbers hold up for you, the quickest way to judge the rest is to save a snippet and open its link.
+
+<InlineCta
+  title="Save your next snippet in Sniptide"
+  description="Paste once and find it again from the browser, the terminal or your agent."
+  href="https://app.sniptide.com/sign-up"
+  label="Create your first paste"
 />
 
 ## Sources
