@@ -521,6 +521,41 @@ p {
   font-weight: 600;
 }
 
+/* Benchmark tables (components/benchmarks/benchmark-table.tsx) hold figures, which align right
+   in tabular numerals so they line up down a column. The measure names the row, so it stays left. */
+.blog-prose .benchmark-table :is(th, td):not(:first-child) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-prose .benchmark-table tbody th {
+  border-top: 1px solid var(--border);
+  font-weight: 400;
+}
+
+/* Wide enough screens fit every column, and phones scroll the table at its natural width so
+   tool names don't wrap into tall headers. */
+@media (width >= 40rem) {
+  .blog-prose .benchmark-table .blog-table table {
+    width: 100%;
+  }
+}
+
+.blog-prose .benchmark-table :is(th, td):not(:first-child) .blog-cell {
+  min-width: 4.5rem;
+}
+
+.blog-prose .benchmark-table :is(th, td):first-child .blog-cell {
+  min-width: 10rem;
+  max-width: 15rem;
+}
+
+@media (width >= 64rem) {
+  .blog-prose .benchmark-table[data-wide] {
+    margin-inline: -6rem;
+  }
+}
+
 .blog-prose .blog-mark-yes {
   display: inline-flex;
   width: 1.5rem;

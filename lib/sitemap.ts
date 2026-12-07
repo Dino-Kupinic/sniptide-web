@@ -8,6 +8,7 @@ import { siteUrl } from "./site"
 export const pageUpdated: Record<string, string> = {
   "/": "2026-11-24",
   "/about": "2026-10-28",
+  "/benchmarks": "2026-12-07",
   "/acceptable-use": "2026-11-24",
   "/brand": "2026-11-05",
   "/contact": "2026-10-28",

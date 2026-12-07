@@ -1,0 +1,665 @@
+{
+  "date": "2026-12-07T13:48:01.547Z",
+  "region": "GitHub-hosted runner (Azure, United States)",
+  "results": {
+    "sniptide": {
+      "name": "Sniptide",
+      "start": {
+        "url": "https://app.sniptide.com/new",
+        "n": 5,
+        "failures": 0,
+        "statuses": [200],
+        "cacheStatuses": { "EXPIRED": 1, "HIT": 4 },
+        "errors": [],
+        "codeVisibleMs": null,
+        "fcpMs": 168,
+        "lcpMs": 168,
+        "loadMs": 272.3,
+        "transferKiB": 739,
+        "requests": 43,
+        "samples": [
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 1616,
+            "lcpMs": 1616,
+            "loadMs": 2376.3,
+            "transferKiB": 615.4,
+            "requests": 42,
+            "status": 200,
+            "cacheStatus": "EXPIRED"
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 164,
+            "lcpMs": 164,
+            "loadMs": 433.2,
+            "transferKiB": 753.7,
+            "requests": 43,
+            "status": 200,
+            "cacheStatus": "HIT"
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 236,
+            "lcpMs": 236,
+            "loadMs": 272.3,
+            "transferKiB": 739,
+            "requests": 43,
+            "status": 200,
+            "cacheStatus": "HIT"
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 100,
+            "lcpMs": 100,
+            "loadMs": 205.7,
+            "transferKiB": 739,
+            "requests": 43,
+            "status": 200,
+            "cacheStatus": "HIT"
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 168,
+            "lcpMs": 168,
+            "loadMs": 196.5,
+            "transferKiB": 739,
+            "requests": 43,
+            "status": 200,
+            "cacheStatus": "HIT"
+          }
+        ]
+      },
+      "share": {
+        "url": "https://app.sniptide.com/4KL3hwAd",
+        "n": 5,
+        "failures": 0,
+        "statuses": [200],
+        "cacheStatuses": { "HIT": 5 },
+        "errors": [],
+        "codeVisibleMs": 169.3,
+        "fcpMs": 212,
+        "lcpMs": 212,
+        "loadMs": 184,
+        "transferKiB": 529.3,
+        "requests": 28,
+        "samples": [
+          {
+            "codeVisibleMs": 188.1,
+            "fcpMs": 228,
+            "lcpMs": 228,
+            "loadMs": 849.3,
+            "transferKiB": 529.3,
+            "requests": 28,
+            "status": 200,
+            "cacheStatus": "HIT"
+          },
+          {
+            "codeVisibleMs": 169.3,
+            "fcpMs": 216,
+            "lcpMs": 216,
+            "loadMs": 178.8,
+            "transferKiB": 529.3,
+            "requests": 28,
+            "status": 200,
+            "cacheStatus": "HIT"
+          },
+          {
+            "codeVisibleMs": 131,
+            "fcpMs": 176,
+            "lcpMs": 176,
+            "loadMs": 184,
+            "transferKiB": 529.3,
+            "requests": 28,
+            "status": 200,
+            "cacheStatus": "HIT"
+          },
+          {
+            "codeVisibleMs": 131.8,
+            "fcpMs": 168,
+            "lcpMs": 168,
+            "loadMs": 186.5,
+            "transferKiB": 529.2,
+            "requests": 28,
+            "status": 200,
+            "cacheStatus": "HIT"
+          },
+          {
+            "codeVisibleMs": 175.4,
+            "fcpMs": 212,
+            "lcpMs": 212,
+            "loadMs": 178.6,
+            "transferKiB": 529.3,
+            "requests": 28,
+            "status": 200,
+            "cacheStatus": "HIT"
+          }
+        ]
+      },
+      "raw": {
+        "url": "https://app.sniptide.com/4KL3hwAd/raw",
+        "statuses": [200],
+        "cacheStatuses": { "HIT": 20 },
+        "bytes": 1769,
+        "n": 20,
+        "p50": 30.67,
+        "p95": 78.43,
+        "p99": 87.8,
+        "min": 16.89,
+        "max": 87.8
+      }
+    },
+    "gist": {
+      "name": "GitHub Gist",
+      "start": {
+        "url": "https://gist.github.com/",
+        "n": 5,
+        "failures": 0,
+        "statuses": [200],
+        "cacheStatuses": {},
+        "errors": [],
+        "codeVisibleMs": null,
+        "fcpMs": 344,
+        "lcpMs": 344,
+        "loadMs": 401.6,
+        "transferKiB": 917,
+        "requests": 55,
+        "samples": [
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 592,
+            "lcpMs": 592,
+            "loadMs": 656.3,
+            "transferKiB": 917.1,
+            "requests": 55,
+            "status": 200,
+            "cacheStatus": null
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 344,
+            "lcpMs": 344,
+            "loadMs": 401.6,
+            "transferKiB": 917,
+            "requests": 55,
+            "status": 200,
+            "cacheStatus": null
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 440,
+            "lcpMs": 440,
+            "loadMs": 410.7,
+            "transferKiB": 917.1,
+            "requests": 55,
+            "status": 200,
+            "cacheStatus": null
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 300,
+            "lcpMs": 300,
+            "loadMs": 370.8,
+            "transferKiB": 917,
+            "requests": 55,
+            "status": 200,
+            "cacheStatus": null
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 324,
+            "lcpMs": 324,
+            "loadMs": 377.4,
+            "transferKiB": 917,
+            "requests": 55,
+            "status": 200,
+            "cacheStatus": null
+          }
+        ]
+      },
+      "share": {
+        "url": "https://gist.github.com/Dino-Kupinic/f8bccd0cc570bfc323c31a86f73d7c28",
+        "n": 5,
+        "failures": 0,
+        "statuses": [200],
+        "cacheStatuses": {},
+        "errors": [],
+        "codeVisibleMs": 261.2,
+        "fcpMs": 292,
+        "lcpMs": 292,
+        "loadMs": 354.5,
+        "transferKiB": 903.4,
+        "requests": 50,
+        "samples": [
+          {
+            "codeVisibleMs": 533.4,
+            "fcpMs": 568,
+            "lcpMs": 568,
+            "loadMs": 549.8,
+            "transferKiB": 903.4,
+            "requests": 50,
+            "status": 200,
+            "cacheStatus": null
+          },
+          {
+            "codeVisibleMs": 535.6,
+            "fcpMs": 576,
+            "lcpMs": 576,
+            "loadMs": 544.5,
+            "transferKiB": 903.3,
+            "requests": 50,
+            "status": 200,
+            "cacheStatus": null
+          },
+          {
+            "codeVisibleMs": 259.7,
+            "fcpMs": 276,
+            "lcpMs": 276,
+            "loadMs": 337.4,
+            "transferKiB": 903.4,
+            "requests": 50,
+            "status": 200,
+            "cacheStatus": null
+          },
+          {
+            "codeVisibleMs": 240.1,
+            "fcpMs": 264,
+            "lcpMs": 264,
+            "loadMs": 324.8,
+            "transferKiB": 903.4,
+            "requests": 50,
+            "status": 200,
+            "cacheStatus": null
+          },
+          {
+            "codeVisibleMs": 261.2,
+            "fcpMs": 292,
+            "lcpMs": 292,
+            "loadMs": 354.5,
+            "transferKiB": 903.4,
+            "requests": 50,
+            "status": 200,
+            "cacheStatus": null
+          }
+        ]
+      },
+      "raw": {
+        "url": "https://gist.githubusercontent.com/Dino-Kupinic/f8bccd0cc570bfc323c31a86f73d7c28/raw",
+        "statuses": [200],
+        "cacheStatuses": { "HIT": 20 },
+        "bytes": 1768,
+        "n": 20,
+        "p50": 14.7,
+        "p95": 14.94,
+        "p99": 20.47,
+        "min": 14.54,
+        "max": 20.47
+      }
+    },
+    "pastebin": {
+      "name": "Pastebin",
+      "start": {
+        "url": "https://pastebin.com/",
+        "n": 5,
+        "failures": 0,
+        "statuses": [200],
+        "cacheStatuses": { "DYNAMIC": 5 },
+        "errors": [],
+        "codeVisibleMs": null,
+        "fcpMs": 460,
+        "lcpMs": 460,
+        "loadMs": 625,
+        "transferKiB": 1745.8,
+        "requests": 94,
+        "samples": [
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 420,
+            "lcpMs": 420,
+            "loadMs": 1545.9,
+            "transferKiB": 1819.8,
+            "requests": 161,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 464,
+            "lcpMs": 464,
+            "loadMs": 624.8,
+            "transferKiB": 1746.9,
+            "requests": 93,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 528,
+            "lcpMs": 528,
+            "loadMs": 661,
+            "transferKiB": 1743.3,
+            "requests": 94,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 460,
+            "lcpMs": 460,
+            "loadMs": 625,
+            "transferKiB": 1745.5,
+            "requests": 104,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 416,
+            "lcpMs": 416,
+            "loadMs": 585.5,
+            "transferKiB": 1745.8,
+            "requests": 91,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          }
+        ]
+      },
+      "share": {
+        "url": "https://pastebin.com/mAAFEdnf",
+        "n": 5,
+        "failures": 0,
+        "statuses": [200],
+        "cacheStatuses": { "DYNAMIC": 5 },
+        "errors": [],
+        "codeVisibleMs": 389.2,
+        "fcpMs": 412,
+        "lcpMs": 428,
+        "loadMs": 567,
+        "transferKiB": 1650,
+        "requests": 96,
+        "samples": [
+          {
+            "codeVisibleMs": 922,
+            "fcpMs": 372,
+            "lcpMs": 1004,
+            "loadMs": 1660.2,
+            "transferKiB": 1741,
+            "requests": 159,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          },
+          {
+            "codeVisibleMs": 293.2,
+            "fcpMs": 344,
+            "lcpMs": 344,
+            "loadMs": 467.5,
+            "transferKiB": 1644.7,
+            "requests": 79,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          },
+          {
+            "codeVisibleMs": 389.2,
+            "fcpMs": 428,
+            "lcpMs": 428,
+            "loadMs": 567,
+            "transferKiB": 1651.4,
+            "requests": 104,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          },
+          {
+            "codeVisibleMs": 403.8,
+            "fcpMs": 432,
+            "lcpMs": 432,
+            "loadMs": 579,
+            "transferKiB": 1650,
+            "requests": 96,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          },
+          {
+            "codeVisibleMs": 364.6,
+            "fcpMs": 412,
+            "lcpMs": 412,
+            "loadMs": 538.7,
+            "transferKiB": 1647.2,
+            "requests": 88,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          }
+        ]
+      },
+      "raw": {
+        "url": "https://pastebin.com/raw/mAAFEdnf",
+        "statuses": [200],
+        "cacheStatuses": { "HIT": 20 },
+        "bytes": 1827,
+        "n": 20,
+        "p50": 17.31,
+        "p95": 21.56,
+        "p99": 21.94,
+        "min": 13.84,
+        "max": 21.94
+      }
+    },
+    "hastebin": {
+      "name": "Hastebin (Toptal)",
+      "start": {
+        "url": "https://www.toptal.com/developers/hastebin",
+        "n": 5,
+        "failures": 0,
+        "statuses": [403],
+        "cacheStatuses": {},
+        "errors": [],
+        "codeVisibleMs": null,
+        "fcpMs": 116,
+        "lcpMs": 116,
+        "loadMs": 103.4,
+        "transferKiB": 10.3,
+        "requests": 4,
+        "samples": [
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 180,
+            "lcpMs": 180,
+            "loadMs": 166,
+            "transferKiB": 10.3,
+            "requests": 4,
+            "status": 403,
+            "cacheStatus": null
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 96,
+            "lcpMs": 96,
+            "loadMs": 83.4,
+            "transferKiB": 10.3,
+            "requests": 4,
+            "status": 403,
+            "cacheStatus": null
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 116,
+            "lcpMs": 116,
+            "loadMs": 103.4,
+            "transferKiB": 10.3,
+            "requests": 4,
+            "status": 403,
+            "cacheStatus": null
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 128,
+            "lcpMs": 128,
+            "loadMs": 115.8,
+            "transferKiB": 10.3,
+            "requests": 4,
+            "status": 403,
+            "cacheStatus": null
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 100,
+            "lcpMs": 100,
+            "loadMs": 80.8,
+            "transferKiB": 10.3,
+            "requests": 4,
+            "status": 403,
+            "cacheStatus": null
+          }
+        ]
+      },
+      "share": null,
+      "raw": null
+    },
+    "pastesio": {
+      "name": "Pastes.io",
+      "start": {
+        "url": "https://pastes.io/",
+        "n": 5,
+        "failures": 0,
+        "statuses": [200],
+        "cacheStatuses": { "DYNAMIC": 5 },
+        "errors": [],
+        "codeVisibleMs": null,
+        "fcpMs": 596,
+        "lcpMs": 688,
+        "loadMs": 572.9,
+        "transferKiB": 949.4,
+        "requests": 66,
+        "samples": [
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 692,
+            "lcpMs": 796,
+            "loadMs": 763.3,
+            "transferKiB": 915.9,
+            "requests": 66,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 596,
+            "lcpMs": 688,
+            "loadMs": 650.1,
+            "transferKiB": 922.9,
+            "requests": 66,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 472,
+            "lcpMs": 600,
+            "loadMs": 565.9,
+            "transferKiB": 957.7,
+            "requests": 66,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 616,
+            "lcpMs": 764,
+            "loadMs": 572.9,
+            "transferKiB": 955.7,
+            "requests": 66,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          },
+          {
+            "codeVisibleMs": null,
+            "fcpMs": 416,
+            "lcpMs": 524,
+            "loadMs": 487.1,
+            "transferKiB": 949.4,
+            "requests": 66,
+            "status": 200,
+            "cacheStatus": "DYNAMIC"
+          }
+        ]
+      },
+      "share": {
+        "url": "https://pastes.io/nGLLmr9V",
+        "n": 5,
+        "failures": 0,
+        "statuses": [200],
+        "cacheStatuses": { "MISS": 1, "HIT": 4 },
+        "errors": [],
+        "codeVisibleMs": 152.8,
+        "fcpMs": 384,
+        "lcpMs": 524,
+        "loadMs": 490.8,
+        "transferKiB": 997.7,
+        "requests": 85,
+        "samples": [
+          {
+            "codeVisibleMs": 435.4,
+            "fcpMs": 752,
+            "lcpMs": 780,
+            "loadMs": 845.2,
+            "transferKiB": 993.9,
+            "requests": 85,
+            "status": 200,
+            "cacheStatus": "MISS"
+          },
+          {
+            "codeVisibleMs": 149.5,
+            "fcpMs": 384,
+            "lcpMs": 524,
+            "loadMs": 490.8,
+            "transferKiB": 997,
+            "requests": 85,
+            "status": 200,
+            "cacheStatus": "HIT"
+          },
+          {
+            "codeVisibleMs": 158.3,
+            "fcpMs": 324,
+            "lcpMs": 376,
+            "loadMs": 310.7,
+            "transferKiB": 999.2,
+            "requests": 85,
+            "status": 200,
+            "cacheStatus": "HIT"
+          },
+          {
+            "codeVisibleMs": 152.8,
+            "fcpMs": 344,
+            "lcpMs": 476,
+            "loadMs": 448.3,
+            "transferKiB": 1000.8,
+            "requests": 85,
+            "status": 200,
+            "cacheStatus": "HIT"
+          },
+          {
+            "codeVisibleMs": 151.1,
+            "fcpMs": 424,
+            "lcpMs": 540,
+            "loadMs": 506.3,
+            "transferKiB": 997.7,
+            "requests": 85,
+            "status": 200,
+            "cacheStatus": "HIT"
+          }
+        ]
+      },
+      "raw": {
+        "url": "https://pastes.io/raw/nGLLmr9V",
+        "statuses": [403],
+        "cacheStatuses": { "BYPASS": 20 },
+        "bytes": 52,
+        "n": 20,
+        "p50": 100.4,
+        "p95": 127.25,
+        "p99": 261.01,
+        "min": 94.58,
+        "max": 261.01
+      }
+    }
+  }
+}

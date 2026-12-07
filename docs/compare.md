@@ -2,8 +2,12 @@
 
 The pages at `/compare` compare Sniptide with one other tool each: GitHub Gist, Pastebin,
 PrivateBin, Opengist, MicroBin, Hastebin and Pastes.io. `/compare` lists them as cards, each with
-Sniptide's mark, "vs" and the other tool's mark. The Resources menu has a Compare group below Brand and releases with one
-link to `/compare`, and the footer lists the same link.
+Sniptide's mark, "vs" and the other tool's mark. The Resources menu has a Compare group below Brand and releases with links
+to `/compare` and `/benchmarks`, and the footer lists the same links.
+
+A page whose tool is in the [pastebin benchmark](benchmarks.md) also has a Speed and footprint section
+from `compareBenchmark` in `lib/benchmarks.ts`. A tool you can self-host is shown with its
+self-hosted figures and a hosted-only service with its hosted figures.
 
 ## Where the facts live
 

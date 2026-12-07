@@ -2,9 +2,10 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { median, round } from "./lib/stats"
 
-// Turns results/selfhost.json and results/hosted.json into results/RESULTS.md. Each self-hosted
-// figure is the median of that figure across rounds; each round's figure is itself a median or
-// percentile of many requests.
+// Turns results/selfhost.json and results/hosted.json into results/RESULTS.md, and into
+// results/summary.json with the same tables as data, which the /benchmarks page reads. Each
+// self-hosted figure is the median of that figure across rounds; each round's figure is itself a
+// median or percentile of many requests.
 
 const dir = join(import.meta.dir, "results")
 const read = (name: string) =>
@@ -24,7 +25,32 @@ function across(runs: Json[], path: string) {
 const fmt = (value: number, digits = 0) =>
   Number.isFinite(value) ? round(value, digits).toLocaleString("en-US") : "n/a"
 
-function table(headers: string[], rows: string[][]) {
+type SummaryTable = {
+  tools: { id: string; name: string }[]
+  // Each row's key is its label in kebab case, so a reader can pick rows without parsing labels.
+  rows: { key: string; label: string; cells: string[] }[]
+}
+// biome-ignore lint/suspicious/noExplicitAny: filled in below from the same values as RESULTS.md.
+const summary: Record<string, any> = {}
+
+const keyOf = (label: string) =>
+  label
+    .toLowerCase()
+    .replace(/\(.*?\)/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+
+// A Markdown table for RESULTS.md, recorded in summary.json under `section` as well.
+function table(section: string, ids: string[], headers: string[], rows: string[][]) {
+  const data: SummaryTable = {
+    tools: ids.map((id, i) => ({ id, name: headers[i + 1] as string })),
+    rows: rows.map(([label, ...cells]) => ({
+      key: keyOf(label as string),
+      label: label as string,
+      cells,
+    })),
+  }
+  summary[section] = { ...summary[section], ...data }
   const align = headers.map((_, i) => (i === 0 ? "---" : "---:"))
   return [headers, align, ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n")
 }
@@ -83,9 +109,22 @@ if (selfhost) {
     `Run on ${env.date.slice(0, 10)} on a ${env.cpuCount}-CPU ${env.cpuModel} (${env.runner}, ${env.region}). Each tool ran alone with CPUs ${env.serverCpus} and 2 GiB of memory; the load generator and browser used the other CPUs. Figures are medians across ${env.plan.rounds} rounds. Commit ${String(env.commit).slice(0, 7)}${runRef}.`,
     "",
   )
+  summary.environment = {
+    date: env.date,
+    cpu: `${env.cpuCount}-CPU ${env.cpuModel}`,
+    serverCpus: env.serverCpus,
+    region: env.region,
+    rounds: env.plan.rounds,
+    concurrency: env.plan.concurrency,
+    commit: env.commit,
+    workflowRunId: env.workflowRunId,
+    workflowRunUrl: env.workflowRunUrl,
+  }
   lines.push("## Self-hosted, same machine", "")
   lines.push(
     table(
+      "selfhost",
+      tools.map(([id]) => id),
       ["Measure", ...names],
       [
         ["Storage", ...tools.map(([, t]) => String(t.storage ?? "n/a"))],
@@ -150,6 +189,15 @@ if (selfhost) {
     const list =
       others.length > 1 ? `${others.slice(0, -1).join(", ")} and ${others.at(-1)}` : others[0]
     const m = (pick: (run: Json) => number) => fmt(median(runs.map(pick)))
+    summary.selfhost.database = {
+      tool: t.name,
+      name: db,
+      coldStartMs: median(runs.map((r) => r.coldStartMs)),
+      databaseStartMs: median(runs.map((r) => r.databaseStartMs)),
+      appStartMs: median(runs.map(appStart)),
+      databaseIdleMiB: median(runs.map((r) => dbOf(t, r, "idleMemoryByContainer"))),
+      appIdleMiB: median(runs.map(appIdle(t))),
+    }
     lines.push(
       `${t.name} runs ${db} in a second container, while ${list} keep their pastes in their own container, in files or an embedded database. Of ${t.name}'s ${m((r) => r.coldStartMs)} ms cold start, ${db} took ${m((r) => r.databaseStartMs)} ms to accept connections and the app took ${m(appStart)} ms after that, including its migrations. At idle, ${db} used ${m((r) => dbOf(t, r, "idleMemoryByContainer"))} MiB and the app ${m(appIdle(t))} MiB. The whole-stack rows are what a self-hoster runs. The app-only rows leave the database server out, which is the closer comparison with a tool that embeds its storage, but ${t.name} can't run without one.`,
       "",
@@ -158,6 +206,7 @@ if (selfhost) {
   const notes = tools.filter(([, t]) => t.rawNote).map(([, t]) => `- ${t.name}: ${t.rawNote}`)
   if (notes.length) lines.push(...notes, "")
   const failures = Object.entries(selfhost.failures as Record<string, string[]>)
+  summary.selfhost.failedRounds = Object.fromEntries(failures.map(([id, m]) => [id, m.length]))
   if (failures.length) {
     lines.push("Failed rounds:", "")
     for (const [id, messages] of failures) lines.push(`- ${id}: ${messages.join("; ")}`)
@@ -192,8 +241,11 @@ if (hosted) {
     const n = p.n ?? p.statuses?.length ?? counts.reduce((s, [, c]) => s + c, 0)
     return counts.map(([status, count]) => `${status} ${count}/${n}`).join(", ")
   }
+  summary.hosted = { date: hosted.date, region: hosted.region, loads: entries[0]?.start.n ?? 5 }
   lines.push(
     table(
+      "hosted",
+      Object.keys(hosted.results),
       ["Measure", ...entries.map((e) => e.name)],
       [
         ["New paste page, LCP (ms)", ...entries.map((e) => page(e.start, "lcpMs"))],
@@ -212,4 +264,5 @@ if (hosted) {
 }
 
 writeFileSync(join(dir, "RESULTS.md"), `${lines.join("\n")}\n`)
+writeFileSync(join(dir, "summary.json"), `${JSON.stringify(summary, null, 2)}\n`)
 console.log(lines.join("\n"))

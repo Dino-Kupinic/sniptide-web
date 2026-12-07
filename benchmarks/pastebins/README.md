@@ -116,14 +116,20 @@ runner, which is in the United States. They don't say how fast the software is.
 
 ## Run it
 
-GitHub Actions runs the workflow `.github/workflows/benchmark.yml` by hand, and on pull requests
-that change this folder. To run it locally you need Docker and Bun:
+Anyone can rerun the benchmark and compare their numbers with the published ones. You need Linux
+with at least 4 CPUs, Docker and Bun. From a clone of this repository, one command installs the
+dependencies and the browser, runs both parts and writes `results/RESULTS.md`:
 
 ```sh
-cd benchmarks/pastebins
-bun install
-bunx playwright install chromium
-BENCH_SERVER_CPUS=0,1 taskset -c 2,3 bun run.ts      # add --quick for a fast check, --only sniptide,microbin to pick tools
-taskset -c 2,3 bun hosted.ts
-bun report.ts
+./benchmarks/pastebins/bench.sh
 ```
+
+The script puts the tools on the first half of the CPUs and the load generator on the other half.
+Pass `--quick` for a short check, or `--only sniptide,microbin` to measure some of the tools.
+
+To run it on the same kind of machine as the published results, fork the repository and start the
+Benchmark workflow from the Actions tab. It runs `.github/workflows/benchmark.yml` on a standard
+GitHub runner, uploads the results as an artifact and prints the report in the job summary.
+
+Your figures will differ from ours in absolute terms, because hardware and network differ. The order
+of the tools and the size of the gaps are what should hold.
