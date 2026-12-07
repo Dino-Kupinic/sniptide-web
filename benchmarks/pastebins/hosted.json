@@ -1,5 +1,5 @@
 {
-  "$comment": "Hosted services from the comparison pages. startUrl is where a visitor starts a new paste. A fixture is a share link and raw link for the benchmark snippet (snippet.ts), created by hand in the service's own interface; leave it null until one exists.",
+  "$comment": "Hosted services from the comparison pages and the Pastebin alternatives post. startUrl is where a visitor starts a new paste. A fixture is a share link and raw link for the benchmark snippet (snippet.ts), created by hand in the service's own interface. A service whose links expire within days has create instead, and the run creates its fixture through the service's documented API (lib/fixtures.ts). Leave fixture null until one exists.",
   "targets": [
     {
       "id": "sniptide",
@@ -20,6 +20,19 @@
       }
     },
     {
+      "id": "privatebin",
+      "name": "PrivateBin (privatebin.net)",
+      "startUrl": "https://privatebin.net/",
+      "fixture": null,
+      "create": {
+        "creator": "privatebin",
+        "base": "https://privatebin.net"
+      },
+      "rawHeaders": {
+        "x-requested-with": "JSONHttpRequest"
+      }
+    },
+    {
       "id": "pastebin",
       "name": "Pastebin",
       "startUrl": "https://pastebin.com/",
@@ -29,12 +42,6 @@
       }
     },
     {
-      "id": "hastebin",
-      "name": "Hastebin (Toptal)",
-      "startUrl": "https://www.toptal.com/developers/hastebin",
-      "fixture": null
-    },
-    {
       "id": "pastesio",
       "name": "Pastes.io",
       "startUrl": "https://pastes.io/",
@@ -42,6 +49,42 @@
         "pageUrl": "https://pastes.io/nGLLmr9V",
         "rawUrl": "https://pastes.io/raw/nGLLmr9V"
       }
+    },
+    {
+      "id": "dpaste",
+      "name": "dpaste",
+      "startUrl": "https://dpaste.org/",
+      "fixture": null,
+      "create": {
+        "creator": "dpaste",
+        "base": "https://dpaste.org"
+      }
+    },
+    {
+      "id": "sharenotes",
+      "name": "ShareNotes",
+      "startUrl": "https://sharenotes.dev/",
+      "fixture": null,
+      "create": {
+        "creator": "sharenotes",
+        "base": "https://sharenotes.dev"
+      }
+    },
+    {
+      "id": "ctxt",
+      "name": "ctxt.io",
+      "startUrl": "https://ctxt.io/",
+      "fixture": null,
+      "create": {
+        "creator": "ctxt",
+        "base": "https://ctxt.io"
+      }
+    },
+    {
+      "id": "hastebin",
+      "name": "Hastebin (Toptal)",
+      "startUrl": "https://www.toptal.com/developers/hastebin",
+      "fixture": null
     }
   ]
 }

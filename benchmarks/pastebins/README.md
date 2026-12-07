@@ -1,8 +1,8 @@
 # Pastebin benchmark
 
-This benchmark measures Sniptide against the tools on the `/compare` pages with one method for
-every tool. It has two parts, because five of the tools can be self-hosted and three exist only as
-hosted services.
+This benchmark measures Sniptide against the tools on the `/compare` pages and in the Pastebin
+alternatives post, with one method for every tool. It has two parts: one for the tools you can run
+on your own server and one for the services people use on the web.
 
 The latest results are in [results/RESULTS.md](results/RESULTS.md). Each workflow run uploads the raw
 numbers behind them, `selfhost.json` and `hosted.json`, as the `pastebin-benchmark` artifact.
@@ -12,13 +12,17 @@ numbers behind them, `selfhost.json` and `hosted.json`, as the `pastebin-benchma
 | Tool | Self-hosted part | Hosted part |
 | --- | --- | --- |
 | Sniptide | `ghcr.io/dino-kupinic/sniptide` with PostgreSQL 18 | app.sniptide.com |
-| PrivateBin | `privatebin/nginx-fpm-alpine` | No official instance |
+| PrivateBin | `privatebin/nginx-fpm-alpine` | privatebin.net, run by the PrivateBin project |
 | Opengist | `ghcr.io/thomiceli/opengist` with SQLite | No official instance |
 | MicroBin | `danielszabo99/microbin` | No official instance |
 | Hastebin | haste-server 0.2.1 from npm, the community fork | toptal.com/developers/hastebin |
 | GitHub Gist | Not self-hostable | gist.github.com |
 | Pastebin | Not self-hostable | pastebin.com |
 | Pastes.io | Not self-hostable | pastes.io |
+| dpaste | Not yet in this part | dpaste.org |
+| ShareNotes | Not self-hostable | sharenotes.dev |
+| ctxt.io | Not self-hostable | ctxt.io |
+| GitLab Snippets | Not yet in this part | Not yet, it needs a fixture snippet from an account |
 
 Every tool stores the same 1.7 KB TypeScript file from `snippet.ts`, created through the tool's own
 API or form with syntax highlighting on and the visibility closest to "unlisted".
@@ -100,11 +104,15 @@ Every tool runs with its defaults, with three exceptions that apply the same ide
 
 `hosted.ts` loads each hosted service from the same runner, so every service shares one network
 path. It loads the page where a visitor starts a new paste, and, where `hosted.json` lists a
-fixture, the share page and raw URL of the benchmark snippet. Fixtures are pastes made by hand in
-each service's own interface.
+fixture, the share page and raw URL of the benchmark snippet. Fixtures for services with durable
+links are pastes made by hand in each service's own interface. PrivateBin, dpaste, ShareNotes and
+ctxt.io get a fresh paste at the start of each run instead, through the API each documents for
+scripts (for ctxt.io, its MCP server), with a one-hour expiry. The run checks that each raw link
+returns the snippet before it measures anything.
 
 The request rate stays at what one person clicking around would cause: 5 page loads per page, two
-seconds apart, and 20 raw reads, half a second apart. The script creates nothing on these services.
+seconds apart, and 20 raw reads, half a second apart. Apart from that one paste on the four
+services above, the script creates nothing.
 
 Before it measures a fixture, the script requests its share page and raw URL once, so each
 service's CDN cache is warm, as it is for a share link that someone has already opened. The report

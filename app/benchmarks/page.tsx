@@ -174,6 +174,7 @@ export default function Page() {
             snippet's text is on the screen.
           </p>
           <BenchmarkTable
+            wide
             table={hostedTable}
             caption={`Medians of ${hosted.loads} page loads and 20 raw reads per service on ${formatBenchmarkDate(hosted.date)}. Toptal Hastebin refused the runner, and Pastes.io refused its raw reads.`}
           />
@@ -192,10 +193,12 @@ export default function Page() {
             other CPUs. Each figure is the median of {environment.rounds} rounds.
           </p>
           <BenchmarkTable
+            wide
             table={speedTable}
             caption="Sniptide creates a paste and answers a raw read faster than Opengist, the closest tool in features, and the minimal tools serve the most share pages."
           />
           <BenchmarkTable
+            wide
             table={footprintTable}
             caption="PostgreSQL accounts for more than half of Sniptide's cold start, and the app alone is still the largest of the five."
           />

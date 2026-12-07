@@ -18,13 +18,25 @@ function winners(label: string, cells: string[]) {
 
 // One table of benchmark results inside .blog-prose: the measure in the pinned first column and
 // one column per tool, with figures aligned right in tabular numerals (.benchmark-table in
-// app/globals.css) and each row's best figure in bold on a faint blue tint. The cells are the report's own text, so
-// the page shows exactly what benchmarks/pastebins/results/RESULTS.md shows. A table with more
-// than three tools reaches past the text column on wide screens, so every column fits without
-// scrolling.
-export function BenchmarkTable({ table, caption }: { table: Table; caption: string }) {
+// app/globals.css) and each row's best figure in bold on a faint blue tint. The cells are the
+// report's own text, so the page shows exactly what benchmarks/pastebins/results/RESULTS.md
+// shows. The table fits the text column and scrolls inside its own frame when it can't.
+export function BenchmarkTable({
+  table,
+  caption,
+  wide = false,
+}: {
+  table: Table
+  caption: string
+  // Lets a table with more than three tools reach past the text column on wide screens. Only a
+  // page without a side rail sets it: a blog post keeps its table of contents beside the text.
+  wide?: boolean
+}) {
   return (
-    <figure className="benchmark-table my-8" data-wide={table.tools.length > 3 || undefined}>
+    <figure
+      className="benchmark-table my-8"
+      data-wide={(wide && table.tools.length > 3) || undefined}
+    >
       <div className="blog-table">
         <table>
           <thead>

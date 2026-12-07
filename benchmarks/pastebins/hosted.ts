@@ -2,12 +2,15 @@ import { mkdir, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import hosted from "./hosted.json"
 import { launch, type PageSample, samplePage } from "./lib/browser"
+import { type Creator, createFixture } from "./lib/fixtures"
 import { median, summarize } from "./lib/stats"
 import { MARKER } from "./snippet"
 
 // Loads each hosted service's pages from one machine, so they share a network path. The request
 // rate stays at what one person clicking around would cause: a few page loads and raw reads per
-// service, seconds apart. Nothing is created on these services by this script.
+// service, seconds apart. A service with a durable link has a fixture in hosted.json, created
+// by hand. A service whose links expire within days gets one paste per run, created at the start
+// through the way it documents for scripts (lib/fixtures.ts).
 //
 // Each fixture is requested once before it is measured, so every service is measured with its
 // CDN cache warm, as a share link is once its first visitor has opened it. The CDN's verdict on
@@ -25,6 +28,10 @@ interface Target {
   name: string
   startUrl: string
   fixture: { pageUrl: string; rawUrl: string } | null
+  // Creates the fixture at the start of each run, for a service whose links expire.
+  create?: { creator: Creator; base: string }
+  // Headers the raw read needs, such as PrivateBin's JSON API marker.
+  rawHeaders?: Record<string, string>
 }
 
 // Counts each value, such as { HIT: 4, MISS: 1 }, leaving out responses without one.
@@ -78,7 +85,7 @@ async function pages(
   return { url, ...summarizePages(samples), samples }
 }
 
-async function raw(url: string) {
+async function raw(url: string, extraHeaders: Record<string, string> = {}) {
   const times: number[] = []
   const statuses: number[] = []
   const cache: (string | null)[] = []
@@ -87,7 +94,7 @@ async function raw(url: string) {
     const start = performance.now()
     const response = await fetch(url, {
       redirect: "manual",
-      headers: { "user-agent": "sniptide-benchmark" },
+      headers: { "user-agent": "sniptide-benchmark", ...extraHeaders },
     })
     bytes = (await response.arrayBuffer()).byteLength
     times.push(performance.now() - start)
@@ -108,12 +115,27 @@ const browser = await launch()
 const results: Record<string, unknown> = {}
 for (const target of hosted.targets as Target[]) {
   console.log(`hosted: ${target.name}`)
+  let created = false
+  if (!target.fixture && target.create) {
+    try {
+      target.fixture = await createFixture(
+        target.create.creator,
+        target.create.base,
+        target.rawHeaders,
+      )
+      created = true
+      console.log(`  created ${target.fixture.pageUrl}`)
+    } catch (error) {
+      console.log(`  could not create a fixture: ${error}`)
+    }
+  }
   if (target.fixture) await warmUp([target.fixture.pageUrl, target.fixture.rawUrl])
   results[target.id] = {
     name: target.name,
+    created,
     start: await pages(browser, target.startUrl, null),
     share: target.fixture ? await pages(browser, target.fixture.pageUrl, MARKER) : null,
-    raw: target.fixture ? await raw(target.fixture.rawUrl) : null,
+    raw: target.fixture ? await raw(target.fixture.rawUrl, target.rawHeaders) : null,
   }
 }
 await browser.close()
