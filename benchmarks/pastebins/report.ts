@@ -175,7 +175,7 @@ if (hosted) {
   const entries = Object.values(hosted.results as Record<string, Json>)
   lines.push("## Hosted services, one network path", "")
   lines.push(
-    `Loaded from ${hosted.region} on ${hosted.date.slice(0, 10)}, ${entries[0]?.start.n ?? 5} cold loads per page.`,
+    `Loaded from ${hosted.region} on ${hosted.date.slice(0, 10)}, ${entries[0]?.start.n ?? 5} loads per page in a fresh browser with its cache off. Each share page and raw URL was requested once before it was measured, so the CDN caches in front of each service were warm.`,
     "",
   )
   // A page that answered with an error, such as a bot challenge, has no load time worth showing.
@@ -183,6 +183,14 @@ if (hosted) {
     if (!p) return "no fixture"
     const refused = (p.statuses as (number | null)[]).filter((s) => s === null || s >= 400)
     return refused.length ? `refused (${refused.join(", ")})` : fmt(p[key], digits)
+  }
+  // How the CDN answered the measured requests, such as "HIT 5/5", from its cache header.
+  const cacheCell = (p: Json) => {
+    if (!p) return "no fixture"
+    const counts = Object.entries((p.cacheStatuses ?? {}) as Record<string, number>)
+    if (counts.length === 0) return "no header"
+    const n = p.n ?? p.statuses?.length ?? counts.reduce((s, [, c]) => s + c, 0)
+    return counts.map(([status, count]) => `${status} ${count}/${n}`).join(", ")
   }
   lines.push(
     table(
@@ -195,6 +203,8 @@ if (hosted) {
         ["Share page, LCP (ms)", ...entries.map((e) => page(e.share, "lcpMs"))],
         ["Share page, transfer (KiB)", ...entries.map((e) => page(e.share, "transferKiB"))],
         ["Raw read, median (ms)", ...entries.map((e) => page(e.raw, "p50"))],
+        ["Share page, CDN cache", ...entries.map((e) => cacheCell(e.share))],
+        ["Raw read, CDN cache", ...entries.map((e) => cacheCell(e.raw))],
       ],
     ),
     "",

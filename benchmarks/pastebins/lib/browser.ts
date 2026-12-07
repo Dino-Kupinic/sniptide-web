@@ -13,7 +13,15 @@ export interface PageSample {
   transferKiB: number
   requests: number
   status: number | null
+  // The CDN's verdict on the HTML document, such as Cloudflare's HIT or MISS, when it sends one.
+  cacheStatus: string | null
   error?: string
+}
+
+// Reads the cache verdict a CDN adds to a response: Cloudflare's cf-cache-status, or the X-Cache
+// header that Fastly and other CDNs send.
+export function cacheStatusOf(headers: Record<string, string>) {
+  return headers["cf-cache-status"] ?? headers["x-cache"] ?? null
 }
 
 export async function launch() {
@@ -50,6 +58,7 @@ export async function samplePage(
     transferKiB: 0,
     requests: 0,
     status: null,
+    cacheStatus: null,
   }
   try {
     await page.addInitScript(() => {
@@ -63,6 +72,7 @@ export async function samplePage(
     })
     const response = await page.goto(url, { waitUntil: "commit", timeout: timeoutMs })
     sample.status = response?.status() ?? null
+    sample.cacheStatus = response ? cacheStatusOf(await response.allHeaders()) : null
     if (marker) {
       const handle = await page.waitForFunction(
         (text) => (document.body?.innerText.includes(text) ? performance.now() : 0),

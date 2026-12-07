@@ -106,6 +106,11 @@ each service's own interface.
 The request rate stays at what one person clicking around would cause: 5 page loads per page, two
 seconds apart, and 20 raw reads, half a second apart. The script creates nothing on these services.
 
+Before it measures a fixture, the script requests its share page and raw URL once, so each
+service's CDN cache is warm, as it is for a share link that someone has already opened. The report
+shows the CDN's cache verdict, such as Cloudflare's `HIT`, for every measured response, so a page
+served by the origin is visible as one.
+
 These numbers mostly reflect each service's hosting and CDN and how far its servers are from the
 runner, which is in the United States. They don't say how fast the software is.
 
