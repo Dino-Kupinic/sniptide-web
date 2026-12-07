@@ -102,11 +102,17 @@ const creators: Record<Creator, (base: string) => Promise<Fixture>> = {
 }
 
 // Creates the fixture and checks that its raw link returns the snippet (or, for PrivateBin, its
-// ciphertext), so a wrong raw URL fails the run instead of measuring an error page.
+// ciphertext), so a wrong raw URL fails the run instead of measuring an error page. A service that
+// refuses automated raw reads, as dpaste.org does, keeps its fixture: the share page is still
+// measured, and the report shows the refused status in the raw row.
 export async function createFixture(creator: Creator, base: string, rawHeaders = {}) {
   const fixture = await creators[creator](base)
   const raw = await fetch(fixture.rawUrl, { headers: { ...agent, ...rawHeaders } })
   const body = await raw.text()
+  if (raw.status === 401 || raw.status === 403 || raw.status === 429) {
+    console.log(`  ${creator} refused the raw read with ${raw.status}`)
+    return fixture
+  }
   if (!raw.ok || (creator !== "privatebin" && !body.includes(MARKER))) {
     throw new Error(
       `${creator} raw link ${fixture.rawUrl} answered ${raw.status} without the snippet`,
