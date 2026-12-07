@@ -1,6 +1,7 @@
 import { Kbd } from "@sniptide/ui/components/kbd"
 import type { MDXComponents } from "mdx/types"
 import type { ComponentProps } from "react"
+import { ResultsChart, ResultsTable } from "@/components/benchmarks/results"
 import { CodeBlock } from "@/components/blog/code-block"
 import { Comparison, ComparisonCell, FeatureGrid, InlineCta } from "@/components/blog/comparison"
 import {
@@ -18,7 +19,8 @@ import { Tab, Tabs } from "@/components/blog/tabs"
 import { ZoomImage } from "@/components/blog/zoom-image"
 
 // What a post's MDX can use. Plain Markdown maps to the elements below and takes its look from
-// .blog-prose in app/globals.css; the named components are the docs' prose components.
+// .blog-prose in app/globals.css; the named components are the docs' prose components, plus
+// ResultsChart and ResultsTable, which show figures from the published pastebin benchmark.
 export const blogMdxComponents = {
   pre: (props: ComponentProps<"pre">) => <CodeBlock {...props} />,
   // Tables scroll inside their own frame when they are wider than the text, rather than the page.
@@ -76,6 +78,8 @@ export const blogMdxComponents = {
   Kbd,
   Param,
   Params,
+  ResultsChart,
+  ResultsTable,
   Step,
   Steps,
   Tab,

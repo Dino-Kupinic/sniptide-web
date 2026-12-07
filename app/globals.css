@@ -550,6 +550,12 @@ p {
   max-width: 15rem;
 }
 
+/* A row's best figure sits on a faint tint of the link blue, which is Tide Blue in light mode and
+   Tide Light in dark mode, so the bold figure stands out in both. */
+.blog-prose .benchmark-table td.benchmark-win {
+  background-color: color-mix(in oklab, var(--link) 10%, var(--background));
+}
+
 @media (width >= 64rem) {
   .blog-prose .benchmark-table[data-wide] {
     margin-inline: -6rem;

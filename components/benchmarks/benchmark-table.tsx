@@ -1,7 +1,7 @@
 import type { BenchmarkTable as Table } from "@/lib/benchmarks"
 
 // A figure as a number, such as "1,601" or "0 %", or null for text such as "HIT 5/5".
-function figure(cell: string) {
+export function figure(cell: string) {
   const text = cell.replaceAll(",", "").replace(/\s*%$/, "")
   return /^\d+(\.\d+)?$/.test(text) ? Number(text) : null
 }
@@ -18,7 +18,7 @@ function winners(label: string, cells: string[]) {
 
 // One table of benchmark results inside .blog-prose: the measure in the pinned first column and
 // one column per tool, with figures aligned right in tabular numerals (.benchmark-table in
-// app/globals.css) and each row's best figure in bold. The cells are the report's own text, so
+// app/globals.css) and each row's best figure in bold on a faint blue tint. The cells are the report's own text, so
 // the page shows exactly what benchmarks/pastebins/results/RESULTS.md shows. A table with more
 // than three tools reaches past the text column on wide screens, so every column fits without
 // scrolling.
@@ -48,7 +48,10 @@ export function BenchmarkTable({ table, caption }: { table: Table; caption: stri
                     <div className="blog-cell">{row.label}</div>
                   </th>
                   {row.cells.map((cell, index) => (
-                    <td key={table.tools[index]?.id ?? index}>
+                    <td
+                      key={table.tools[index]?.id ?? index}
+                      className={best.has(index) ? "benchmark-win" : undefined}
+                    >
                       <div className="blog-cell">
                         {best.has(index) ? <strong>{cell}</strong> : cell}
                       </div>

@@ -161,7 +161,8 @@ export default function Page() {
             Sniptide publishes this benchmark, so the{" "}
             <a href={benchmarkSourceUrl}>harness and the raw results</a> are public and you can
             check any figure. The latest run measured on{" "}
-            <time dateTime={benchmarkDate}>{formatBenchmarkDate(benchmarkDate)}</time>.
+            <time dateTime={benchmarkDate}>{formatBenchmarkDate(benchmarkDate)}</time>, and it
+            covers every tool on the comparison pages.
           </p>
 
           <h2 id="hosted">Hosted share pages</h2>

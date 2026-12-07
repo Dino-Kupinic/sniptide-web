@@ -16,8 +16,9 @@ run, where Sniptide is faster and what its features cost.
 - `summary.json`, every table cell as the report prints it, keyed by a row key such as
   `share-page-code-visible`, plus the run's date, runner and workflow run URL.
 
-Tables bold each row's best figure: the highest for a rate per second and the lowest for
-everything else.
+Tables bold each row's best figure on a faint blue tint: the highest for a rate per second and the
+lowest for everything else. Charts sort the tools best first and draw Sniptide's bar in the pink
+highlight.
 
 The site reads only `summary.json`, through `lib/benchmarks.ts`. `/benchmarks` shows its tables,
 and each comparison page shows Sniptide next to its tool through `compareBenchmark`. A row key that
@@ -36,5 +37,7 @@ leave an empty cell.
    the paragraphs on caching and on which tools Sniptide is compared with are written by hand.
 4. Update `pageUpdated["/benchmarks"]` in `lib/sitemap.ts`.
 
-The blog post reports the run named in its Sources section. Leave its figures alone after a rerun,
-or publish a new post when the results change in a way readers should hear about.
+The blog post draws its charts and tables with `ResultsChart` and `ResultsTable`, which read
+`summary.json` like the page, and its prose quotes the run named in its Sources section. After a
+rerun, check that the post's sentences still match its charts, or publish a new post when the
+results change in a way readers should hear about.
