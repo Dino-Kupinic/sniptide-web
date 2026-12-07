@@ -190,7 +190,9 @@ export function formatReleaseDate(date: string) {
   }).format(new Date(date))
 }
 
-export type Announcement = { version: string; title: string; href: string }
+// `action` is the call to action at the end of the bar. `version` keys the dismissal, so it must
+// differ between announcements.
+export type Announcement = { version: string; title: string; href: string; action: string }
 
 // Where the bar remembers the release a reader closed.
 export const announcementStorageKey = "sniptide-announcement-dismissed"
@@ -210,5 +212,29 @@ export function pickAnnouncement(entries: ChangelogEntry[], now = Date.now()): A
     version: entry.version,
     title: entry.title,
     href: `${changelogPath}#${releaseAnchor(entry.version)}`,
+    action: "Read the changelog",
   }
+}
+
+// Announcements for launches that ship in this repo and never get a release in the app repo, such
+// as new templates. One takes the bar from `from` until `until` and outranks a featured release
+// while it runs. Closing it hides it on that reader's device until the next announcement.
+const siteAnnouncements = [
+  {
+    version: "templates-2026-12",
+    title: "New templates for agent files, deploys, docs and team plans",
+    href: "/templates",
+    action: "Browse templates",
+    from: "2026-12-07T00:00:00Z",
+    until: "2026-12-21T00:00:00Z",
+  },
+]
+
+export function pickSiteAnnouncement(now = Date.now()): Announcement | null {
+  const found = siteAnnouncements.find(
+    (item) => Date.parse(item.from) <= now && now < Date.parse(item.until),
+  )
+  if (!found) return null
+  const { from: _from, until: _until, ...announcement } = found
+  return announcement
 }

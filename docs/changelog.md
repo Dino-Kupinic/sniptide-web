@@ -21,7 +21,10 @@ featured when its marker reads `kind="feature" featured="true"`, which the relea
 from a `featured` label on the pull request. A launch that shipped without the label can be
 featured by adding its marker attribute on GitHub, or by listing its version in `featuredReleases`
 in `lib/changelog.ts`, which takes a deploy. It links to
-that release in the changelog and scrolls away with the page. The bar is a pane of blue glass
+that release in the changelog and scrolls away with the page. A launch that ships in this repo
+without an app release, such as new templates, goes in `siteAnnouncements` in
+`lib/changelog.ts` with its link, call to action and dates. It outranks a featured release until
+its end date. The bar is a pane of blue glass
 over the Game of Life, like the window on the pink sharing section; its colors keep white text
 above 4.5:1 even over a lit cell. Closing it stores the version in
 `localStorage`, and a small inline script hides it before the page paints, so it stays closed until
