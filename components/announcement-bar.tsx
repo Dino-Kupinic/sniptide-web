@@ -7,10 +7,10 @@ import { type Announcement, announcementStorageKey } from "@/lib/changelog"
 // sees it flash. <html> already accepts attributes set before hydration (see the theme script).
 const dismissedScript = `try{var v=localStorage.getItem(${JSON.stringify(announcementStorageKey)});if(v)document.documentElement.dataset.dismissedAnnouncement=v}catch(e){}`
 
-// A blue bar above the site header that names the newest feature release and links to it in the
-// changelog. It scrolls away with the page, and closing it hides it until the next feature ships.
+// A blue bar above the site header that names the current announcement and links to it. It
+// scrolls away with the page, and closing it hides it until the next announcement.
 export function AnnouncementBar({ announcement }: { announcement: Announcement }) {
-  const { version, title, href } = announcement
+  const { version, title, href, action } = announcement
   const safeVersion = version.replace(/[^\w.-]/g, "")
   return (
     // The whole bar is a pane of blue glass over the landing page's Game of Life: the cells drift
@@ -38,7 +38,7 @@ export function AnnouncementBar({ announcement }: { announcement: Announcement }
         <span className="min-w-0 text-pretty">{title}</span>
         <span aria-hidden className="hidden h-3.5 w-px shrink-0 bg-white/40 sm:block" />
         <span className="hidden shrink-0 items-center gap-1 underline-offset-4 group-hover:underline sm:inline-flex">
-          Read the changelog
+          {action}
           <ArrowRightIcon
             aria-hidden
             className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none"
