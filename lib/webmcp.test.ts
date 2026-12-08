@@ -1,11 +1,27 @@
 import { describe, expect, test } from "bun:test"
 import { registerPublicTools } from "./webmcp"
 
-type Tool = { name: string; execute: () => Promise<string> }
+type Tool = {
+  name: string
+  description: string
+  inputSchema: { type: "object"; properties: Record<string, { type: string; description: string }> }
+  annotations: { readOnlyHint: boolean }
+  execute: (input?: Record<string, unknown>) => Promise<string>
+}
+
 const tick = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
 
+const expectedToolNames = [
+  "search_templates",
+  "get_template",
+  "search_docs",
+  "get_setup_guides",
+  "get_pricing",
+  "create_paste",
+]
+
 describe("public WebMCP tools", () => {
-  test("prefers document, returns public guidance, and aborts on cleanup", async () => {
+  test("prefers document, registers verb-led tools with matching hints, and aborts on cleanup", async () => {
     const tools: Tool[] = []
     const signals: AbortSignal[] = []
     let fallbackCalls = 0
@@ -28,14 +44,43 @@ describe("public WebMCP tools", () => {
     )
     await tick()
     expect(fallbackCalls).toBe(0)
-    expect(tools.map((tool) => tool.name)).toEqual(["sniptide_setup_guides", "sniptide_mcp_guide"])
-    const setup = JSON.parse((await tools[0]?.execute()) ?? "null")
+    expect(tools.map((tool) => tool.name)).toEqual(expectedToolNames)
+    for (const tool of tools) {
+      expect(tool.inputSchema.type).toBe("object")
+      for (const prop of Object.values(tool.inputSchema.properties)) {
+        expect(prop.description.length).toBeGreaterThan(0)
+      }
+    }
+
+    const byName = new Map(tools.map((tool) => [tool.name, tool]))
+    expect(byName.get("search_templates")?.annotations.readOnlyHint).toBe(true)
+    expect(byName.get("get_template")?.annotations.readOnlyHint).toBe(true)
+    expect(byName.get("search_docs")?.annotations.readOnlyHint).toBe(true)
+    expect(byName.get("get_setup_guides")?.annotations.readOnlyHint).toBe(true)
+    expect(byName.get("get_pricing")?.annotations.readOnlyHint).toBe(true)
+    expect(byName.get("create_paste")?.annotations.readOnlyHint).toBe(false)
+
+    const setup = JSON.parse((await byName.get("get_setup_guides")?.execute()) ?? "null")
     expect(JSON.stringify(setup)).toContain("https://app.sniptide.com/docs/api")
     expect(JSON.stringify(setup)).toContain("https://docs.sniptide.com/oauth")
-    const guide = JSON.parse((await tools[1]?.execute()) ?? "null")
-    expect(guide.guide.url).toBe("https://docs.sniptide.com/mcp")
-    expect(guide.endpoint).toBe("https://app.sniptide.com/api/mcp")
-    expect(guide.tools).toBeUndefined()
+    expect(setup.mcpEndpoint).toBe("https://app.sniptide.com/api/mcp")
+    expect(setup.mcpManifest).toBe("https://sniptide.com/.well-known/mcp.json")
+
+    const pricing = JSON.parse((await byName.get("get_pricing")?.execute()) ?? "null")
+    expect(pricing.url).toBe("https://sniptide.com/pricing")
+    expect(pricing.markdownUrl).toBe("https://sniptide.com/pricing.md")
+    expect(pricing.plans).toHaveLength(2)
+
+    const paste = JSON.parse(
+      (await byName.get("create_paste")?.execute({ template: "claude-md" })) ?? "null",
+    )
+    expect(paste.url).toBe("https://app.sniptide.com/new?template=claude-md")
+
+    const invalid = JSON.parse(
+      (await byName.get("get_template")?.execute({ name: "../bad" })) ?? "null",
+    )
+    expect(invalid.error).toContain("Invalid template slug")
+
     cleanup()
     expect(signals.every((signal) => signal.aborted)).toBe(true)
   })
@@ -64,7 +109,7 @@ describe("public WebMCP tools", () => {
     const stopSecond = registerPublicTools({}, { modelContext: context })
     finishFirst()
     await tick()
-    expect([...active].sort()).toEqual(["sniptide_mcp_guide", "sniptide_setup_guides"])
+    expect([...active].sort()).toEqual([...expectedToolNames].sort())
     stopSecond()
     await tick()
     expect(active.size).toBe(0)
@@ -85,7 +130,7 @@ describe("public WebMCP tools", () => {
       {},
     )
     await tick()
-    expect(calls).toBe(2)
+    expect(calls).toBe(expectedToolNames.length)
     cleanup()
     await tick()
   })

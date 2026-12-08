@@ -1,4 +1,11 @@
 import { operator } from "./legal"
+import {
+  pricingDescription,
+  pricingInstallCommand,
+  pricingPlans,
+  pricingQuestions,
+  pricingRows,
+} from "./pricing"
 import { appBase, features, repoUrl, siteDescription, siteUrl } from "./site"
 
 export const documentation = {
@@ -253,6 +260,50 @@ export const contactDocument: AgentDocument = {
     },
   ],
 }
+export const pricingDocument: AgentDocument = {
+  path: "/pricing",
+  canonicalUrl: `${siteUrl}/pricing`,
+  title: "Sniptide pricing",
+  description: pricingDescription,
+  searchTerms: ["pricing", "free", "cloud", "self-hosted", "limits", "plans", "tiers"],
+  sections: [
+    {
+      title: "Plans",
+      items: pricingPlans.map((plan) => `${plan.name} (${plan.price}): ${plan.summary}`),
+    },
+    {
+      title: "Features and limits",
+      paragraphs: [
+        [
+          "| Feature | Sniptide Cloud | Your own server |",
+          "| --- | --- | --- |",
+          ...pricingRows.map(
+            (row) =>
+              `| ${row.label} | ${row.cloud === true ? "Included" : row.cloud} | ${row.selfHost === true ? "Included" : row.selfHost} |`,
+          ),
+        ].join("\n"),
+      ],
+    },
+    {
+      title: "Self-hosting install",
+      code: pricingInstallCommand,
+    },
+    {
+      title: "Questions",
+      paragraphs: pricingQuestions.map((item) => `### ${item.question}\n\n${item.answer}`),
+    },
+    {
+      title: "Links",
+      links: [
+        { label: "Sign up for Sniptide Cloud", href: `${appBase}/sign-up` },
+        { label: "Self-hosting guide", href: documentation.selfHosting.url },
+        { label: "Privacy policy", href: `${siteUrl}/privacy` },
+        { label: "Source code", href: repoUrl },
+      ],
+    },
+  ],
+}
+
 export const agentDocuments = [
   homeDocument,
   docsDocument,
@@ -260,6 +311,7 @@ export const agentDocuments = [
   mcpDocument,
   aboutDocument,
   contactDocument,
+  pricingDocument,
 ]
 export function markdownPath(path: string) {
   return path === "/" ? "/index.md" : path === "/docs/auth" ? "/auth.md" : `${path}.md`
