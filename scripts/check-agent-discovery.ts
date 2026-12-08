@@ -46,7 +46,10 @@ for (const [path, canonicalUrl] of [
   assert.ok(body.includes(canonicalUrl), `${path} canonical guide link`)
   assert.ok(!body.includes("code_challenge_method"), `${path} contains no copied auth instructions`)
 }
-for (const path of ["/", "/about", "/contact"]) {
+const pricingMd = await read("/pricing.md", "text/markdown", `${siteUrl}/pricing`)
+assert.ok(pricingMd.includes("# Sniptide pricing"), "/pricing.md heading")
+assert.ok(pricingMd.includes("Sniptide Cloud"), "/pricing.md plans")
+for (const path of ["/", "/about", "/contact", "/pricing"]) {
   const canonical = path === "/" ? siteUrl : `${siteUrl}${path}`
   const response = await fetch(new URL(path, origin), {
     headers: { Accept: "text/html" },
@@ -92,6 +95,8 @@ assert.ok(
     (entry: { url: string }) => entry.url === `${siteUrl}/.well-known/mcp/docs-server-card.json`,
   ),
 )
+for (const entry of ard.entries as { trustManifest?: { identity?: unknown } }[])
+  assert.equal(entry.trustManifest?.identity, siteUrl, "ARD trustManifest.identity")
 const catalog = JSON.parse(await read("/.well-known/api-catalog", "application/linkset+json"))
 assert.equal(catalog.linkset[1]["service-doc"][0].href, "https://app.sniptide.com/docs/api")
 for (const path of ["/docs/llms.txt", "/skills/llms.txt"])

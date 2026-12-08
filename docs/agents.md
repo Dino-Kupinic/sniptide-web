@@ -41,4 +41,8 @@ scan. The script checks response bodies, content types, canonical URLs, and loca
 ## Browser agent tools
 
 
-When a browser exposes WebMCP, the site registers two read-only tools with canonical setup guide links and the product MCP endpoint. It prefers `document.modelContext` and falls back to `navigator.modelContext` for older hosts. Unsupported browsers and rejected registrations continue to render the site normally. These tools do not access account data or accept credentials. Registration ends when the site component unmounts; the navigator fallback also supports legacy `unregisterTool` hosts.
+When a browser exposes WebMCP, the site registers six tools (`search_templates`, `get_template`, `search_docs`, `get_setup_guides`, `get_pricing`, and `create_paste`). It prefers `document.modelContext` and falls back to `navigator.modelContext` for older hosts. Unsupported browsers and rejected registrations continue to render the site normally. These tools do not access account data or accept credentials. Registration ends when the site component unmounts; the navigator fallback also supports legacy `unregisterTool` hosts.
+
+## Web Bot Auth directory
+
+`/.well-known/http-message-signatures-directory` serves an RFC 9421 key directory (`application/http-message-signatures-directory+json`) when `WEB_BOT_AUTH_KEYS` is set to one or more public Ed25519 JWKs (`kty`, `crv`, `x`, `kid`, `nbf`, `exp`). Any JWK carrying private key material (`d`) is rejected, and the route returns 404 while the variable is unset.

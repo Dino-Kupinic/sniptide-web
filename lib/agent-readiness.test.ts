@@ -7,6 +7,7 @@ import { GET as ard } from "@/app/.well-known/ard.json/route"
 import { POST as a2a } from "@/app/api/a2a/route"
 import { POST as mcp } from "@/app/api/mcp/route"
 import { GET as auth } from "@/app/auth.md/route"
+import { GET as pricing } from "@/app/pricing.md/route"
 import { GET as skillsLlms } from "@/app/skills/llms.txt/route"
 import { proxy } from "@/proxy"
 import { isAiAgent } from "./accept"
@@ -39,9 +40,20 @@ test("the root llms.txt links the skills section index", async () => {
   expect(await skillsLlms().text()).toContain("https://sniptide.com/skills/reuse-snippets/SKILL.md")
 })
 
-test("every ARD entry names its publisher", async () => {
+test("pricing.md states plans, features, and limits in Markdown", async () => {
+  const response = pricing()
+  expect(response.headers.get("content-type")).toContain("text/markdown")
+  expect(response.headers.get("link")).toContain('<https://sniptide.com/pricing>; rel="canonical"')
+  const body = await response.text()
+  expect(body).toContain("# Sniptide pricing")
+  expect(body).toContain("Sniptide Cloud")
+  expect(body).toContain("Your own server")
+  expect(body).toContain("Storage and paste limits")
+})
+
+test("every ARD entry names its publisher with a URI identity", async () => {
   const { entries } = await ard().json()
-  for (const entry of entries) expect(entry.trustManifest.identity.domain).toBe("sniptide.com")
+  for (const entry of entries) expect(entry.trustManifest.identity).toBe("https://sniptide.com")
 })
 
 test("the A2A agent answers message/send with guide links", async () => {

@@ -8,50 +8,21 @@ import { GitHubMark } from "@/components/github-mark"
 import { LifeField } from "@/components/life-field"
 import { analyticsInEu, cdn, emailProvider, hosting } from "@/lib/legal"
 import { links } from "@/lib/links"
+import {
+  type PricingCell,
+  pricingDescription,
+  pricingInstallCommand,
+  pricingPlans,
+  pricingRows,
+} from "@/lib/pricing"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
   title: "Pricing",
-  description: "Sniptide Cloud and self-hosted Sniptide are both free. There is no paid plan yet.",
+  description: pricingDescription,
 }
 
-const installCommand = "curl -fsSL https://sniptide.com/install.sh | sh"
-
-// Sniptide has no paid plan, so the page states that plainly and names no prices or tiers.
-// Sniptide Cloud is the hosted app at sniptide.com, which runs on one server, so the page claims
-// nothing about regions or redundancy. The rows below follow the app's self-hosting docs:
-// ACCOUNT_STORAGE_BYTES and ACCOUNT_PASTE_LIMIT accept "unlimited", and SNIPTIDE_EDITION=selfhost
-// marks public links noindex while the cloud edition lets search engines list them.
-type Cell = string | true
-
-const rows: { label: string; cloud: Cell; selfHost: Cell }[] = [
-  { label: "Price", cloud: "Free", selfHost: "Free, plus your server" },
-  { label: "Who runs the server", cloud: "We do", selfHost: "You do" },
-  {
-    label: "Where it runs",
-    cloud: `${hosting.provider}, ${hosting.country}`,
-    selfHost: "Wherever you choose",
-  },
-  {
-    label: "Pastes, collections, MCP server, CLI and extensions",
-    cloud: true,
-    selfHost: true,
-  },
-  { label: "End-to-end encrypted pastes and env sync", cloud: true, selfHost: true },
-  {
-    label: "Storage and paste limits",
-    cloud: "Per account, shown in Settings",
-    selfHost: "You set them, or none",
-  },
-  { label: "Upgrades", cloud: "Applied for you", selfHost: "You pull each release" },
-  {
-    label: "Public pastes in search results",
-    cloud: true,
-    selfHost: "Off, links are noindex",
-  },
-  { label: "No ads", cloud: true, selfHost: true },
-  { label: "Open source under AGPL-3.0", cloud: true, selfHost: true },
-]
+const rows = pricingRows
 
 const questions: { question: string; answer: ReactNode }[] = [
   {
@@ -135,7 +106,7 @@ function SelfHostVisual() {
     <div className="flex h-44 flex-col justify-center gap-1 border-b bg-[#0c0b0b] px-5 font-mono text-xs leading-5 text-[#f4f4f4]">
       <p className="break-all">
         <span className="text-[#8a8a8a]">$ </span>
-        {installCommand}
+        {pricingInstallCommand}
       </p>
       <p className="text-[#a3a3a3]">
         <span
@@ -149,20 +120,18 @@ function SelfHostVisual() {
 
 const plans = [
   {
-    name: "Sniptide Cloud",
-    summary: "Sign up at sniptide.com and start saving snippets. We run the server for you.",
+    ...pricingPlans[0],
     visual: <CloudVisual />,
     action: { label: "Get started", href: links.signUp, className: primaryButton },
   },
   {
-    name: "Your own server",
-    summary: "Install Sniptide with one command and pay only for the server it runs on.",
+    ...pricingPlans[1],
     visual: <SelfHostVisual />,
     action: { label: "Self-hosting guide", href: links.selfHost, className: secondaryButton },
   },
 ]
 
-function Value({ cell }: { cell: Cell }) {
+function Value({ cell }: { cell: PricingCell }) {
   if (cell === true) {
     return (
       <>
