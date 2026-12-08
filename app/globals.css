@@ -542,11 +542,11 @@ p {
 }
 
 .blog-prose .benchmark-table :is(th, td):not(:first-child) .blog-cell {
-  min-width: 4.5rem;
+  min-width: 4rem;
 }
 
 .blog-prose .benchmark-table :is(th, td):first-child .blog-cell {
-  min-width: 10rem;
+  min-width: 7.5rem;
   max-width: 15rem;
 }
 

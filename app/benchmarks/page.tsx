@@ -49,13 +49,24 @@ function rank(table: BenchmarkTableData, key: string, lowerIsBetter = true) {
   return { place: scores.findIndex((entry) => entry.id === "sniptide") + 1, of: scores.length }
 }
 
+const codeRank = rank(hosted, "share-page-code-visible")
 const paintRank = rank(hosted, "share-page-lcp")
-const weightRank = rank(hosted, "share-page-transfer")
-const ordinals = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"]
-const counts = ["one", "two", "three", "four", "five", "six", "seven", "eight"]
-// A rank in words, such as "second of four", or "last of five" for the bottom place.
-const placeOf = ({ place, of }: { place: number; of: number }) =>
-  `${place === of ? "last" : ordinals[place - 1]} of ${counts[of - 1]}`
+const ordinals = [
+  "first",
+  "second",
+  "third",
+  "fourth",
+  "fifth",
+  "sixth",
+  "seventh",
+  "eighth",
+  "ninth",
+  "tenth",
+]
+const counts = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+// A place in words, such as "second", or "last" for the bottom place.
+const ordinal = ({ place, of }: { place: number; of: number }) =>
+  place === of ? "last" : ordinals[place - 1]
 
 const hostedTable = benchmarkRows(hosted, [
   ["share-page-code-visible", "Share page, code visible (ms)"],
@@ -100,18 +111,24 @@ const sniptide = (table: BenchmarkTableData, key: string) => benchmarkCell(table
 const cell = benchmarkCell
 const ms = (n: number) => n.toLocaleString("en-US")
 
-// The hosted service that showed the code first, when it isn't Sniptide, and by how much.
-const firstCode = hosted.tools
-  .map((tool) => ({ tool, score: value(cell(hosted, "share-page-code-visible", tool.id)) }))
-  .filter((entry) => Number.isFinite(entry.score))
-  .sort((a, b) => a.score - b.score)[0]
-const codeLead =
-  firstCode && firstCode.tool.id !== "sniptide"
-    ? {
-        name: firstCode.tool.name,
-        by: value(sniptide(hosted, "share-page-code-visible")) - firstCode.score,
-      }
-    : null
+// The hosted service that came first on a row, when it isn't Sniptide, and by how much.
+function leadOver(key: string) {
+  const first = hosted.tools
+    .map((tool) => ({ tool, score: value(cell(hosted, key, tool.id)) }))
+    .filter((entry) => Number.isFinite(entry.score))
+    .sort((a, b) => a.score - b.score)[0]
+  if (!first || first.tool.id === "sniptide") return null
+  return { name: first.tool.name, by: Math.round(value(sniptide(hosted, key)) - first.score) }
+}
+const codeLead = leadOver("share-page-code-visible")
+const paintLead = leadOver("share-page-lcp")
+// Share of the whole stack's cold start that the database server takes, in percent.
+const databaseShare = db
+  ? Math.round(
+      (db.databaseStartMs / value(sniptide(selfhost, "cold-start-to-first-response-whole-stack"))) *
+        100,
+    )
+  : null
 
 // Sniptide's feature count against the runner-up's, from the comparison pages' data.
 const features = featureCount("sniptide")
@@ -138,10 +155,8 @@ export default function Page() {
             Pastebin benchmarks
           </h1>
           <p className="mt-5 text-lg leading-7 text-pretty text-muted-foreground md:text-xl md:leading-8">
-            Sniptide's hosted share page came{" "}
-            {paintRank.place === weightRank.place
-              ? `${placeOf(paintRank)} both for drawing the page and for page weight.`
-              : `${placeOf(paintRank)} for drawing the page and ${placeOf(weightRank)} for page weight.`}{" "}
+            Of the {counts[codeRank.of - 1]} hosted services that served a share page, Sniptide's
+            showed its code {ordinal(codeRank)} and finished drawing {ordinal(paintRank)}.{" "}
             Self-hosted, it carries {features} of the {featureTotal} features on the comparison
             pages, more than any other tool, and the tables show what that costs on a small machine.
           </p>
@@ -176,14 +191,15 @@ export default function Page() {
           <BenchmarkTable
             wide
             table={hostedTable}
-            caption={`Medians of ${hosted.loads} page loads and 20 raw reads per service on ${formatBenchmarkDate(hosted.date)}. Toptal Hastebin refused the runner, and Pastes.io refused its raw reads.`}
+            caption={`Medians of ${hosted.loads} page loads and 20 raw reads per service on ${formatBenchmarkDate(hosted.date)}. Toptal Hastebin refused the runner, GitLab asked for an account on its new snippet page, and Pastes.io and dpaste refused raw reads.`}
           />
           <p>
-            Sniptide's share page came from Cloudflare's cache on every load, and Pastes.io's on
-            most loads. GitHub Gist's share page carries no cache header and Pastebin's is marked
-            dynamic, so those two build the page for each visit, and part of the gap to them is that
-            difference. Sniptide keeps a public paste at the edge for five minutes, so the first
-            visit after that, or after an edit, goes to its own server and takes longer.
+            Sniptide's and Pastes.io's share pages came from Cloudflare's cache on every load.
+            GitHub Gist's share page carries no cache header, Pastebin's and dpaste's are marked
+            dynamic and GitLab's bypasses its cache, so those build the page for each visit, and
+            part of the gap to them is that difference. Sniptide refreshes a cached page in the
+            background once it is five minutes old, but the first visit after an edit goes to its
+            own server and takes longer.
           </p>
 
           <h2 id="self-hosted">Self-hosted on one machine</h2>
@@ -200,18 +216,21 @@ export default function Page() {
           <BenchmarkTable
             wide
             table={footprintTable}
-            caption="PostgreSQL accounts for more than half of Sniptide's cold start, and the app alone is still the largest of the five."
+            caption={`${db?.name ?? "The database"} takes ${databaseShare ?? "part"} percent of Sniptide's cold start, and the app alone is still the largest of the five.`}
           />
           <h2 id="where-sniptide-is-faster">Where Sniptide is faster</h2>
           <ul>
             <li>
-              Its hosted share page finished drawing in {sniptide(hosted, "share-page-lcp")} ms and
-              weighed {sniptide(hosted, "share-page-transfer")} KiB, against{" "}
-              {cell(hosted, "share-page-lcp", "gist")} ms and{" "}
-              {cell(hosted, "share-page-transfer", "gist")} KiB for GitHub Gist.
+              Its hosted share page showed its code in {sniptide(hosted, "share-page-code-visible")}{" "}
+              ms
+              {codeLead ? "" : `, sooner than the other ${codeRank.of - 1} services,`} and finished
+              drawing in {sniptide(hosted, "share-page-lcp")} ms, against{" "}
+              {cell(hosted, "share-page-code-visible", "gist")} ms and{" "}
+              {cell(hosted, "share-page-lcp", "gist")} ms for GitHub Gist.
               {codeLead
                 ? ` ${codeLead.name} showed the first line of code ${codeLead.by} ms sooner.`
                 : null}
+              {paintLead ? ` ${paintLead.name} finished drawing ${paintLead.by} ms sooner.` : null}
             </li>
             <li>
               Its new paste page drew in {sniptide(hosted, "new-paste-page-lcp")} ms, against{" "}
