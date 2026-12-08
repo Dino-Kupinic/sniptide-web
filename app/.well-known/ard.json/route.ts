@@ -1,21 +1,11 @@
 import { agentCard } from "@/lib/a2a"
-import { operator } from "@/lib/legal"
-import { appBase, repoUrl, siteName, siteUrl } from "@/lib/site"
+import { appBase, siteUrl } from "@/lib/site"
 import { agentSkills } from "@/lib/skills"
 
-// Who publishes every entry. The domain matches the sniptide.com segment of each identifier, and
-// the source repository is the one the About page names. The Impressum names the operator, so the
-// manifest links to it instead of repeating a personal name. No attestation or signature is
-// claimed, because none has been issued.
+// Who publishes every entry. The https URI matches the sniptide.com publisher in each urn:air
+// identifier. No attestation or signature is claimed, because none has been issued.
 const trustManifest = {
-  identity: {
-    domain: "sniptide.com",
-    publisher: siteName,
-    legalNotice: `${siteUrl}/impressum`,
-    url: siteUrl,
-    contact: operator.email,
-    sourceRepository: repoUrl,
-  },
+  identity: siteUrl,
 }
 
 export function GET() {

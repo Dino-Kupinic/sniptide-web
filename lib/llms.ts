@@ -34,7 +34,7 @@ const links = `
 - [Home as Markdown](${siteUrl}/index.md)
 - [Blog feed (RSS)](${siteUrl}${feedPath}); each post is also served as Markdown at its URL plus .md
 - [Templates](${siteUrl}/templates): copy-ready agent files and config; each template is also served as Markdown and as JSON at its URL plus .md or .json
-- [Pricing](${siteUrl}/pricing): free on Sniptide Cloud (sniptide.com) and when self-hosted, with no paid plan yet
+- [Pricing](${siteUrl}/pricing): free on Sniptide Cloud (sniptide.com) and when self-hosted, with no paid plan yet; also served as Markdown at [pricing.md](${siteUrl}/pricing.md)
 - [Comparisons](${siteUrl}/compare): Sniptide vs GitHub Gist, Pastebin, PrivateBin, Opengist, MicroBin, Hastebin and Pastes.io, each also served as Markdown at its URL plus .md, with every fact, source and check date in [competitors.json](${siteUrl}/compare/competitors.json)
 - [Benchmarks](${siteUrl}/benchmarks): speed and footprint of Sniptide and the seven compared pastebins, measured with one open-source harness that anyone can rerun from [benchmarks/pastebins](https://github.com/Dino-Kupinic/sniptide-web/tree/main/benchmarks/pastebins)
 - [Documentation index as Markdown](${siteUrl}/docs.md)

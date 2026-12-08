@@ -17,6 +17,7 @@ async function robotsTags(path: string) {
 test("machine-readable files ask search engines not to index them", async () => {
   for (const path of [
     "/index.md",
+    "/pricing.md",
     "/docs/mcp.md",
     "/blog/env-file.md",
     "/blog/feed.json",
