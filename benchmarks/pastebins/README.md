@@ -22,7 +22,7 @@ numbers behind them, `selfhost.json` and `hosted.json`, as the `pastebin-benchma
 | dpaste | Not yet in this part | dpaste.org |
 | ShareNotes | Not self-hostable | sharenotes.dev |
 | ctxt.io | Not self-hostable | ctxt.io |
-| GitLab Snippets | Not yet in this part | Not yet, it needs a fixture snippet from an account |
+| GitLab Snippets | Not yet in this part | gitlab.com, with a public personal snippet. Its new snippet page needs an account, so a visitor without one lands on the sign-in page |
 
 Every tool stores the same 1.7 KB TypeScript file from `snippet.ts`, created through the tool's own
 API or form with syntax highlighting on and the visibility closest to "unlisted".

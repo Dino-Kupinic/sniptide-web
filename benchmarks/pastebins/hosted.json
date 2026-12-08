@@ -33,6 +33,15 @@
       }
     },
     {
+      "id": "gitlab",
+      "name": "GitLab Snippets",
+      "startUrl": "https://gitlab.com/-/snippets/new",
+      "fixture": {
+        "pageUrl": "https://gitlab.com/-/snippets/6100114",
+        "rawUrl": "https://gitlab.com/-/snippets/6100114/raw/main/retry.ts"
+      }
+    },
+    {
       "id": "pastebin",
       "name": "Pastebin",
       "startUrl": "https://pastebin.com/",
