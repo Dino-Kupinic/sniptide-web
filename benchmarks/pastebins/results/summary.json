@@ -1,0 +1,303 @@
+{
+  "environment": {
+    "date": "2026-12-08T11:42:11.165Z",
+    "cpu": "4-CPU AMD EPYC 9V74 80-Core Processor",
+    "serverCpus": "0,1",
+    "region": "GitHub-hosted runner (Azure, United States)",
+    "rounds": 3,
+    "concurrency": 32,
+    "commit": "a88edfe59ad4fff3aa62c7ba87f993722df6c153",
+    "workflowRunId": "48052237081",
+    "workflowRunUrl": "https://github.com/Dino-Kupinic/sniptide-web/actions/runs/48052237081"
+  },
+  "selfhost": {
+    "tools": [
+      {
+        "id": "sniptide",
+        "name": "Sniptide"
+      },
+      {
+        "id": "privatebin",
+        "name": "PrivateBin"
+      },
+      {
+        "id": "opengist",
+        "name": "Opengist"
+      },
+      {
+        "id": "microbin",
+        "name": "MicroBin"
+      },
+      {
+        "id": "hastebin",
+        "name": "Hastebin"
+      }
+    ],
+    "rows": [
+      {
+        "key": "storage",
+        "label": "Storage",
+        "cells": ["PostgreSQL 18", "Flat files", "SQLite + Git", "JSON file", "Flat files"]
+      },
+      {
+        "key": "create-a-paste-median",
+        "label": "Create a paste, median (ms)",
+        "cells": ["6.9", "1.6", "119.8", "1.2", "0.6"]
+      },
+      {
+        "key": "create-a-paste-p95",
+        "label": "Create a paste, p95 (ms)",
+        "cells": ["11.8", "2", "138.4", "1.9", "1.3"]
+      },
+      {
+        "key": "raw-read-median",
+        "label": "Raw read, median (ms)",
+        "cells": ["2.63", "0.84", "4.46", "1.05", "0.47"]
+      },
+      {
+        "key": "raw-read-p95",
+        "label": "Raw read, p95 (ms)",
+        "cells": ["5.87", "0.91", "5.07", "1.29", "0.98"]
+      },
+      {
+        "key": "share-page-html-median",
+        "label": "Share page HTML, median (ms)",
+        "cells": ["17.4", "1.3", "15", "1.3", "0.4"]
+      },
+      {
+        "key": "raw-reads-per-second-at-32-concurrent",
+        "label": "Raw reads per second at 32 concurrent",
+        "cells": ["674", "2,196", "362", "829", "7,986"]
+      },
+      {
+        "key": "share-pages-per-second-at-32-concurrent",
+        "label": "Share pages per second at 32 concurrent",
+        "cells": ["75", "1,306", "77", "719", "9,021"]
+      },
+      {
+        "key": "share-page-p99-under-load",
+        "label": "Share page p99 under load (ms)",
+        "cells": ["660", "30", "675", "155", "5"]
+      },
+      {
+        "key": "code-visible-in-a-browser",
+        "label": "Code visible in a browser (ms)",
+        "cells": ["156", "138", "100", "137", "95"]
+      },
+      {
+        "key": "largest-contentful-paint",
+        "label": "Largest contentful paint (ms)",
+        "cells": ["132", "108", "124", "52", "110"]
+      },
+      {
+        "key": "share-page-transfer-cold-cache",
+        "label": "Share page transfer, cold cache (KiB)",
+        "cells": ["417", "241", "566", "292", "104"]
+      },
+      {
+        "key": "share-page-requests",
+        "label": "Share page requests",
+        "cells": ["26", "22", "7", "6", "10"]
+      },
+      {
+        "key": "cold-start-to-first-response-whole-stack",
+        "label": "Cold start to first response, whole stack (ms)",
+        "cells": ["4,019", "1,265", "349", "271", "348"]
+      },
+      {
+        "key": "cold-start-app-only",
+        "label": "Cold start, app only (ms)",
+        "cells": ["2,257", "1,265", "349", "271", "348"]
+      },
+      {
+        "key": "memory-at-idle-whole-stack",
+        "label": "Memory at idle, whole stack (MiB)",
+        "cells": ["208", "23", "140", "3", "19"]
+      },
+      {
+        "key": "memory-at-idle-app-only",
+        "label": "Memory at idle, app only (MiB)",
+        "cells": ["165", "23", "140", "3", "19"]
+      },
+      {
+        "key": "peak-memory-under-load-whole-stack",
+        "label": "Peak memory under load, whole stack (MiB)",
+        "cells": ["376", "27", "140", "5", "41"]
+      },
+      {
+        "key": "peak-memory-under-load-app-only",
+        "label": "Peak memory under load, app only (MiB)",
+        "cells": ["288", "27", "140", "5", "41"]
+      },
+      {
+        "key": "image-size-uncompressed-with-any-database",
+        "label": "Image size, uncompressed with any database (MiB)",
+        "cells": ["199", "41", "47", "48", "73"]
+      },
+      {
+        "key": "errors-under-load",
+        "label": "Errors under load",
+        "cells": ["0 %", "0 %", "0 %", "0 %", "0 %"]
+      }
+    ],
+    "database": {
+      "tool": "Sniptide",
+      "name": "PostgreSQL",
+      "coldStartMs": 4019,
+      "databaseStartMs": 1749,
+      "appStartMs": 2257,
+      "databaseIdleMiB": 43,
+      "appIdleMiB": 165
+    },
+    "failedRounds": {}
+  },
+  "hosted": {
+    "date": "2026-12-08T12:08:13.485Z",
+    "region": "GitHub-hosted runner (Azure, United States)",
+    "loads": 5,
+    "tools": [
+      {
+        "id": "sniptide",
+        "name": "Sniptide"
+      },
+      {
+        "id": "gist",
+        "name": "GitHub Gist"
+      },
+      {
+        "id": "privatebin",
+        "name": "PrivateBin (privatebin.net)"
+      },
+      {
+        "id": "gitlab",
+        "name": "GitLab Snippets"
+      },
+      {
+        "id": "pastebin",
+        "name": "Pastebin"
+      },
+      {
+        "id": "pastesio",
+        "name": "Pastes.io"
+      },
+      {
+        "id": "dpaste",
+        "name": "dpaste"
+      },
+      {
+        "id": "sharenotes",
+        "name": "ShareNotes"
+      },
+      {
+        "id": "ctxt",
+        "name": "ctxt.io"
+      },
+      {
+        "id": "hastebin",
+        "name": "Hastebin (Toptal)"
+      }
+    ],
+    "rows": [
+      {
+        "key": "new-paste-page-lcp",
+        "label": "New paste page, LCP (ms)",
+        "cells": [
+          "176",
+          "196",
+          "660",
+          "refused (403)",
+          "372",
+          "700",
+          "208",
+          "272",
+          "200",
+          "refused (403)"
+        ]
+      },
+      {
+        "key": "new-paste-page-transfer",
+        "label": "New paste page, transfer (KiB)",
+        "cells": [
+          "739",
+          "918",
+          "241",
+          "refused (403)",
+          "1,752",
+          "956",
+          "45",
+          "616",
+          "4,190",
+          "refused (403)"
+        ]
+      },
+      {
+        "key": "new-paste-page-status",
+        "label": "New paste page, status",
+        "cells": ["200", "200", "200", "403", "200", "200", "200", "200", "200", "403"]
+      },
+      {
+        "key": "share-page-code-visible",
+        "label": "Share page, code visible (ms)",
+        "cells": ["141", "180", "804", "776", "245", "202", "247", "298", "157", "no fixture"]
+      },
+      {
+        "key": "share-page-lcp",
+        "label": "Share page, LCP (ms)",
+        "cells": ["188", "204", "656", "788", "328", "440", "256", "456", "164", "no fixture"]
+      },
+      {
+        "key": "share-page-transfer",
+        "label": "Share page, transfer (KiB)",
+        "cells": ["532", "901", "244", "3,332", "1,657", "1,040", "47", "671", "236", "no fixture"]
+      },
+      {
+        "key": "raw-read-median",
+        "label": "Raw read, median (ms)",
+        "cells": [
+          "21",
+          "2",
+          "99",
+          "147",
+          "11",
+          "refused (403)",
+          "refused (403)",
+          "25",
+          "67",
+          "no fixture"
+        ]
+      },
+      {
+        "key": "share-page-cdn-cache",
+        "label": "Share page, CDN cache",
+        "cells": [
+          "HIT 5/5",
+          "no header",
+          "no header",
+          "BYPASS 5/5",
+          "DYNAMIC 5/5",
+          "HIT 5/5",
+          "DYNAMIC 5/5",
+          "no header",
+          "no header",
+          "no fixture"
+        ]
+      },
+      {
+        "key": "raw-read-cdn-cache",
+        "label": "Raw read, CDN cache",
+        "cells": [
+          "HIT 20/20",
+          "HIT 20/20",
+          "no header",
+          "BYPASS 20/20",
+          "HIT 20/20",
+          "BYPASS 20/20",
+          "no header",
+          "no header",
+          "no header",
+          "no fixture"
+        ]
+      }
+    ]
+  }
+}

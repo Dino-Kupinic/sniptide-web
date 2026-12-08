@@ -1,0 +1,12 @@
+# MicroBin's official image with its defaults, minus the update check and telemetry calls, which
+# would add outbound traffic during the run.
+services:
+  app:
+    image: danielszabo99/microbin:latest
+    cpuset: ${BENCH_SERVER_CPUS:-0,1}
+    mem_limit: 2g
+    environment:
+      MICROBIN_DISABLE_UPDATE_CHECKING: "true"
+      MICROBIN_DISABLE_TELEMETRY: "true"
+    ports:
+      - "127.0.0.1:8082:8080"

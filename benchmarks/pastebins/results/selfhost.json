@@ -1,0 +1,2772 @@
+{
+  "environment": {
+    "date": "2026-12-08T11:42:11.165Z",
+    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "cpuCount": 4,
+    "serverCpus": "0,1",
+    "runner": "GitHub Actions 1000018399",
+    "region": "GitHub-hosted runner (Azure, United States)",
+    "commit": "a88edfe59ad4fff3aa62c7ba87f993722df6c153",
+    "workflowRunId": "48052237081",
+    "workflowRunUrl": "https://github.com/Dino-Kupinic/sniptide-web/actions/runs/48052237081",
+    "bun": "1.3.13",
+    "docker": "29.4.2",
+    "plan": {
+      "warm": 10,
+      "creates": 100,
+      "reads": 300,
+      "pages": 50,
+      "loadSeconds": 20,
+      "browser": 10,
+      "concurrency": 32,
+      "rounds": 3
+    }
+  },
+  "tools": {
+    "sniptide": {
+      "name": "Sniptide",
+      "storage": "PostgreSQL 18",
+      "database": { "container": "db", "name": "PostgreSQL" },
+      "images": [
+        {
+          "image": "ghcr.io/dino-kupinic/sniptide:latest",
+          "digest": "ghcr.io/dino-kupinic/sniptide@sha256:b90d1859bb9aa197accca19be4f643c590246bcef90339c2978fd5e2b32bb23c",
+          "sizeMiB": 82
+        },
+        {
+          "image": "postgres:18-alpine",
+          "digest": "postgres@sha256:4239b4eefbca93fc6c8acc998198c6fdccfdf74d1c05f4aebf882998bdc01411",
+          "sizeMiB": 117
+        }
+      ],
+      "runs": [
+        {
+          "coldStartMs": 5235,
+          "databaseStartMs": 2993,
+          "appStartMs": 2242,
+          "idleMemoryMiB": 210,
+          "idleMemoryByContainer": { "app": 167, "db": 43 },
+          "peakMemoryMiB": 376,
+          "peakMemoryByContainer": { "app": 288, "db": 89 },
+          "create": { "n": 100, "p50": 6.9, "p95": 13.58, "p99": 26.05, "min": 5.82, "max": 27.9 },
+          "rawRead": {
+            "n": 300,
+            "p50": 2.63,
+            "p95": 5.47,
+            "p99": 10.95,
+            "min": 1.46,
+            "max": 24.53,
+            "failures": 0,
+            "bytes": 1769
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 16.75,
+            "p95": 26.5,
+            "p99": 56.28,
+            "min": 12.96,
+            "max": 56.28,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20.02,
+            "requests": 13483,
+            "okPerSecond": 673.5,
+            "errorRate": 0,
+            "statuses": { "200": 13483 },
+            "latency": {
+              "n": 13483,
+              "p50": 41.01,
+              "p95": 90.09,
+              "p99": 122.33,
+              "min": 17.92,
+              "max": 384.93
+            },
+            "peakMemoryMiB": 350
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20.05,
+            "requests": 1512,
+            "okPerSecond": 75.4,
+            "errorRate": 0,
+            "statuses": { "200": 1512 },
+            "latency": {
+              "n": 1512,
+              "p50": 418.3,
+              "p95": 565.06,
+              "p99": 660.1,
+              "min": 150.23,
+              "max": 807.43
+            },
+            "peakMemoryMiB": 376
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 157.55,
+            "fcpMs": 132,
+            "lcpMs": 132,
+            "loadMs": 161.7,
+            "transferKiB": 416.5,
+            "requests": 26
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 164.3,
+              "fcpMs": 132,
+              "lcpMs": 132,
+              "loadMs": 172.9,
+              "transferKiB": 417.3,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 156.3,
+              "fcpMs": 144,
+              "lcpMs": 144,
+              "loadMs": 162.6,
+              "transferKiB": 417.3,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 145.3,
+              "fcpMs": 128,
+              "lcpMs": 128,
+              "loadMs": 145.8,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 154.4,
+              "fcpMs": 132,
+              "lcpMs": 132,
+              "loadMs": 153.2,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 151.7,
+              "fcpMs": 120,
+              "lcpMs": 120,
+              "loadMs": 160.8,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 158.8,
+              "fcpMs": 120,
+              "lcpMs": 120,
+              "loadMs": 165.5,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 161,
+              "fcpMs": 144,
+              "lcpMs": 144,
+              "loadMs": 159.6,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 167.7,
+              "fcpMs": 136,
+              "lcpMs": 136,
+              "loadMs": 175,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 163.4,
+              "fcpMs": 152,
+              "lcpMs": 152,
+              "loadMs": 165.4,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 154.3,
+              "fcpMs": 132,
+              "lcpMs": 132,
+              "loadMs": 152.9,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        },
+        {
+          "coldStartMs": 4019,
+          "databaseStartMs": 1749,
+          "appStartMs": 2270,
+          "idleMemoryMiB": 208,
+          "idleMemoryByContainer": { "app": 165, "db": 43 },
+          "peakMemoryMiB": 381,
+          "peakMemoryByContainer": { "app": 293, "db": 91 },
+          "create": {
+            "n": 100,
+            "p50": 7.36,
+            "p95": 11.83,
+            "p99": 39.38,
+            "min": 5.98,
+            "max": 43.28
+          },
+          "rawRead": {
+            "n": 300,
+            "p50": 2.71,
+            "p95": 5.92,
+            "p99": 13.78,
+            "min": 1.43,
+            "max": 23.95,
+            "failures": 0,
+            "bytes": 1769
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 18.16,
+            "p95": 29.74,
+            "p99": 60.72,
+            "min": 13.72,
+            "max": 60.72,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20.03,
+            "requests": 13191,
+            "okPerSecond": 658.6,
+            "errorRate": 0,
+            "statuses": { "200": 13191 },
+            "latency": {
+              "n": 13191,
+              "p50": 41.59,
+              "p95": 96.37,
+              "p99": 129.4,
+              "min": 9.12,
+              "max": 370.27
+            },
+            "peakMemoryMiB": 317
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20.15,
+            "requests": 1500,
+            "okPerSecond": 74.4,
+            "errorRate": 0,
+            "statuses": { "200": 1500 },
+            "latency": {
+              "n": 1500,
+              "p50": 428.71,
+              "p95": 595.29,
+              "p99": 680.4,
+              "min": 169.84,
+              "max": 723.45
+            },
+            "peakMemoryMiB": 381
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 156.25,
+            "fcpMs": 132,
+            "lcpMs": 132,
+            "loadMs": 161.9,
+            "transferKiB": 416.5,
+            "requests": 26
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 165.4,
+              "fcpMs": 148,
+              "lcpMs": 148,
+              "loadMs": 163.9,
+              "transferKiB": 417.3,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 159.2,
+              "fcpMs": 144,
+              "lcpMs": 144,
+              "loadMs": 167.7,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 158.4,
+              "fcpMs": 132,
+              "lcpMs": 132,
+              "loadMs": 166.1,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 150.8,
+              "fcpMs": 128,
+              "lcpMs": 128,
+              "loadMs": 159.9,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 157,
+              "fcpMs": 132,
+              "lcpMs": 132,
+              "loadMs": 166,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 150.6,
+              "fcpMs": 128,
+              "lcpMs": 128,
+              "loadMs": 159.2,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 175.8,
+              "fcpMs": 160,
+              "lcpMs": 160,
+              "loadMs": 185.9,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 154.6,
+              "fcpMs": 124,
+              "lcpMs": 124,
+              "loadMs": 153.3,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 155.5,
+              "fcpMs": 132,
+              "lcpMs": 132,
+              "loadMs": 157.8,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 105.2,
+              "fcpMs": 180,
+              "lcpMs": 180,
+              "loadMs": 146.4,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        },
+        {
+          "coldStartMs": 4005,
+          "databaseStartMs": 1748,
+          "appStartMs": 2257,
+          "idleMemoryMiB": 208,
+          "idleMemoryByContainer": { "app": 165, "db": 43 },
+          "peakMemoryMiB": 364,
+          "peakMemoryByContainer": { "app": 273, "db": 91 },
+          "create": { "n": 100, "p50": 6.94, "p95": 10.32, "p99": 36.44, "min": 5.6, "max": 46.75 },
+          "rawRead": {
+            "n": 300,
+            "p50": 2.59,
+            "p95": 5.87,
+            "p99": 10.99,
+            "min": 1.43,
+            "max": 16.33,
+            "failures": 0,
+            "bytes": 1769
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 17.42,
+            "p95": 25.28,
+            "p99": 25.64,
+            "min": 13.13,
+            "max": 25.64,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20.04,
+            "requests": 13575,
+            "okPerSecond": 677.4,
+            "errorRate": 0,
+            "statuses": { "200": 13575 },
+            "latency": {
+              "n": 13575,
+              "p50": 41.02,
+              "p95": 88.26,
+              "p99": 124.68,
+              "min": 8.28,
+              "max": 444.49
+            },
+            "peakMemoryMiB": 323
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20.14,
+            "requests": 1559,
+            "okPerSecond": 77.4,
+            "errorRate": 0,
+            "statuses": { "200": 1559 },
+            "latency": {
+              "n": 1559,
+              "p50": 415.03,
+              "p95": 560.9,
+              "p99": 655.12,
+              "min": 158.23,
+              "max": 733.19
+            },
+            "peakMemoryMiB": 364
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 149.2,
+            "fcpMs": 142,
+            "lcpMs": 142,
+            "loadMs": 157.1,
+            "transferKiB": 416.5,
+            "requests": 26
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 103.7,
+              "fcpMs": 148,
+              "lcpMs": 148,
+              "loadMs": 160.6,
+              "transferKiB": 417.3,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 149.5,
+              "fcpMs": 144,
+              "lcpMs": 144,
+              "loadMs": 148.3,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 151.1,
+              "fcpMs": 132,
+              "lcpMs": 132,
+              "loadMs": 153.5,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 107,
+              "fcpMs": 188,
+              "lcpMs": 188,
+              "loadMs": 157.7,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 160.4,
+              "fcpMs": 132,
+              "lcpMs": 132,
+              "loadMs": 167.4,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 138.7,
+              "fcpMs": 180,
+              "lcpMs": 180,
+              "loadMs": 156,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 158.3,
+              "fcpMs": 128,
+              "lcpMs": 128,
+              "loadMs": 157,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 153.8,
+              "fcpMs": 140,
+              "lcpMs": 140,
+              "loadMs": 162,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 148.5,
+              "fcpMs": 132,
+              "lcpMs": 132,
+              "loadMs": 157.2,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 148.9,
+              "fcpMs": 144,
+              "lcpMs": 144,
+              "loadMs": 151.9,
+              "transferKiB": 416.5,
+              "requests": 26,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        }
+      ]
+    },
+    "privatebin": {
+      "name": "PrivateBin",
+      "storage": "Flat files",
+      "database": null,
+      "rawNote": "Encrypts on the client before POST and returns encrypted JSON on raw read, which the reader decrypts itself.",
+      "images": [
+        {
+          "image": "privatebin/nginx-fpm-alpine:latest",
+          "digest": "privatebin/nginx-fpm-alpine@sha256:b94ff098cea208218ee40ff32723dff4e8eb00d551f00b267655759503eae664",
+          "sizeMiB": 41
+        }
+      ],
+      "runs": [
+        {
+          "coldStartMs": 1265,
+          "databaseStartMs": null,
+          "appStartMs": 1265,
+          "idleMemoryMiB": 23,
+          "idleMemoryByContainer": { "app": 23 },
+          "peakMemoryMiB": 27,
+          "peakMemoryByContainer": { "app": 27 },
+          "create": { "n": 100, "p50": 1.53, "p95": 1.67, "p99": 1.84, "min": 1.45, "max": 2.31 },
+          "rawRead": {
+            "n": 300,
+            "p50": 0.84,
+            "p95": 0.91,
+            "p99": 1.12,
+            "min": 0.79,
+            "max": 1.3,
+            "failures": 0,
+            "bytes": 2823
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 1.3,
+            "p95": 1.64,
+            "p99": 1.97,
+            "min": 1.27,
+            "max": 1.97,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20.01,
+            "requests": 44397,
+            "okPerSecond": 2218.4,
+            "errorRate": 0,
+            "statuses": { "200": 44397 },
+            "latency": {
+              "n": 44397,
+              "p50": 14.28,
+              "p95": 16.39,
+              "p99": 17.83,
+              "min": 2.95,
+              "max": 28.79
+            },
+            "peakMemoryMiB": 27
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20.02,
+            "requests": 26164,
+            "okPerSecond": 1306.8,
+            "errorRate": 0,
+            "statuses": { "200": 26164 },
+            "latency": {
+              "n": 26164,
+              "p50": 24.41,
+              "p95": 27.58,
+              "p99": 29.41,
+              "min": 3.98,
+              "max": 36.7
+            },
+            "peakMemoryMiB": 26
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 138.2,
+            "fcpMs": 108,
+            "lcpMs": 108,
+            "loadMs": 86.69999999999999,
+            "transferKiB": 241.2,
+            "requests": 22
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 147.1,
+              "fcpMs": 92,
+              "lcpMs": 92,
+              "loadMs": 100.8,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 139.1,
+              "fcpMs": 108,
+              "lcpMs": 108,
+              "loadMs": 86.1,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 146.8,
+              "fcpMs": 112,
+              "lcpMs": 112,
+              "loadMs": 95.6,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 146.7,
+              "fcpMs": 112,
+              "lcpMs": 112,
+              "loadMs": 94.1,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 136.1,
+              "fcpMs": 104,
+              "lcpMs": 104,
+              "loadMs": 81.2,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 135.2,
+              "fcpMs": 104,
+              "lcpMs": 104,
+              "loadMs": 81.7,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 136.4,
+              "fcpMs": 108,
+              "lcpMs": 108,
+              "loadMs": 82,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 134.1,
+              "fcpMs": 104,
+              "lcpMs": 104,
+              "loadMs": 87.3,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 140.5,
+              "fcpMs": 112,
+              "lcpMs": 112,
+              "loadMs": 89.6,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 137.3,
+              "fcpMs": 112,
+              "lcpMs": 112,
+              "loadMs": 83.7,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        },
+        {
+          "coldStartMs": 1264,
+          "databaseStartMs": null,
+          "appStartMs": 1264,
+          "idleMemoryMiB": 23,
+          "idleMemoryByContainer": { "app": 23 },
+          "peakMemoryMiB": 27,
+          "peakMemoryByContainer": { "app": 27 },
+          "create": { "n": 100, "p50": 1.63, "p95": 1.98, "p99": 2.36, "min": 1.48, "max": 2.57 },
+          "rawRead": {
+            "n": 300,
+            "p50": 0.85,
+            "p95": 0.97,
+            "p99": 1.45,
+            "min": 0.77,
+            "max": 1.49,
+            "failures": 0,
+            "bytes": 2830
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 1.31,
+            "p95": 1.58,
+            "p99": 1.96,
+            "min": 1.27,
+            "max": 1.96,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20.01,
+            "requests": 43899,
+            "okPerSecond": 2193.5,
+            "errorRate": 0,
+            "statuses": { "200": 43899 },
+            "latency": {
+              "n": 43899,
+              "p50": 14.45,
+              "p95": 16.61,
+              "p99": 18.04,
+              "min": 3.26,
+              "max": 28.74
+            },
+            "peakMemoryMiB": 27
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20.02,
+            "requests": 25949,
+            "okPerSecond": 1296,
+            "errorRate": 0,
+            "statuses": { "200": 25949 },
+            "latency": {
+              "n": 25949,
+              "p50": 24.61,
+              "p95": 27.93,
+              "p99": 29.81,
+              "min": 3.91,
+              "max": 35.51
+            },
+            "peakMemoryMiB": 26
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 143.39999999999998,
+            "fcpMs": 112,
+            "lcpMs": 112,
+            "loadMs": 93.5,
+            "transferKiB": 241.2,
+            "requests": 22
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 143.2,
+              "fcpMs": 100,
+              "lcpMs": 100,
+              "loadMs": 95,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 136,
+              "fcpMs": 104,
+              "lcpMs": 104,
+              "loadMs": 81.6,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 148,
+              "fcpMs": 120,
+              "lcpMs": 120,
+              "loadMs": 98,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 134.5,
+              "fcpMs": 112,
+              "lcpMs": 112,
+              "loadMs": 82.2,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 147.3,
+              "fcpMs": 112,
+              "lcpMs": 112,
+              "loadMs": 94.3,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 141.9,
+              "fcpMs": 108,
+              "lcpMs": 108,
+              "loadMs": 86.2,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 144.5,
+              "fcpMs": 108,
+              "lcpMs": 108,
+              "loadMs": 98,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 151.4,
+              "fcpMs": 116,
+              "lcpMs": 116,
+              "loadMs": 101.9,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 143.6,
+              "fcpMs": 112,
+              "lcpMs": 112,
+              "loadMs": 92.7,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 133,
+              "fcpMs": 112,
+              "lcpMs": 112,
+              "loadMs": 80.4,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        },
+        {
+          "coldStartMs": 1275,
+          "databaseStartMs": null,
+          "appStartMs": 1275,
+          "idleMemoryMiB": 22,
+          "idleMemoryByContainer": { "app": 22 },
+          "peakMemoryMiB": 27,
+          "peakMemoryByContainer": { "app": 27 },
+          "create": { "n": 100, "p50": 1.57, "p95": 1.98, "p99": 2.51, "min": 1.45, "max": 2.76 },
+          "rawRead": {
+            "n": 300,
+            "p50": 0.84,
+            "p95": 0.89,
+            "p99": 1.01,
+            "min": 0.8,
+            "max": 1.34,
+            "failures": 0,
+            "bytes": 2829
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 1.29,
+            "p95": 1.8,
+            "p99": 1.94,
+            "min": 1.26,
+            "max": 1.94,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20.01,
+            "requests": 43948,
+            "okPerSecond": 2196,
+            "errorRate": 0,
+            "statuses": { "200": 43948 },
+            "latency": {
+              "n": 43948,
+              "p50": 14.44,
+              "p95": 16.57,
+              "p99": 18.01,
+              "min": 3.13,
+              "max": 30.3
+            },
+            "peakMemoryMiB": 27
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20.02,
+            "requests": 26152,
+            "okPerSecond": 1306.1,
+            "errorRate": 0,
+            "statuses": { "200": 26152 },
+            "latency": {
+              "n": 26152,
+              "p50": 24.45,
+              "p95": 27.58,
+              "p99": 29.63,
+              "min": 3.65,
+              "max": 36.33
+            },
+            "peakMemoryMiB": 26
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 135.5,
+            "fcpMs": 108,
+            "lcpMs": 108,
+            "loadMs": 88.80000000000001,
+            "transferKiB": 241.2,
+            "requests": 22
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 136.3,
+              "fcpMs": 108,
+              "lcpMs": 108,
+              "loadMs": 88.9,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 140.4,
+              "fcpMs": 108,
+              "lcpMs": 108,
+              "loadMs": 90.6,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 136.6,
+              "fcpMs": 112,
+              "lcpMs": 112,
+              "loadMs": 88.7,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 131.3,
+              "fcpMs": 112,
+              "lcpMs": 112,
+              "loadMs": 83.2,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 128.7,
+              "fcpMs": 104,
+              "lcpMs": 104,
+              "loadMs": 75.8,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 129.1,
+              "fcpMs": 112,
+              "lcpMs": 112,
+              "loadMs": 77.2,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 135.4,
+              "fcpMs": 84,
+              "lcpMs": 84,
+              "loadMs": 90.1,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 134.6,
+              "fcpMs": 100,
+              "lcpMs": 100,
+              "loadMs": 88,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 139.6,
+              "fcpMs": 108,
+              "lcpMs": 108,
+              "loadMs": 89.8,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 135.6,
+              "fcpMs": 100,
+              "lcpMs": 100,
+              "loadMs": 89.1,
+              "transferKiB": 241.2,
+              "requests": 22,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        }
+      ]
+    },
+    "opengist": {
+      "name": "Opengist",
+      "storage": "SQLite + Git",
+      "database": null,
+      "images": [
+        {
+          "image": "ghcr.io/thomiceli/opengist:latest",
+          "digest": "ghcr.io/thomiceli/opengist@sha256:a6f90c5ce5f62b484e40646c84518fcb45b16da86e653913f7faef0f7f9509f0",
+          "sizeMiB": 47
+        }
+      ],
+      "runs": [
+        {
+          "coldStartMs": 454,
+          "databaseStartMs": null,
+          "appStartMs": 454,
+          "idleMemoryMiB": 141,
+          "idleMemoryByContainer": { "app": 141 },
+          "peakMemoryMiB": 141,
+          "peakMemoryByContainer": { "app": 141 },
+          "create": {
+            "n": 100,
+            "p50": 124.44,
+            "p95": 191.39,
+            "p99": 277.2,
+            "min": 111.62,
+            "max": 383.97
+          },
+          "rawRead": {
+            "n": 300,
+            "p50": 4.58,
+            "p95": 5.07,
+            "p99": 7.78,
+            "min": 4.41,
+            "max": 8.91,
+            "failures": 0,
+            "bytes": 1769
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 15.75,
+            "p95": 22.58,
+            "p99": 23.42,
+            "min": 13.98,
+            "max": 23.42,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20.06,
+            "requests": 7261,
+            "okPerSecond": 361.9,
+            "errorRate": 0,
+            "statuses": { "200": 7261 },
+            "latency": {
+              "n": 7261,
+              "p50": 88.33,
+              "p95": 130.06,
+              "p99": 161.76,
+              "min": 5.52,
+              "max": 234.44
+            },
+            "peakMemoryMiB": 62
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20.3,
+            "requests": 1569,
+            "okPerSecond": 77.3,
+            "errorRate": 0,
+            "statuses": { "200": 1569 },
+            "latency": {
+              "n": 1569,
+              "p50": 409.31,
+              "p95": 577.48,
+              "p99": 662.11,
+              "min": 75.82,
+              "max": 876.41
+            },
+            "peakMemoryMiB": 68
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 100.7,
+            "fcpMs": 124,
+            "lcpMs": 124,
+            "loadMs": 127.7,
+            "transferKiB": 566,
+            "requests": 7
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 112.5,
+              "fcpMs": 148,
+              "lcpMs": 148,
+              "loadMs": 144.9,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 101,
+              "fcpMs": 132,
+              "lcpMs": 132,
+              "loadMs": 132.6,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 100.4,
+              "fcpMs": 128,
+              "lcpMs": 128,
+              "loadMs": 127,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 99.5,
+              "fcpMs": 124,
+              "lcpMs": 124,
+              "loadMs": 126,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 121.2,
+              "fcpMs": 116,
+              "lcpMs": 116,
+              "loadMs": 128.4,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 101.3,
+              "fcpMs": 124,
+              "lcpMs": 124,
+              "loadMs": 137.2,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 95.1,
+              "fcpMs": 120,
+              "lcpMs": 120,
+              "loadMs": 120.6,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 93.6,
+              "fcpMs": 128,
+              "lcpMs": 128,
+              "loadMs": 117.6,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 101.5,
+              "fcpMs": 124,
+              "lcpMs": 124,
+              "loadMs": 129.6,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 99.1,
+              "fcpMs": 116,
+              "lcpMs": 116,
+              "loadMs": 125.6,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        },
+        {
+          "coldStartMs": 349,
+          "databaseStartMs": null,
+          "appStartMs": 349,
+          "idleMemoryMiB": 140,
+          "idleMemoryByContainer": { "app": 140 },
+          "peakMemoryMiB": 140,
+          "peakMemoryByContainer": { "app": 140 },
+          "create": {
+            "n": 100,
+            "p50": 119.08,
+            "p95": 132.84,
+            "p99": 274.7,
+            "min": 108.94,
+            "max": 320.17
+          },
+          "rawRead": {
+            "n": 300,
+            "p50": 4.43,
+            "p95": 4.93,
+            "p99": 8.05,
+            "min": 4.27,
+            "max": 9.91,
+            "failures": 0,
+            "bytes": 1769
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 14.83,
+            "p95": 19.29,
+            "p99": 19.49,
+            "min": 13.78,
+            "max": 19.49,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20.06,
+            "requests": 7230,
+            "okPerSecond": 360.4,
+            "errorRate": 0,
+            "statuses": { "200": 7230 },
+            "latency": {
+              "n": 7230,
+              "p50": 87.75,
+              "p95": 135.49,
+              "p99": 157.52,
+              "min": 5.5,
+              "max": 226.63
+            },
+            "peakMemoryMiB": 62
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20.32,
+            "requests": 1596,
+            "okPerSecond": 78.5,
+            "errorRate": 0,
+            "statuses": { "200": 1596 },
+            "latency": {
+              "n": 1596,
+              "p50": 401.31,
+              "p95": 582.64,
+              "p99": 675.33,
+              "min": 68.06,
+              "max": 761.25
+            },
+            "peakMemoryMiB": 66
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 100.45,
+            "fcpMs": 124,
+            "lcpMs": 124,
+            "loadMs": 123.1,
+            "transferKiB": 566,
+            "requests": 7
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 99.2,
+              "fcpMs": 120,
+              "lcpMs": 120,
+              "loadMs": 125,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 93.5,
+              "fcpMs": 124,
+              "lcpMs": 124,
+              "loadMs": 118.2,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 92.3,
+              "fcpMs": 124,
+              "lcpMs": 124,
+              "loadMs": 112.9,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 101.7,
+              "fcpMs": 124,
+              "lcpMs": 124,
+              "loadMs": 128.3,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 102.5,
+              "fcpMs": 132,
+              "lcpMs": 132,
+              "loadMs": 125.4,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 109.7,
+              "fcpMs": 116,
+              "lcpMs": 116,
+              "loadMs": 118.9,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 95.2,
+              "fcpMs": 132,
+              "lcpMs": 132,
+              "loadMs": 124.1,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 110.6,
+              "fcpMs": 124,
+              "lcpMs": 124,
+              "loadMs": 122.1,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 125.4,
+              "fcpMs": 120,
+              "lcpMs": 120,
+              "loadMs": 133.8,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 93.9,
+              "fcpMs": 120,
+              "lcpMs": 120,
+              "loadMs": 120.2,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        },
+        {
+          "coldStartMs": 340,
+          "databaseStartMs": null,
+          "appStartMs": 340,
+          "idleMemoryMiB": 39,
+          "idleMemoryByContainer": { "app": 39 },
+          "peakMemoryMiB": 66,
+          "peakMemoryByContainer": { "app": 66 },
+          "create": {
+            "n": 100,
+            "p50": 119.75,
+            "p95": 138.41,
+            "p99": 268.8,
+            "min": 108.21,
+            "max": 334.56
+          },
+          "rawRead": {
+            "n": 300,
+            "p50": 4.46,
+            "p95": 5.97,
+            "p99": 7.87,
+            "min": 4.32,
+            "max": 8.59,
+            "failures": 0,
+            "bytes": 1769
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 14.95,
+            "p95": 19.41,
+            "p99": 21.45,
+            "min": 13.73,
+            "max": 21.45,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20.06,
+            "requests": 7374,
+            "okPerSecond": 367.6,
+            "errorRate": 0,
+            "statuses": { "200": 7374 },
+            "latency": {
+              "n": 7374,
+              "p50": 86.56,
+              "p95": 131.63,
+              "p99": 163.29,
+              "min": 5.68,
+              "max": 223.6
+            },
+            "peakMemoryMiB": 60
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20.31,
+            "requests": 1573,
+            "okPerSecond": 77.4,
+            "errorRate": 0,
+            "statuses": { "200": 1573 },
+            "latency": {
+              "n": 1573,
+              "p50": 406.95,
+              "p95": 595.21,
+              "p99": 682.14,
+              "min": 56.2,
+              "max": 792.26
+            },
+            "peakMemoryMiB": 66
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 99.44999999999999,
+            "fcpMs": 124,
+            "lcpMs": 124,
+            "loadMs": 123.75,
+            "transferKiB": 566,
+            "requests": 7
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 99.8,
+              "fcpMs": 124,
+              "lcpMs": 124,
+              "loadMs": 127.8,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 111,
+              "fcpMs": 128,
+              "lcpMs": 128,
+              "loadMs": 119.8,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 100.5,
+              "fcpMs": 116,
+              "lcpMs": 116,
+              "loadMs": 123.3,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 99.1,
+              "fcpMs": 124,
+              "lcpMs": 124,
+              "loadMs": 124.6,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 114.5,
+              "fcpMs": 144,
+              "lcpMs": 144,
+              "loadMs": 124.2,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 113.4,
+              "fcpMs": 116,
+              "lcpMs": 116,
+              "loadMs": 121.5,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 96.7,
+              "fcpMs": 124,
+              "lcpMs": 124,
+              "loadMs": 120.6,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 92.9,
+              "fcpMs": 120,
+              "lcpMs": 120,
+              "loadMs": 121,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 98.1,
+              "fcpMs": 136,
+              "lcpMs": 136,
+              "loadMs": 125.7,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 92.4,
+              "fcpMs": 124,
+              "lcpMs": 124,
+              "loadMs": 124.7,
+              "transferKiB": 566,
+              "requests": 7,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        }
+      ]
+    },
+    "microbin": {
+      "name": "MicroBin",
+      "storage": "JSON file",
+      "database": null,
+      "images": [
+        {
+          "image": "danielszabo99/microbin:latest",
+          "digest": "danielszabo99/microbin@sha256:6660e5ccad0d764fa3c0032464ffb8f4b4f28c92a2eb9e39202b94cdc5b68909",
+          "sizeMiB": 48
+        }
+      ],
+      "runs": [
+        {
+          "coldStartMs": 459,
+          "databaseStartMs": null,
+          "appStartMs": 459,
+          "idleMemoryMiB": 3,
+          "idleMemoryByContainer": { "app": 3 },
+          "peakMemoryMiB": 5,
+          "peakMemoryByContainer": { "app": 5 },
+          "create": { "n": 100, "p50": 1.18, "p95": 1.86, "p99": 7.65, "min": 1.07, "max": 9.67 },
+          "rawRead": {
+            "n": 300,
+            "p50": 1.05,
+            "p95": 1.34,
+            "p99": 2.33,
+            "min": 0.97,
+            "max": 97.15,
+            "failures": 0,
+            "bytes": 1769
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 1.21,
+            "p95": 1.46,
+            "p99": 1.96,
+            "min": 1.13,
+            "max": 1.96,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20.03,
+            "requests": 16061,
+            "okPerSecond": 801.9,
+            "errorRate": 0,
+            "statuses": { "200": 16061 },
+            "latency": {
+              "n": 16061,
+              "p50": 30.76,
+              "p95": 80.71,
+              "p99": 255.98,
+              "min": 4.2,
+              "max": 341.09
+            },
+            "peakMemoryMiB": 4
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20.03,
+            "requests": 13400,
+            "okPerSecond": 668.9,
+            "errorRate": 0,
+            "statuses": { "200": 13400 },
+            "latency": {
+              "n": 13400,
+              "p50": 35.92,
+              "p95": 106.65,
+              "p99": 214.98,
+              "min": 3.41,
+              "max": 253.94
+            },
+            "peakMemoryMiB": 5
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 139.64999999999998,
+            "fcpMs": 56,
+            "lcpMs": 56,
+            "loadMs": 133.95,
+            "transferKiB": 292.2,
+            "requests": 6
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 141.3,
+              "fcpMs": 60,
+              "lcpMs": 60,
+              "loadMs": 133.5,
+              "transferKiB": 292.1,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 67.2,
+              "fcpMs": 56,
+              "lcpMs": 56,
+              "loadMs": 141.9,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 141.2,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 137,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 141.1,
+              "fcpMs": 60,
+              "lcpMs": 60,
+              "loadMs": 133.9,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 138.6,
+              "fcpMs": 72,
+              "lcpMs": 72,
+              "loadMs": 134,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 140.7,
+              "fcpMs": 56,
+              "lcpMs": 56,
+              "loadMs": 136.6,
+              "transferKiB": 292.1,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 145.6,
+              "fcpMs": 60,
+              "lcpMs": 60,
+              "loadMs": 138.8,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 133.7,
+              "fcpMs": 56,
+              "lcpMs": 56,
+              "loadMs": 129.2,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 136.5,
+              "fcpMs": 56,
+              "lcpMs": 56,
+              "loadMs": 129.4,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 131.9,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 127.3,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        },
+        {
+          "coldStartMs": 271,
+          "databaseStartMs": null,
+          "appStartMs": 271,
+          "idleMemoryMiB": 3,
+          "idleMemoryByContainer": { "app": 3 },
+          "peakMemoryMiB": 5,
+          "peakMemoryByContainer": { "app": 5 },
+          "create": { "n": 100, "p50": 1.16, "p95": 1.55, "p99": 2.41, "min": 1.01, "max": 8.07 },
+          "rawRead": {
+            "n": 300,
+            "p50": 1.04,
+            "p95": 1.25,
+            "p99": 1.89,
+            "min": 0.97,
+            "max": 3.49,
+            "failures": 0,
+            "bytes": 1769
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 1.81,
+            "p95": 1.99,
+            "p99": 2.31,
+            "min": 1.11,
+            "max": 2.31,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20.04,
+            "requests": 16623,
+            "okPerSecond": 829.3,
+            "errorRate": 0,
+            "statuses": { "200": 16623 },
+            "latency": {
+              "n": 16623,
+              "p50": 29.89,
+              "p95": 46.04,
+              "p99": 330.63,
+              "min": 4.53,
+              "max": 442.45
+            },
+            "peakMemoryMiB": 5
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20.06,
+            "requests": 14429,
+            "okPerSecond": 719.3,
+            "errorRate": 0,
+            "statuses": { "200": 14429 },
+            "latency": {
+              "n": 14429,
+              "p50": 35.1,
+              "p95": 94.5,
+              "p99": 155.11,
+              "min": 30.52,
+              "max": 195.79
+            },
+            "peakMemoryMiB": 5
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 136.6,
+            "fcpMs": 52,
+            "lcpMs": 52,
+            "loadMs": 132.2,
+            "transferKiB": 292.2,
+            "requests": 6
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 134.1,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 129.7,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 136.7,
+              "fcpMs": 68,
+              "lcpMs": 68,
+              "loadMs": 129.7,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 141.9,
+              "fcpMs": 48,
+              "lcpMs": 48,
+              "loadMs": 137.3,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 136.6,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 132.7,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 137.1,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 133.1,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 135.3,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 131.2,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 62.8,
+              "fcpMs": 56,
+              "lcpMs": 56,
+              "loadMs": 131.8,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 136.6,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 132.6,
+              "transferKiB": 292.1,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 136.6,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 132.6,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 57.1,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 125.6,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        },
+        {
+          "coldStartMs": 251,
+          "databaseStartMs": null,
+          "appStartMs": 251,
+          "idleMemoryMiB": 3,
+          "idleMemoryByContainer": { "app": 3 },
+          "peakMemoryMiB": 5,
+          "peakMemoryByContainer": { "app": 5 },
+          "create": { "n": 100, "p50": 1.18, "p95": 2.08, "p99": 3.68, "min": 1.04, "max": 7.41 },
+          "rawRead": {
+            "n": 300,
+            "p50": 1.06,
+            "p95": 1.29,
+            "p99": 1.83,
+            "min": 0.98,
+            "max": 3.54,
+            "failures": 0,
+            "bytes": 1769
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 1.26,
+            "p95": 1.86,
+            "p99": 11.04,
+            "min": 1.14,
+            "max": 11.04,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20.04,
+            "requests": 19733,
+            "okPerSecond": 984.6,
+            "errorRate": 0,
+            "statuses": { "200": 19733 },
+            "latency": {
+              "n": 19733,
+              "p50": 30.51,
+              "p95": 41.07,
+              "p99": 59.12,
+              "min": 3.45,
+              "max": 96.62
+            },
+            "peakMemoryMiB": 4
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20.03,
+            "requests": 15789,
+            "okPerSecond": 788.1,
+            "errorRate": 0,
+            "statuses": { "200": 15789 },
+            "latency": {
+              "n": 15789,
+              "p50": 35.51,
+              "p95": 61.75,
+              "p99": 82.93,
+              "min": 3.85,
+              "max": 104.36
+            },
+            "peakMemoryMiB": 5
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 136.5,
+            "fcpMs": 52,
+            "lcpMs": 52,
+            "loadMs": 131.55,
+            "transferKiB": 292.2,
+            "requests": 6
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 140.6,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 134.2,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 145.2,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 138.4,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 137.9,
+              "fcpMs": 56,
+              "lcpMs": 56,
+              "loadMs": 133.8,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 136.7,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 132.1,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 130.6,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 126.2,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 136.3,
+              "fcpMs": 56,
+              "lcpMs": 56,
+              "loadMs": 129.8,
+              "transferKiB": 292.1,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 139.5,
+              "fcpMs": 68,
+              "lcpMs": 68,
+              "loadMs": 131.7,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 135.2,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 128.2,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 135.5,
+              "fcpMs": 48,
+              "lcpMs": 48,
+              "loadMs": 131.4,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 134,
+              "fcpMs": 52,
+              "lcpMs": 52,
+              "loadMs": 127,
+              "transferKiB": 292.2,
+              "requests": 6,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        }
+      ]
+    },
+    "hastebin": {
+      "name": "Hastebin",
+      "storage": "Flat files",
+      "database": null,
+      "images": [
+        {
+          "image": "bench-hastebin:0.2.1",
+          "digest": "bench-hastebin@sha256:9e3d74103555aa47d8f86d58bb1649cee656043f866e60fc24efa6773c4acdd8",
+          "sizeMiB": 73
+        }
+      ],
+      "runs": [
+        {
+          "coldStartMs": 348,
+          "databaseStartMs": null,
+          "appStartMs": 348,
+          "idleMemoryMiB": 19,
+          "idleMemoryByContainer": { "app": 19 },
+          "peakMemoryMiB": 41,
+          "peakMemoryByContainer": { "app": 41 },
+          "create": { "n": 100, "p50": 0.58, "p95": 1.32, "p99": 1.79, "min": 0.53, "max": 1.87 },
+          "rawRead": {
+            "n": 300,
+            "p50": 0.47,
+            "p95": 0.97,
+            "p99": 1.9,
+            "min": 0.43,
+            "max": 4.53,
+            "failures": 0,
+            "bytes": 1769
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 0.35,
+            "p95": 0.97,
+            "p99": 1.07,
+            "min": 0.28,
+            "max": 1.07,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20,
+            "requests": 160774,
+            "okPerSecond": 8037.5,
+            "errorRate": 0,
+            "statuses": { "200": 160774 },
+            "latency": {
+              "n": 160774,
+              "p50": 3.8,
+              "p95": 4.95,
+              "p99": 8.02,
+              "min": 0.62,
+              "max": 46.31
+            },
+            "peakMemoryMiB": 33
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20,
+            "requests": 181798,
+            "okPerSecond": 9088.6,
+            "errorRate": 0,
+            "statuses": { "200": 181798 },
+            "latency": {
+              "n": 181798,
+              "p50": 3.48,
+              "p95": 4.07,
+              "p99": 5.35,
+              "min": 0.37,
+              "max": 19.26
+            },
+            "peakMemoryMiB": 41
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 95.25,
+            "fcpMs": 80,
+            "lcpMs": 110,
+            "loadMs": 76.35,
+            "transferKiB": 103.7,
+            "requests": 10
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 108.7,
+              "fcpMs": 76,
+              "lcpMs": 120,
+              "loadMs": 90,
+              "transferKiB": 103.9,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 101,
+              "fcpMs": 88,
+              "lcpMs": 116,
+              "loadMs": 80.9,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 93.1,
+              "fcpMs": 60,
+              "lcpMs": 104,
+              "loadMs": 75.7,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 103,
+              "fcpMs": 80,
+              "lcpMs": 116,
+              "loadMs": 84,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 96,
+              "fcpMs": 88,
+              "lcpMs": 108,
+              "loadMs": 76.4,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 93.8,
+              "fcpMs": 60,
+              "lcpMs": 104,
+              "loadMs": 76.3,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 102.9,
+              "fcpMs": 104,
+              "lcpMs": 124,
+              "loadMs": 82.8,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 94.5,
+              "fcpMs": 80,
+              "lcpMs": 108,
+              "loadMs": 74.1,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 93.7,
+              "fcpMs": 80,
+              "lcpMs": 112,
+              "loadMs": 73.6,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 90.5,
+              "fcpMs": 76,
+              "lcpMs": 104,
+              "loadMs": 71,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        },
+        {
+          "coldStartMs": 353,
+          "databaseStartMs": null,
+          "appStartMs": 353,
+          "idleMemoryMiB": 20,
+          "idleMemoryByContainer": { "app": 20 },
+          "peakMemoryMiB": 41,
+          "peakMemoryByContainer": { "app": 41 },
+          "create": { "n": 100, "p50": 0.57, "p95": 1.28, "p99": 1.82, "min": 0.53, "max": 1.88 },
+          "rawRead": {
+            "n": 300,
+            "p50": 0.46,
+            "p95": 1.06,
+            "p99": 2.55,
+            "min": 0.43,
+            "max": 6.12,
+            "failures": 0,
+            "bytes": 1769
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 0.34,
+            "p95": 0.94,
+            "p99": 1.81,
+            "min": 0.31,
+            "max": 1.81,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20,
+            "requests": 159736,
+            "okPerSecond": 7985.7,
+            "errorRate": 0,
+            "statuses": { "200": 159736 },
+            "latency": {
+              "n": 159736,
+              "p50": 3.82,
+              "p95": 4.98,
+              "p99": 7.92,
+              "min": 0.54,
+              "max": 34.85
+            },
+            "peakMemoryMiB": 32
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20,
+            "requests": 180454,
+            "okPerSecond": 9021.2,
+            "errorRate": 0,
+            "statuses": { "200": 180454 },
+            "latency": {
+              "n": 180454,
+              "p50": 3.51,
+              "p95": 4.13,
+              "p99": 5.37,
+              "min": 0.43,
+              "max": 10.85
+            },
+            "peakMemoryMiB": 41
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 95.05,
+            "fcpMs": 80,
+            "lcpMs": 108,
+            "loadMs": 77.3,
+            "transferKiB": 103.7,
+            "requests": 10
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 95.3,
+              "fcpMs": 64,
+              "lcpMs": 108,
+              "loadMs": 77.7,
+              "transferKiB": 103.9,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 96.3,
+              "fcpMs": 84,
+              "lcpMs": 112,
+              "loadMs": 77.1,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 97.4,
+              "fcpMs": 96,
+              "lcpMs": 116,
+              "loadMs": 77.5,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 92.7,
+              "fcpMs": 80,
+              "lcpMs": 104,
+              "loadMs": 73,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 92.9,
+              "fcpMs": 60,
+              "lcpMs": 104,
+              "loadMs": 75.7,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 92.7,
+              "fcpMs": 80,
+              "lcpMs": 108,
+              "loadMs": 73.7,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 105.7,
+              "fcpMs": 100,
+              "lcpMs": 120,
+              "loadMs": 85.5,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 92.3,
+              "fcpMs": 60,
+              "lcpMs": 104,
+              "loadMs": 74.5,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 103.5,
+              "fcpMs": 100,
+              "lcpMs": 120,
+              "loadMs": 82.9,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 94.8,
+              "fcpMs": 64,
+              "lcpMs": 108,
+              "loadMs": 77.9,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        },
+        {
+          "coldStartMs": 346,
+          "databaseStartMs": null,
+          "appStartMs": 346,
+          "idleMemoryMiB": 19,
+          "idleMemoryByContainer": { "app": 19 },
+          "peakMemoryMiB": 41,
+          "peakMemoryByContainer": { "app": 41 },
+          "create": { "n": 100, "p50": 0.58, "p95": 1.28, "p99": 1.77, "min": 0.53, "max": 1.81 },
+          "rawRead": {
+            "n": 300,
+            "p50": 0.47,
+            "p95": 0.98,
+            "p99": 1.9,
+            "min": 0.43,
+            "max": 4.03,
+            "failures": 0,
+            "bytes": 1769
+          },
+          "pageHtml": {
+            "n": 50,
+            "p50": 0.35,
+            "p95": 0.7,
+            "p99": 1.25,
+            "min": 0.32,
+            "max": 1.25,
+            "failures": 0
+          },
+          "rawThroughput": {
+            "concurrency": 32,
+            "seconds": 20,
+            "requests": 157950,
+            "okPerSecond": 7896.4,
+            "errorRate": 0,
+            "statuses": { "200": 157950 },
+            "latency": {
+              "n": 157950,
+              "p50": 3.87,
+              "p95": 5.07,
+              "p99": 8.2,
+              "min": 0.47,
+              "max": 34.75
+            },
+            "peakMemoryMiB": 33
+          },
+          "pageThroughput": {
+            "concurrency": 32,
+            "seconds": 20,
+            "requests": 174899,
+            "okPerSecond": 8743.6,
+            "errorRate": 0,
+            "statuses": { "200": 174899 },
+            "latency": {
+              "n": 174899,
+              "p50": 3.6,
+              "p95": 4.36,
+              "p99": 5.66,
+              "min": 0.42,
+              "max": 17.05
+            },
+            "peakMemoryMiB": 41
+          },
+          "browser": {
+            "n": 10,
+            "failures": 0,
+            "errors": [],
+            "codeVisibleMs": 99.1,
+            "fcpMs": 74,
+            "lcpMs": 114,
+            "loadMs": 79.85,
+            "transferKiB": 103.7,
+            "requests": 10
+          },
+          "browserSamples": [
+            {
+              "codeVisibleMs": 98.3,
+              "fcpMs": 64,
+              "lcpMs": 112,
+              "loadMs": 79.1,
+              "transferKiB": 103.9,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 101.6,
+              "fcpMs": 64,
+              "lcpMs": 116,
+              "loadMs": 82.2,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 97.1,
+              "fcpMs": 96,
+              "lcpMs": 116,
+              "loadMs": 75.6,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 102.8,
+              "fcpMs": 92,
+              "lcpMs": 116,
+              "loadMs": 82,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 98.1,
+              "fcpMs": 64,
+              "lcpMs": 112,
+              "loadMs": 80,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 98.6,
+              "fcpMs": 84,
+              "lcpMs": 112,
+              "loadMs": 78.8,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 99.6,
+              "fcpMs": 64,
+              "lcpMs": 112,
+              "loadMs": 79.7,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 95.2,
+              "fcpMs": 60,
+              "lcpMs": 108,
+              "loadMs": 77,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 102.3,
+              "fcpMs": 88,
+              "lcpMs": 116,
+              "loadMs": 81.4,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            },
+            {
+              "codeVisibleMs": 101,
+              "fcpMs": 104,
+              "lcpMs": 124,
+              "loadMs": 80.6,
+              "transferKiB": 103.7,
+              "requests": 10,
+              "status": 200,
+              "cacheStatus": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "failures": {}
+}

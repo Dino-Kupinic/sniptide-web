@@ -2,6 +2,7 @@ import { ArrowRightIcon } from "lucide-react"
 import type { Metadata } from "next"
 import { BlogShell } from "@/components/blog/blog-shell"
 import { MarkPair } from "@/components/compare/product-mark"
+import { benchmarksPath } from "@/lib/benchmarks"
 import { postPath } from "@/lib/blog"
 import {
   compareDescription,
@@ -78,6 +79,11 @@ export default function Page() {
             className="text-link underline underline-offset-2"
           >
             Best Pastebin alternatives in 2026
+          </a>
+          . These pages compare features. For how fast each tool serves a share link and what it
+          costs to run, see the{" "}
+          <a href={benchmarksPath} className="text-link underline underline-offset-2">
+            pastebin benchmarks
           </a>
           .
         </p>

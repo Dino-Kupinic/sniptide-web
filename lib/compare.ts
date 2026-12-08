@@ -1,5 +1,6 @@
 import { z } from "zod"
 import data from "@/content/compare/competitors.json"
+import { benchmarksPath, compareBenchmark } from "./benchmarks"
 import { siteUrl } from "./site"
 
 // The facts behind the comparison pages at /compare. They live in one public file,
@@ -352,6 +353,28 @@ export function cellText(value: string) {
   return value
 }
 
+// The benchmark section of a comparison page's Markdown twin, or nothing for a tool the benchmark
+// doesn't cover.
+function speedSection(page: ComparePage) {
+  const speed = compareBenchmark(page.competitor)
+  if (!speed) return ""
+  const { tools, rows } = speed.table
+  const table = [
+    `| Measure | ${tools.map((tool) => tool.name).join(" | ")} |`,
+    `| --- | ${tools.map(() => "---:").join(" | ")} |`,
+    ...rows.map((row) => `| ${row.label} | ${row.cells.join(" | ")} |`),
+  ].join("\n")
+  return `## Page speed
+
+${speed.intro}
+
+${table}
+
+${speed.caption} Every measure for every tool, including the self-hosted run, and how to rerun the harness, are at ${siteUrl}${benchmarksPath}.
+
+`
+}
+
 export function renderCompareMarkdown(page: ComparePage) {
   const { products, groups, sources, oldest, newest } = comparison(page)
   const them = products[1].name
@@ -387,7 +410,7 @@ ${[header, divider, ...rows].join("\n")}
 
 From each tool's own documentation, checked between ${formatVerified(oldest)} and ${formatVerified(newest)}. "No" also covers features the docs don't mention.
 
-## Choose ${them} if
+${speedSection(page)}## Choose ${them} if
 
 ${page.chooseThem.map((item) => `- ${item}`).join("\n")}
 
@@ -435,3 +458,13 @@ export function compareStructuredData(page: ComparePage) {
 
 export const compareDescription =
   "How Sniptide compares to Gist, Pastebin, PrivateBin, Opengist, MicroBin, Hastebin and Pastes.io, with a source for every fact and when each tool fits better."
+
+// How many rows of the comparison tables a product fully supports: every fact that is a yes or a
+// note such as "Up to 10", leaving out no, not documented and partial support.
+export function featureCount(id: string) {
+  return Object.values(product(id).facts).filter(
+    (fact) => fact.value !== "–" && fact.value !== "?" && !fact.value.startsWith("~"),
+  ).length
+}
+
+export const featureTotal = competitorData.features.length

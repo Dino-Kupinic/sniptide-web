@@ -1,0 +1,99 @@
+{
+  "$comment": "Hosted services from the comparison pages and the Pastebin alternatives post. startUrl is where a visitor starts a new paste. A fixture is a share link and raw link for the benchmark snippet (snippet.ts), created by hand in the service's own interface. A service whose links expire within days has create instead, and the run creates its fixture through the service's documented API (lib/fixtures.ts). Leave fixture null until one exists.",
+  "targets": [
+    {
+      "id": "sniptide",
+      "name": "Sniptide",
+      "startUrl": "https://app.sniptide.com/new",
+      "fixture": {
+        "pageUrl": "https://app.sniptide.com/4KL3hwAd",
+        "rawUrl": "https://app.sniptide.com/4KL3hwAd/raw"
+      }
+    },
+    {
+      "id": "gist",
+      "name": "GitHub Gist",
+      "startUrl": "https://gist.github.com/",
+      "fixture": {
+        "pageUrl": "https://gist.github.com/Dino-Kupinic/f8bccd0cc570bfc323c31a86f73d7c28",
+        "rawUrl": "https://gist.githubusercontent.com/Dino-Kupinic/f8bccd0cc570bfc323c31a86f73d7c28/raw"
+      }
+    },
+    {
+      "id": "privatebin",
+      "name": "PrivateBin (privatebin.net)",
+      "startUrl": "https://privatebin.net/",
+      "fixture": null,
+      "create": {
+        "creator": "privatebin",
+        "base": "https://privatebin.net"
+      },
+      "rawHeaders": {
+        "x-requested-with": "JSONHttpRequest"
+      }
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab Snippets",
+      "startUrl": "https://gitlab.com/-/snippets/new",
+      "fixture": {
+        "pageUrl": "https://gitlab.com/-/snippets/6100114",
+        "rawUrl": "https://gitlab.com/-/snippets/6100114/raw/main/retry.ts"
+      }
+    },
+    {
+      "id": "pastebin",
+      "name": "Pastebin",
+      "startUrl": "https://pastebin.com/",
+      "fixture": {
+        "pageUrl": "https://pastebin.com/mAAFEdnf",
+        "rawUrl": "https://pastebin.com/raw/mAAFEdnf"
+      }
+    },
+    {
+      "id": "pastesio",
+      "name": "Pastes.io",
+      "startUrl": "https://pastes.io/",
+      "fixture": {
+        "pageUrl": "https://pastes.io/nGLLmr9V",
+        "rawUrl": "https://pastes.io/raw/nGLLmr9V"
+      }
+    },
+    {
+      "id": "dpaste",
+      "name": "dpaste",
+      "startUrl": "https://dpaste.org/",
+      "fixture": null,
+      "create": {
+        "creator": "dpaste",
+        "base": "https://dpaste.org"
+      }
+    },
+    {
+      "id": "sharenotes",
+      "name": "ShareNotes",
+      "startUrl": "https://sharenotes.dev/",
+      "fixture": null,
+      "create": {
+        "creator": "sharenotes",
+        "base": "https://sharenotes.dev"
+      }
+    },
+    {
+      "id": "ctxt",
+      "name": "ctxt.io",
+      "startUrl": "https://ctxt.io/",
+      "fixture": null,
+      "create": {
+        "creator": "ctxt",
+        "base": "https://ctxt.io"
+      }
+    },
+    {
+      "id": "hastebin",
+      "name": "Hastebin (Toptal)",
+      "startUrl": "https://www.toptal.com/developers/hastebin",
+      "fixture": null
+    }
+  ]
+}

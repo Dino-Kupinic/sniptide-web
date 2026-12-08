@@ -1,11 +1,13 @@
 import { ArrowLeftIcon } from "lucide-react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { BenchmarkTable } from "@/components/benchmarks/benchmark-table"
 import { BlogShell } from "@/components/blog/blog-shell"
 import { secondaryButton } from "@/components/blog/buttons"
 import { InlineCta } from "@/components/blog/comparison"
 import { CompareTable } from "@/components/compare/compare-table"
 import { FunnelTracking } from "@/components/funnel-tracking"
+import { benchmarksPath, compareBenchmark } from "@/lib/benchmarks"
 import {
   compareMarkdownPath,
   comparePage,
@@ -43,12 +45,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // A "Sniptide vs X" page: the answer, who each tool is for, the table from the public data file,
-// when to pick each tool, how to move over, and every source with the day it was checked.
+// how fast each tool is from the pastebin benchmark, when to pick each tool, how to move over, and every source with the day it was checked.
 export default async function Page({ params }: Props) {
   const page = comparePage((await params).slug)
   if (!page) notFound()
   const { products, groups, sources, oldest, newest } = comparison(page)
   const them = products[1].name
+  const speed = compareBenchmark(page.competitor)
 
   return (
     <BlogShell cta>
@@ -91,6 +94,18 @@ export default async function Page({ params }: Props) {
             groups={groups}
             caption={`From each tool's own documentation, checked between ${formatVerified(oldest)} and ${formatVerified(newest)}. A dash means no, and a question mark means the docs don't say.`}
           />
+
+          {speed && (
+            <>
+              <h2 id="speed">Page speed</h2>
+              <p>{speed.intro}</p>
+              <BenchmarkTable table={speed.table} caption={speed.caption} />
+              <p>
+                The <a href={benchmarksPath}>pastebin benchmarks</a> have every measure for every
+                tool, including the self-hosted run, and how to rerun the harness yourself.
+              </p>
+            </>
+          )}
 
           <h2 id="choose-them">Choose {them} if</h2>
           <ul>
