@@ -11,7 +11,7 @@ const base = "http://localhost:7777"
 export function hastebin(): Adapter {
   return {
     id: "hastebin",
-    name: "Hastebin (haste-server fork)",
+    name: "Hastebin",
     storage: "Flat files",
     baseUrl: base,
     readyUrl: `${base}/`,

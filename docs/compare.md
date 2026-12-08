@@ -5,9 +5,10 @@ PrivateBin, Opengist, MicroBin, Hastebin and Pastes.io. `/compare` lists them as
 Sniptide's mark, "vs" and the other tool's mark. The Resources menu has a Compare group below Brand and releases with links
 to `/compare` and `/benchmarks`, and the footer lists the same links.
 
-A page whose tool is in the [pastebin benchmark](benchmarks.md) also has a Speed and footprint section
-from `compareBenchmark` in `lib/benchmarks.ts`. A tool you can self-host is shown with its
-self-hosted figures and a hosted-only service with its hosted figures.
+A page whose tool has a hosted service that the [pastebin benchmark](benchmarks.md) measured also
+has a Page speed section from `compareBenchmark` in `lib/benchmarks.ts`, with the hosted figures for
+Sniptide and that service. The self-hosted figures stay on `/benchmarks` and in the post, so a
+comparison page doesn't show them, and a tool without a measured hosted service has no section.
 
 ## Where the facts live
 

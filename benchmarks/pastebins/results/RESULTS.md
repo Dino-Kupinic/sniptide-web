@@ -4,7 +4,7 @@ Run on 2026-12-08 on a 4-CPU AMD EPYC 9V74 80-Core Processor (GitHub Actions 100
 
 ## Self-hosted, same machine
 
-| Measure | Sniptide | PrivateBin | Opengist | MicroBin | Hastebin (haste-server fork) |
+| Measure | Sniptide | PrivateBin | Opengist | MicroBin | Hastebin |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Storage | PostgreSQL 18 | Flat files | SQLite + Git | JSON file | Flat files |
 | Create a paste, median (ms) | 6.9 | 1.6 | 119.8 | 1.2 | 0.6 |
@@ -28,7 +28,7 @@ Run on 2026-12-08 on a 4-CPU AMD EPYC 9V74 80-Core Processor (GitHub Actions 100
 | Image size, uncompressed with any database (MiB) | 199 | 41 | 47 | 48 | 73 |
 | Errors under load | 0 % | 0 % | 0 % | 0 % | 0 % |
 
-Sniptide runs PostgreSQL in a second container, while PrivateBin, Opengist, MicroBin and Hastebin (haste-server fork) keep their pastes in their own container, in files or an embedded database. Of Sniptide's 4,019 ms cold start, PostgreSQL took 1,749 ms to accept connections and the app took 2,257 ms after that, including its migrations. At idle, PostgreSQL used 43 MiB and the app 165 MiB. The whole-stack rows are what a self-hoster runs. The app-only rows leave the database server out, which is the closer comparison with a tool that embeds its storage, but Sniptide can't run without one.
+Sniptide runs PostgreSQL in a second container, while PrivateBin, Opengist, MicroBin and Hastebin keep their pastes in their own container, in files or an embedded database. Of Sniptide's 4,019 ms cold start, PostgreSQL took 1,749 ms to accept connections and the app took 2,257 ms after that, including its migrations. At idle, PostgreSQL used 43 MiB and the app 165 MiB. The whole-stack rows are what a self-hoster runs. The app-only rows leave the database server out, which is the closer comparison with a tool that embeds its storage, but Sniptide can't run without one.
 
 - PrivateBin: Encrypts on the client before POST and returns encrypted JSON on raw read, which the reader decrypts itself.
 
@@ -39,7 +39,7 @@ Images:
 - PrivateBin: `privatebin/nginx-fpm-alpine@sha256:b94ff098cea208218ee40ff32723dff4e8eb00d551f00b267655759503eae664`
 - Opengist: `ghcr.io/thomiceli/opengist@sha256:a6f90c5ce5f62b484e40646c84518fcb45b16da86e653913f7faef0f7f9509f0`
 - MicroBin: `danielszabo99/microbin@sha256:6660e5ccad0d764fa3c0032464ffb8f4b4f28c92a2eb9e39202b94cdc5b68909`
-- Hastebin (haste-server fork): `bench-hastebin@sha256:9e3d74103555aa47d8f86d58bb1649cee656043f866e60fc24efa6773c4acdd8`
+- Hastebin: `bench-hastebin@sha256:9e3d74103555aa47d8f86d58bb1649cee656043f866e60fc24efa6773c4acdd8`
 
 ## Hosted services, one network path
 

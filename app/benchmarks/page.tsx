@@ -258,8 +258,8 @@ export default function Page() {
               A self-hosted Sniptide serves{" "}
               {sniptide(selfhost, "share-pages-per-second-at-32-concurrent")} share pages per second
               on two CPUs, because it renders highlighted code on the server for each uncached page.
-              PrivateBin, MicroBin and the haste-server fork have no accounts, search or revisions,
-              and reach hundreds to thousands.
+              PrivateBin, MicroBin and Hastebin have no accounts, search or revisions, and reach
+              hundreds to thousands.
             </li>
             <li>
               It needs {sniptide(selfhost, "cold-start-to-first-response-whole-stack")} ms to start

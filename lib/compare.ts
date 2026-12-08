@@ -364,13 +364,13 @@ function speedSection(page: ComparePage) {
     `| --- | ${tools.map(() => "---:").join(" | ")} |`,
     ...rows.map((row) => `| ${row.label} | ${row.cells.join(" | ")} |`),
   ].join("\n")
-  return `## Speed and footprint
+  return `## Page speed
 
 ${speed.intro}
 
 ${table}
 
-${speed.caption} Every measure for all eight tools, and how to rerun the harness, is at ${siteUrl}${benchmarksPath}.
+${speed.caption} Every measure for every tool, including the self-hosted run, and how to rerun the harness, are at ${siteUrl}${benchmarksPath}.
 
 `
 }

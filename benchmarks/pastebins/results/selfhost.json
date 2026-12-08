@@ -2226,7 +2226,7 @@
       ]
     },
     "hastebin": {
-      "name": "Hastebin (haste-server fork)",
+      "name": "Hastebin",
       "storage": "Flat files",
       "database": null,
       "images": [

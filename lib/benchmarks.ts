@@ -84,8 +84,14 @@ export function benchmarkRows(
   }
 }
 
-function inBenchmark(table: BenchmarkTable, toolId: string) {
-  return table.tools.some((tool) => tool.id === toolId)
+// Whether the hosted run measured this service's share page, rather than being refused by it.
+function measuredHosted(toolId: string) {
+  return (
+    benchmark.hosted.tools.some((tool) => tool.id === toolId) &&
+    Number.isFinite(
+      Number(benchmarkCell(benchmark.hosted, "share-page-lcp", toolId).replaceAll(",", "")),
+    )
+  )
 }
 
 const hostedRows: [key: string, label: string][] = [
@@ -95,32 +101,15 @@ const hostedRows: [key: string, label: string][] = [
   ["raw-read-median", "Raw read, median (ms)"],
 ]
 
-const selfhostRows: [key: string, label: string][] = [
-  ["share-pages-per-second-at-32-concurrent", "Share pages per second at 32 concurrent"],
-  ["raw-read-median", "Raw read, median (ms)"],
-  ["cold-start-to-first-response-whole-stack", "Cold start to first response (ms)"],
-  ["memory-at-idle-whole-stack", "Memory at idle (MiB)"],
-  ["image-size-uncompressed-with-any-database", "Image size with any database (MiB)"],
-]
-
-// Sniptide next to one competitor on a comparison page. A tool that runs on your own server is
-// compared on the self-hosted run, and a hosted-only service on the hosted run, so the figures
-// describe the way people use each tool. Returns null for a tool the benchmark doesn't cover.
+// Sniptide next to one hosted service on a comparison page, from the hosted run. The self-hosted
+// figures stay on the benchmarks page, where every tool's footprint sits next to its features.
+// Returns null for a service the hosted run didn't measure.
 export function compareBenchmark(competitorId: string) {
+  if (!measuredHosted(competitorId)) return null
   const date = formatBenchmarkDate(benchmarkDate)
-  if (inBenchmark(benchmark.selfhost, competitorId)) {
-    return {
-      table: benchmarkRows(benchmark.selfhost, selfhostRows, ["sniptide", competitorId]),
-      intro: `Both tools ran alone on the same two CPUs with 2 GiB of memory on ${date}, and the figures are medians of ${benchmark.environment.rounds} rounds. Sniptide's figures include its PostgreSQL database.`,
-      caption: "Lower is better, except for share pages per second.",
-    }
+  return {
+    table: benchmarkRows(benchmark.hosted, hostedRows, ["sniptide", competitorId]),
+    intro: `Both services were loaded in a browser from a GitHub runner in the United States on ${date}, with each CDN cache warm. These figures mostly reflect each service's hosting and network, and they don't say how fast the software is.`,
+    caption: "Lower is better in every row.",
   }
-  if (inBenchmark(benchmark.hosted, competitorId)) {
-    return {
-      table: benchmarkRows(benchmark.hosted, hostedRows, ["sniptide", competitorId]),
-      intro: `Both services were loaded in a browser from a GitHub runner in the United States on ${date}, with each CDN cache warm. These figures mostly reflect each service's hosting and network, and they don't say how fast the software is.`,
-      caption: "Lower is better in every row.",
-    }
-  }
-  return null
 }

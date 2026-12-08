@@ -97,12 +97,12 @@ export default async function Page({ params }: Props) {
 
           {speed && (
             <>
-              <h2 id="speed">Speed and footprint</h2>
+              <h2 id="speed">Page speed</h2>
               <p>{speed.intro}</p>
               <BenchmarkTable table={speed.table} caption={speed.caption} />
               <p>
-                The <a href={benchmarksPath}>pastebin benchmarks</a> list every measure for all
-                eight tools, where Sniptide is slower, and how to rerun the harness yourself.
+                The <a href={benchmarksPath}>pastebin benchmarks</a> have every measure for every
+                tool, including the self-hosted run, and how to rerun the harness yourself.
               </p>
             </>
           )}

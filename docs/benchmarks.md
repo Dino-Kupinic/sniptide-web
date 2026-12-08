@@ -21,7 +21,8 @@ lowest for everything else. Charts sort the tools best first and draw Sniptide's
 highlight.
 
 The site reads only `summary.json`, through `lib/benchmarks.ts`. `/benchmarks` shows its tables,
-and each comparison page shows Sniptide next to its tool through `compareBenchmark`. A row key that
+and each comparison page whose tool has a measured hosted service shows the hosted figures for
+Sniptide and that service through `compareBenchmark`. A row key that
 the page asks for and the summary lacks fails the build, so a renamed row in the report can't
 leave an empty cell.
 
