@@ -1,5 +1,4 @@
 import { RssIcon } from "lucide-react"
-import type { Metadata } from "next"
 import { Suspense } from "react"
 import { BlogIndex, type IndexPost } from "@/components/blog/blog-index"
 import { BlogShell } from "@/components/blog/blog-shell"
@@ -10,20 +9,16 @@ import { SubscribeMenu } from "@/components/blog/subscribe-menu"
 import { blogPath, feedPath, feeds, readingMinutes, stripMdxComments } from "@/lib/blog"
 import { getPosts } from "@/lib/blog-source"
 import { changelogPath } from "@/lib/changelog"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: blogPath,
-    types: Object.fromEntries(
-      feeds.map((feed) => [
-        feed.type,
-        [{ url: feed.path, title: `Sniptide blog (${feed.label})` }],
-      ]),
-    ),
-  },
+export const metadata = pageMetadata({
+  path: blogPath,
   title: "Product news and engineering blog",
   description: "Product news and notes on building Sniptide, the pastebin for coding agents.",
-}
+  alternatesTypes: Object.fromEntries(
+    feeds.map((feed) => [feed.type, [{ url: feed.path, title: `Sniptide blog (${feed.label})` }]]),
+  ),
+})
 
 export const revalidate = 3600
 

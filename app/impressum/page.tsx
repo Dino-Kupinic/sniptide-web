@@ -1,12 +1,13 @@
-import type { Metadata } from "next"
 import { LegalPage } from "@/components/legal-page"
 import { operator } from "@/lib/legal"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/impressum" },
+export const metadata = pageMetadata({
+  path: "/impressum",
   title: "Impressum",
-  description: "Who runs sniptide.com and how to reach them.",
-}
+  description:
+    "Legal disclosure, operator details, and contact point for sniptide.com under Austrian and EU law.",
+})
 
 type Row = { label: string; value: React.ReactNode | undefined }
 

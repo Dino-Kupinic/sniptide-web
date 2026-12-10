@@ -12,6 +12,7 @@ import { templateCards } from "@/components/templates/template-preview"
 import { mcpEndpoint } from "@/lib/agent-docs"
 import { postPath } from "@/lib/blog"
 import { getPost } from "@/lib/blog-source"
+import { baseOpenGraph, baseTwitter } from "@/lib/metadata"
 import { siteUrl } from "@/lib/site"
 import { serializeJsonLd } from "@/lib/structured-data"
 import {
@@ -59,13 +60,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      ...baseOpenGraph,
       type: "article",
       title: template.title,
       description: template.description,
       url: path,
       modifiedTime: template.updated,
     },
-    twitter: { title: template.title, description: template.description },
+    twitter: {
+      ...baseTwitter,
+      title: template.title,
+      description: template.description,
+    },
   }
 }
 

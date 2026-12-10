@@ -1,10 +1,10 @@
 import { ArrowRightIcon } from "lucide-react"
-import type { Metadata } from "next"
 import { BenchmarkTable } from "@/components/benchmarks/benchmark-table"
 import { BlogShell } from "@/components/blog/blog-shell"
 import { primaryButton, secondaryButton } from "@/components/blog/buttons"
 import { InlineCta } from "@/components/blog/comparison"
 import { GitHubMark } from "@/components/github-mark"
+import { JsonLd } from "@/components/json-ld"
 import {
   type BenchmarkTable as BenchmarkTableData,
   benchmark,
@@ -29,12 +29,22 @@ import {
   product,
 } from "@/lib/compare"
 import { links } from "@/lib/links"
+import { pageMetadata } from "@/lib/metadata"
+import { subpageGraph } from "@/lib/structured-data"
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: benchmarksPath,
   title: "Pastebin benchmarks",
   description: benchmarksDescription,
-  alternates: { canonical: benchmarksPath },
-}
+})
+
+const graph = subpageGraph({
+  type: "TechArticle",
+  path: benchmarksPath,
+  name: "Pastebin benchmarks",
+  description: benchmarksDescription,
+  dateModified: benchmarkDate,
+})
 
 const { environment, selfhost, hosted } = benchmark
 
@@ -146,6 +156,7 @@ cd sniptide-web/benchmarks/pastebins
 export default function Page() {
   return (
     <BlogShell cta>
+      <JsonLd graph={graph} />
       <article
         data-cta-location="benchmarks"
         className="mx-auto w-full max-w-[44rem] px-5 pt-8 pb-12 md:px-0 md:pt-14 md:pb-16"

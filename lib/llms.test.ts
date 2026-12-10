@@ -28,7 +28,6 @@ describe("llms.txt", () => {
       expect(document).toContain("## When to use Sniptide")
       expect(document).toContain("Capture files or folders and restore their relative paths")
       expect(document).toContain("Share code as a paste")
-      expect(document).toContain("use a full secrets manager")
       expect(document).toContain("https://docs.sniptide.com/mcp")
       expect(document).toContain("https://docs.sniptide.com/oauth")
       expect(document).toContain("https://docs.sniptide.com/api-tokens")

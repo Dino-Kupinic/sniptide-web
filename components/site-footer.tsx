@@ -61,9 +61,9 @@ export function SiteFooter({ sectionBase = "" }: { sectionBase?: string }) {
         <div className="grid gap-x-6 gap-y-12 md:grid-cols-6">
           <div className="flex flex-col items-start gap-5 md:col-span-2 md:pr-6 xl:pr-12">
             <div className="flex flex-col gap-2">
-              <h2 className="font-heading text-2xl leading-8 font-bold tracking-[-0.02em] text-balance">
+              <p className="font-heading text-2xl leading-8 font-bold tracking-[-0.02em] text-balance">
                 {heroTitle}
-              </h2>
+              </p>
               <p className="max-w-96 text-[15px] leading-6 text-[#6b6b6b] dark:text-[#a3a3a3]">
                 Keep the code you reuse in one library, on sniptide.com or on your own server.
               </p>
@@ -77,7 +77,7 @@ export function SiteFooter({ sectionBase = "" }: { sectionBase?: string }) {
           >
             {columns.map((column) => (
               <div key={column.label} className="flex min-w-0 flex-col gap-4">
-                <h2 className="text-sm leading-5 font-medium">{column.label}</h2>
+                <p className="text-sm leading-5 font-medium">{column.label}</p>
                 <ul className="flex flex-col gap-2.5">
                   {column.items.map((item) => (
                     <li key={item.label}>

@@ -1,12 +1,13 @@
-import type { Metadata } from "next"
 import { LegalPage } from "@/components/legal-page"
 import { operator } from "@/lib/legal"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/brand" },
+export const metadata = pageMetadata({
+  path: "/brand",
   title: "Brand guidelines",
-  description: "The Sniptide logo, colors and type, and how to use them.",
-}
+  description:
+    "The Sniptide logo, colors, typography, and usage guidelines for linking to or writing about Sniptide.",
+})
 
 const logos = [
   {

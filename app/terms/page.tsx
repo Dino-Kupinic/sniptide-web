@@ -1,13 +1,14 @@
-import type { Metadata } from "next"
 import { LegalPage } from "@/components/legal-page"
 import { minimumAge, operator } from "@/lib/legal"
 import { app } from "@/lib/links"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/terms" },
+export const metadata = pageMetadata({
+  path: "/terms",
   title: "Terms of service",
-  description: "The rules for using the hosted Sniptide service at sniptide.com.",
-}
+  description:
+    "The rules for using the hosted Sniptide service at sniptide.com and app.sniptide.com.",
+})
 
 export default function Terms() {
   return (
@@ -40,9 +41,8 @@ export default function Terms() {
         link, so share the link with care. You can encrypt a paste end-to-end when you create it.
         Its key exists only in the link and in your browsers, so anyone with the full link can read
         it, and we cannot recover it if you lose the key. Keep sensitive details out of its title,
-        which is not encrypted. Pastes you do not encrypt are not end-to-end encrypted. Sniptide is
-        not a full secrets manager and has no key rotation or audit trail, so do not store data that
-        the law requires you to protect in a particular way.
+        which is not encrypted. Pastes you do not encrypt are not end-to-end encrypted. Do not store
+        data that the law requires you to protect in a particular way.
       </p>
 
       <h2>Tokens, extensions and agents</h2>

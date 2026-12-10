@@ -1,6 +1,8 @@
 {
   "name": "Sniptide",
   "short_name": "Sniptide",
+  "description": "Paste and share code, sync .env files and give your coding agents a library of clean patterns. Open source and self-hostable.",
+  "start_url": "/",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",

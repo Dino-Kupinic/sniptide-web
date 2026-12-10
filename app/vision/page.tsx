@@ -1,11 +1,12 @@
-import type { Metadata } from "next"
 import { LegalPage } from "@/components/legal-page"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/vision" },
+export const metadata = pageMetadata({
+  path: "/vision",
   title: "Vision",
-  description: "Why Sniptide exists and where it is going.",
-}
+  description:
+    "Why Sniptide exists, why pastebins stopped getting better, and where the open-source pastebin for coding agents is going.",
+})
 
 // The founder's statement of why Sniptide exists, written in the first person and signed at the
 // end. The claims about installation and integrations match the app repository's README.

@@ -4,11 +4,21 @@ import nextConfig from "../next.config"
 
 async function robotsTags(path: string) {
   const rules = (await nextConfig.headers?.()) ?? []
-  // Next's `/:path*.md` matches any path ending in .md. The other sources here are literal paths.
-  const matches = (source: string) =>
-    source === "/:path*.md" ? path.endsWith(".md") : source === path
+  const matches = (source: string) => {
+    if (source === "/:path*.md") return path.endsWith(".md")
+    if (source === "/templates/:name([a-z0-9-]+)\\.json")
+      return /^\/templates\/[a-z0-9-]+\.json$/.test(path)
+    if (source.includes(":")) {
+      const pattern = source
+        .replaceAll(".", "\\.")
+        .replaceAll(/:[a-zA-Z0-9_]+\*/g, ".*")
+        .replaceAll(/:[a-zA-Z0-9_]+/g, "[^/]+")
+      return new RegExp(`^${pattern}$`).test(path)
+    }
+    return source === path
+  }
   return rules
-    .filter((rule) => matches(rule.source))
+    .filter((rule) => !rule.has && matches(rule.source))
     .flatMap((rule) => rule.headers)
     .filter((header) => header.key === "X-Robots-Tag")
     .map((header) => header.value)
@@ -20,8 +30,18 @@ test("machine-readable files ask search engines not to index them", async () => 
     "/pricing.md",
     "/docs/mcp.md",
     "/blog/env-file.md",
+    "/blog/md/env-file",
+    "/blog/atom.xml",
     "/blog/feed.json",
     "/blog/rss.xml",
+    "/compare/competitors.json",
+    "/compare/json",
+    "/compare/md/github-gist",
+    "/templates.json",
+    "/templates/agents-md.json",
+    "/templates/json",
+    "/templates/json/agents-md",
+    "/templates/md/agents-md",
     "/manifest.json",
   ])
     expect(await robotsTags(path)).toEqual(["noindex"])

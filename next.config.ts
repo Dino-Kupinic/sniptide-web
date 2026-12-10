@@ -18,13 +18,29 @@ const appPages = [
   "collections",
 ].join("|")
 
-// Markdown twins, feeds and the web app manifest. app/install.sh/route.ts sets the header on the
-// install script's redirect.
-const machineFiles = ["/:path*.md", "/blog/feed.json", "/blog/rss.xml", "/manifest.json"]
+// Markdown twins, feeds, JSON data endpoints and the web app manifest. app/install.sh/route.ts
+// and app/templates/[name]/raw/[...path]/route.ts set the header on their own responses.
+const machineFiles = [
+  "/:path*.md",
+  "/blog/atom.xml",
+  "/blog/feed.json",
+  "/blog/rss.xml",
+  "/blog/md/:slug",
+  "/compare/competitors.json",
+  "/compare/json",
+  "/compare/md/:slug",
+  "/templates.json",
+  "/templates/:name([a-z0-9-]+)\\.json",
+  "/templates/json",
+  "/templates/json/:name",
+  "/templates/md/:name",
+  "/manifest.json",
+]
 
 const nextConfig: NextConfig = {
   // Self-contained server for the Docker image (.next/standalone).
   output: "standalone",
+  poweredByHeader: false,
   // This site's own assets live under /_site, so /_next/* is free for the app's share pages
   // proxied below.
   assetPrefix: "/_site",

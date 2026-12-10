@@ -36,7 +36,7 @@ export const features = [
   "Self-host with one Docker image and a database (AGPL-3.0)",
 ]
 
-export const logoUrl = `${appBase}/web-app-manifest-512x512.png`
+export const logoUrl = `${siteUrl}/web-app-manifest-512x512.png`
 // The 1200 by 630 card from app/opengraph-image.tsx, the same one link previews show.
 export const ogImageUrl = `${siteUrl}/opengraph-image`
 

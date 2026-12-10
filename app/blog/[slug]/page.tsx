@@ -25,6 +25,7 @@ import {
   stripMdxComments,
 } from "@/lib/blog"
 import { adjacentPosts, getPost, getPosts } from "@/lib/blog-source"
+import { baseOpenGraph, baseTwitter } from "@/lib/metadata"
 import { siteUrl } from "@/lib/site"
 import { serializeJsonLd } from "@/lib/structured-data"
 
@@ -54,6 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      ...baseOpenGraph,
       type: "article",
       title: post.title,
       description: post.description,
@@ -65,6 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...(post.image ? { images: [post.image] } : {}),
     },
     twitter: {
+      ...baseTwitter,
       title: post.title,
       description: post.description,
       ...(post.image ? { images: [post.image] } : {}),

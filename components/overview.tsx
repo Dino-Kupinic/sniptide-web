@@ -86,15 +86,15 @@ export function Overview() {
               "justify-between gap-10 bg-[#fafafa] dark:bg-[#0f0f0f] dark:hover:bg-[#151515]",
             )}
           >
-            <span className="flex flex-col gap-3 pr-8">
-              <span className="font-heading text-[28px] leading-8.5 font-medium tracking-[-0.025em] md:text-4xl md:leading-11">
+            <div className="flex flex-col gap-3 pr-8">
+              <h3 className="font-heading text-[28px] leading-8.5 font-medium tracking-[-0.025em] md:text-4xl md:leading-11">
                 Agents reuse your snippets over MCP
-              </span>
-              <span className="max-w-120 text-base leading-6.5 text-[#6b6b6b] dark:text-[#a3a3a3]">
+              </h3>
+              <p className="max-w-120 text-base leading-6.5 text-[#6b6b6b] dark:text-[#a3a3a3]">
                 Claude Code, Cursor, Codex and Grok Bot search your library and read the files
                 before they write new code. One sign-in in the browser connects them.
-              </span>
-            </span>
+              </p>
+            </div>
             {/* The link names the tile, so the transcript stays out of the accessible name. */}
             <span aria-hidden="true" className="flex min-w-0 flex-col">
               <TypedSession lines={transcript} title={["claude", "~/acme/web"]} />
@@ -105,7 +105,7 @@ export function Overview() {
         {tiles.map((tile) => (
           <li key={tile.href} className={cellClass}>
             <a href={tile.href} className={tileClass}>
-              <span className="pr-8 text-base leading-5.5 font-semibold">{tile.title}</span>
+              <h3 className="pr-8 text-base leading-5.5 font-semibold">{tile.title}</h3>
               <span className="grow text-base leading-6 text-[#6b6b6b] dark:text-[#a3a3a3]">
                 {tile.text}
               </span>
