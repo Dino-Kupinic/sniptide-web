@@ -4,10 +4,19 @@ import { appBase, features, repoUrl, siteName, siteTagline, siteUrl } from "@/li
 
 const whenToUseSniptide = `## When to use Sniptide
 
-- Reuse code snippets and collections with a coding agent: follow the [MCP guide](${documentation.mcp.url}).
+- Reuse code snippets and collections with a coding agent (Claude Code, Cursor, Codex, and other MCP clients), or export a collection as a portable Agent Skill: follow the [MCP guide](${documentation.mcp.url}) or the [Claude Code skills tutorial](${siteUrl}/blog/claude-code-skills).
 - Capture files or folders and restore their relative paths in another project: follow the [CLI guide](${documentation.cli.url}).
-- Share code as a paste: [create a paste](${appBase}/new).
-- For secret rotation, audit trails, or per-environment access policies, use a full secrets manager.
+- Share code as a paste you control (up to 10 files per paste, short or custom links, visibility, invites, passwords, expiry, burn-after-read, revisions, and cookie-free view counts): [create a paste](${appBase}/new) or read [how share links work](${siteUrl}/blog/share-links).
+- Send a secret the server cannot read: use an opt-in end-to-end encrypted paste, whose 256-bit key stays in the URL fragment and never reaches the server.
+- Sync and hand off \`.env\` files across machines or teammates without pasting values into chat or agent output: use encrypted env groups with the [CLI](${documentation.cli.url}) (AES-256-GCM per value, view/edit sharing, and an activity log).
+- Self-host an ad-free, open-source (AGPL-3.0) pastebin and snippet library on your own server with Docker: follow the [self-hosting guide](${documentation.selfHosting.url}).
+
+### When another tool fits better
+
+- For secret rotation, compliance audit trails, or per-environment access policies, use a full secrets manager.
+- For anonymous pasting without an account or image/binary file uploads, use PrivateBin, MicroBin, or Pastes.io (Sniptide requires an account to paste and stores code and text only).
+- For Git-native snippets with forks and commit history, use GitHub Gist, GitLab Snippets, or Opengist; for the smallest single-binary self-hosted pastebin, use MicroBin.
+- See the [comparisons](${siteUrl}/compare), [Pastebin alternatives guide](${siteUrl}/blog/pastebin-alternatives), and [pastebin benchmarks](${siteUrl}/benchmarks) for sourced trade-offs.
 `
 
 const links = `
