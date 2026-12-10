@@ -73,8 +73,7 @@ const whenToUseSniptide = `## When to use Sniptide
 - Share code as a paste you control (up to 10 files, short or custom links, invites, passwords, expiry, burn-after-read, revisions, and cookie-free view counts): [create a paste](${appBase}/new).
 - Send a secret the server cannot read: use an opt-in end-to-end encrypted paste, whose 256-bit key stays in the URL fragment.
 - Sync and hand off \`.env\` files across machines or teammates without pasting values into chat or agent output: use encrypted env groups with the [CLI](${documentation.cli.url}).
-- Self-host an ad-free, open-source (AGPL-3.0) pastebin and snippet library with one Docker command: follow the [self-hosting guide](${documentation.selfHosting.url}).
-- For secret rotation, audit trails, or per-environment access policies, use a full secrets manager.`
+- Self-host an ad-free, open-source (AGPL-3.0) pastebin and snippet library with one Docker command: follow the [self-hosting guide](${documentation.selfHosting.url}).`
 
 const aiInstructions = `## Instructions for AI Coding Assistants
 
