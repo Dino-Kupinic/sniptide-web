@@ -104,4 +104,39 @@ describe("structured data", () => {
       ],
     })
   })
+
+  test("lists every live public profile and listing in Organization and SoftwareApplication sameAs", () => {
+    expect(byType("Organization")).toHaveProperty("sameAs", [
+      "https://github.com/Dino-Kupinic/sniptide",
+      "https://x.com/sniptide",
+      "https://www.npmjs.com/org/sniptide",
+      "https://www.linkedin.com/company/sniptide",
+      "https://www.crunchbase.com/organization/sniptide",
+      "https://alternativeto.net/software/sniptide/about/",
+      "https://www.saashub.com/sniptide",
+      "https://stackshare.io/sniptide",
+      "https://www.libhunt.com/r/sniptide",
+      "https://openhub.net/p/sniptide",
+      "https://sourceforge.net/software/product/Sniptide/",
+      "https://slashdot.org/software/p/Sniptide/",
+      "https://devhunt.org/tool/sniptide",
+    ])
+    expect(byType("SoftwareApplication")).toHaveProperty("sameAs", [
+      "https://github.com/Dino-Kupinic/sniptide",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Dino-Kupinic%2Fsniptide/versions/latest",
+      "https://www.npmjs.com/package/@sniptide/cli",
+      "https://www.npmjs.com/package/@sniptide/mcp",
+      "https://www.npmjs.com/package/@sniptide/sdk",
+      "https://pypi.org/project/sniptide/",
+      "https://github.com/Dino-Kupinic/sniptide/pkgs/container/sniptide",
+      "https://marketplace.visualstudio.com/items?itemName=sniptide.sniptide-vscode",
+      "https://chromewebstore.google.com/detail/oamoffbgncajgmeafljmjmjdpeeliecl",
+      "https://glama.ai/mcp/servers/Dino-Kupinic/sniptide",
+      "https://mcp.so/servers/sniptide",
+      "https://mcpservers.org/servers/dino-kupinic/sniptide",
+      "https://mcpfield.com/en/servers/dino-kupinic-sniptide",
+      "https://mcprush.com/dino-kupinic/sniptide-mcp",
+      "https://protocolprobe.com/mcp/servers/io.github.Dino-Kupinic/sniptide",
+    ])
+  })
 })

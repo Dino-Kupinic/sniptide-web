@@ -21,15 +21,38 @@ const screenshotId = `${siteUrl}/#screenshot`
 export const screenshotCaption =
   "The Sniptide demo dashboard with connected coding agents, agent activity, and recent pastes."
 
-// Profiles Sniptide itself publishes. Personal profiles of the operator stay out, and Wikipedia,
-// Wikidata or other social profiles join this list only once they exist.
+// Profiles and listings for Sniptide. Personal profiles of the operator stay out.
 const npmOrg = "https://www.npmjs.com/org/sniptide"
+const organizationProfiles = [
+  "https://www.linkedin.com/company/sniptide",
+  "https://www.crunchbase.com/organization/sniptide",
+  "https://alternativeto.net/software/sniptide/about/",
+  "https://www.saashub.com/sniptide",
+  "https://stackshare.io/sniptide",
+  "https://www.libhunt.com/r/sniptide",
+  "https://openhub.net/p/sniptide",
+  "https://sourceforge.net/software/product/Sniptide/",
+  "https://slashdot.org/software/p/Sniptide/",
+  "https://devhunt.org/tool/sniptide",
+]
 const mcpRegistry =
   "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Dino-Kupinic%2Fsniptide/versions/latest"
 const packages = [
   "https://www.npmjs.com/package/@sniptide/cli",
   "https://www.npmjs.com/package/@sniptide/mcp",
+  "https://www.npmjs.com/package/@sniptide/sdk",
+  "https://pypi.org/project/sniptide/",
   "https://github.com/Dino-Kupinic/sniptide/pkgs/container/sniptide",
+  "https://marketplace.visualstudio.com/items?itemName=sniptide.sniptide-vscode",
+  "https://chromewebstore.google.com/detail/oamoffbgncajgmeafljmjmjdpeeliecl",
+]
+const mcpDirectories = [
+  "https://glama.ai/mcp/servers/Dino-Kupinic/sniptide",
+  "https://mcp.so/servers/sniptide",
+  "https://mcpservers.org/servers/dino-kupinic/sniptide",
+  "https://mcpfield.com/en/servers/dino-kupinic-sniptide",
+  "https://mcprush.com/dino-kupinic/sniptide-mcp",
+  "https://protocolprobe.com/mcp/servers/io.github.Dino-Kupinic/sniptide",
 ]
 
 export const structuredData = {
@@ -47,7 +70,7 @@ export const structuredData = {
         height: 512,
       },
       description: siteDescription,
-      sameAs: [repoUrl, xUrl, npmOrg],
+      sameAs: [repoUrl, xUrl, npmOrg, ...organizationProfiles],
       contactPoint: {
         "@type": "ContactPoint",
         email: operator.email,
@@ -85,7 +108,7 @@ export const structuredData = {
       featureList: features,
       screenshot: { "@id": screenshotId },
       softwareHelp: { "@type": "WebPage", url: documentation.home.url },
-      sameAs: [repoUrl, mcpRegistry, ...packages],
+      sameAs: [repoUrl, mcpRegistry, ...packages, ...mcpDirectories],
       publisher: { "@id": organizationId },
     },
     // The home page itself, which presents the software.
