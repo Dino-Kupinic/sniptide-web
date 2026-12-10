@@ -1,13 +1,13 @@
-import type { Metadata } from "next"
 import { LegalPage } from "@/components/legal-page"
 import { operator } from "@/lib/legal"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/acceptable-use" },
+export const metadata = pageMetadata({
+  path: "/acceptable-use",
   title: "Acceptable use policy",
   description:
     "What you may not publish on the hosted Sniptide service, and how to report a paste.",
-}
+})
 
 export default function AcceptableUse() {
   const email = <a href={`mailto:${operator.email}`}>{operator.email}</a>

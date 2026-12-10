@@ -192,7 +192,33 @@ export const homeDocument: AgentDocument = {
   title: "Sniptide",
   description: siteDescription,
   sections: [
+    {
+      title: "Overview",
+      paragraphs: [
+        "Sniptide is a free, open-source (AGPL-3.0), self-hostable pastebin and reusable snippet library built for developers and AI coding agents. Use Sniptide Cloud at https://sniptide.com (app at https://app.sniptide.com), try the live guest demo at https://demo.sniptide.com/demo, or self-host on your own server with Docker.",
+      ],
+    },
     { title: "Features", items: features },
+    {
+      title: "Coding agents, CLI, and extensions",
+      paragraphs: [
+        "Connect Claude Code, Cursor, Codex, Gemini CLI, and other MCP clients to your Sniptide library with browser OAuth or a personal API token. Agents search snippets, read files, save patterns, and follow collections as ordered recipes.",
+        "Push and pull folders with relative paths intact (`sniptide push`, `sniptide pull`), export collections as agent skills (`sniptide skill`), or work from VS Code, Chrome, and Raycast extensions.",
+      ],
+    },
+    {
+      title: "Security, encrypted pastes, and .env sync",
+      paragraphs: [
+        "End-to-end encrypted pastes keep the decryption key in the URL fragment so it never reaches the server.",
+        "Encrypted env groups sync `.env` files with per-value AES-256-GCM encryption, view/edit sharing, an activity log of reads, and `sniptide env run` so agents can run commands without printing secret values.",
+      ],
+    },
+    {
+      title: "Self-hosting",
+      paragraphs: [
+        "One Docker image (`ghcr.io/dino-kupinic/sniptide`) and a database run the web app, REST API, and MCP endpoint on your own server. Start with `curl -fsSL https://sniptide.com/install.sh | sh` or `docker compose up -d`.",
+      ],
+    },
     {
       title: "Agent access",
       paragraphs: [
@@ -206,10 +232,24 @@ export const homeDocument: AgentDocument = {
       ],
     },
     {
+      title: "Explore Sniptide",
+      links: [
+        { label: "Pricing", href: `${siteUrl}/pricing` },
+        { label: "Templates", href: `${siteUrl}/templates` },
+        { label: "Comparisons", href: `${siteUrl}/compare` },
+        { label: "Pastebin benchmarks", href: `${siteUrl}/benchmarks` },
+        { label: "Blog", href: `${siteUrl}/blog` },
+        { label: "Changelog", href: `${siteUrl}/changelog` },
+        { label: "Vision", href: `${siteUrl}/vision` },
+      ],
+    },
+    {
       title: "Get started",
       links: [
         { label: "Developer docs", href: documentation.home.url },
         { label: "Create a paste", href: `${appBase}/new` },
+        { label: "Live demo", href: "https://demo.sniptide.com/demo" },
+        { label: "Self-hosting guide", href: documentation.selfHosting.url },
         { label: "Source code", href: repoUrl },
       ],
     },
@@ -243,7 +283,8 @@ export const contactDocument: AgentDocument = {
   path: "/contact",
   canonicalUrl: `${siteUrl}/contact`,
   title: "Contact Sniptide",
-  description: "Contact the operator of Sniptide.",
+  description:
+    "Reach the operator of Sniptide for support, privacy requests, content reports, or software issues on GitHub.",
   sections: [
     {
       title: "Contact",

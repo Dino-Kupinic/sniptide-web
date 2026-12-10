@@ -1,6 +1,6 @@
 import { documentation, mcpEndpoint } from "@/lib/agent-docs"
 import { feedPath } from "@/lib/blog"
-import { appBase, repoUrl, siteName, siteTagline, siteUrl } from "@/lib/site"
+import { appBase, features, repoUrl, siteName, siteTagline, siteUrl } from "@/lib/site"
 
 const whenToUseSniptide = `## When to use Sniptide
 
@@ -56,11 +56,23 @@ export const llmsFullTxt = `# ${siteName}
 
 > ${siteTagline}
 
-Sniptide is an open-source, self-hostable pastebin for code, configuration, and secrets. It gives coding agents a library of snippets and collections to reuse.
+Sniptide is a free, open-source (AGPL-3.0), self-hostable pastebin for code, configuration, and secrets. It gives developers and coding agents (Claude Code, Cursor, Codex, Gemini CLI, and other MCP clients) a shared library of snippets and ordered collections to reuse.
 
-The hosted app is at ${appBase}, and the MCP endpoint is ${mcpEndpoint}. Source code is at ${repoUrl}.
+The hosted app is at ${appBase}, the live guest demo is at https://demo.sniptide.com/demo, and the product MCP endpoint is ${mcpEndpoint}. Source code is at ${repoUrl}, and the container image is \`ghcr.io/dino-kupinic/sniptide\`.
 
 ${whenToUseSniptide}
+
+## Core capabilities
+
+${features.map((feature) => `- ${feature}`).join("\n")}
+
+## Key workflows
+
+- Coding agents: connect over Streamable HTTP MCP with browser OAuth or a personal API token, or export a collection as a portable agent skill with \`sniptide skill <collection>\`.
+- Folder sync: push directories with relative paths intact (\`sniptide push\`) and pull them into another project (\`sniptide pull\`).
+- Security and encrypted .env sync: end-to-end encrypted pastes keep keys in the URL fragment off the server; encrypted env groups store values with per-value AES-256-GCM encryption, view/edit sharing, an activity log, and \`sniptide env run\` without printing secret values.
+- Sharing and integrations: short links, private/unlisted/public visibility, view/edit invites, expiry, password protection, burn-after-read, key warnings, revision diffs, cookie-free view counts, \`/raw\` plain-text links, GitHub Gist import, REST API, TypeScript/Python SDKs, and extensions for VS Code, Chrome, and Raycast.
+- Self-hosting: run the app, API, and MCP endpoint on your own server with Docker (\`curl -fsSL ${siteUrl}/install.sh | sh\` or \`docker compose up -d\`).
 
 ## Documentation and discovery
 ${links}

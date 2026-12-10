@@ -1,5 +1,12 @@
 import { describe, expect, test } from "bun:test"
-import { homeGraph, jsonLdDocuments, serializeJsonLd, structuredData } from "./structured-data"
+import {
+  faqPageGraph,
+  homeGraph,
+  jsonLdDocuments,
+  serializeJsonLd,
+  structuredData,
+  subpageGraph,
+} from "./structured-data"
 
 const graph = structuredData["@graph"]
 const byType = (type: string) => graph.find((node) => node["@type"] === type)
@@ -61,5 +68,40 @@ describe("structured data", () => {
       expect(document).toHaveProperty("@context", "https://schema.org")
       expect(document).toHaveProperty("@type")
     }
+  })
+
+  test("uses a same-origin ImageObject for Organization.logo and builds subpage/FAQ graphs", () => {
+    expect(byType("Organization")).toHaveProperty("logo", {
+      "@type": "ImageObject",
+      url: "https://sniptide.com/web-app-manifest-512x512.png",
+      width: 512,
+      height: 512,
+    })
+    const about = subpageGraph({
+      type: "AboutPage",
+      path: "/about",
+      name: "About Sniptide",
+      description: "About Sniptide.",
+    })
+    expect(about[0]).toMatchObject({
+      "@type": "AboutPage",
+      url: "https://sniptide.com/about",
+      isPartOf: { "@id": "https://sniptide.com/#website" },
+      about: { "@id": "https://sniptide.com/#organization" },
+    })
+    const faq = faqPageGraph("/pricing", "Sniptide pricing", "Free.", [
+      { question: "Is it free?", answer: "Yes." },
+    ])
+    expect(faq[0]).toMatchObject({
+      "@type": "FAQPage",
+      url: "https://sniptide.com/pricing",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Is it free?",
+          acceptedAnswer: { "@type": "Answer", text: "Yes." },
+        },
+      ],
+    })
   })
 })

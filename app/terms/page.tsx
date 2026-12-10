@@ -1,13 +1,14 @@
-import type { Metadata } from "next"
 import { LegalPage } from "@/components/legal-page"
 import { minimumAge, operator } from "@/lib/legal"
 import { app } from "@/lib/links"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/terms" },
+export const metadata = pageMetadata({
+  path: "/terms",
   title: "Terms of service",
-  description: "The rules for using the hosted Sniptide service at sniptide.com.",
-}
+  description:
+    "The rules for using the hosted Sniptide service at sniptide.com and app.sniptide.com.",
+})
 
 export default function Terms() {
   return (

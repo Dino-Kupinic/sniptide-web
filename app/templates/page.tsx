@@ -1,19 +1,19 @@
-import type { Metadata } from "next"
 import { Suspense } from "react"
 import { BlogShell } from "@/components/blog/blog-shell"
 import { LifeBackground } from "@/components/blog/life-background"
 import { TemplateGrid } from "@/components/templates/template-card"
 import { TemplateIndex } from "@/components/templates/template-index"
 import { templateCards } from "@/components/templates/template-preview"
+import { pageMetadata } from "@/lib/metadata"
 import { serializeJsonLd } from "@/lib/structured-data"
 import { getTemplates } from "@/lib/template-source"
 import { directoryStructuredData, templatesDescription, templatesPath } from "@/lib/templates"
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: templatesPath,
   title: "Code and configuration templates",
   description: templatesDescription,
-  alternates: { canonical: templatesPath },
-}
+})
 
 // The public directory of templates: a department filter and search above a grid of cards, each
 // with a peek at the template's main file.

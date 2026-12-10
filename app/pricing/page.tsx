@@ -1,26 +1,32 @@
 import { BanIcon, ChartColumnIcon, CheckIcon, CookieIcon } from "lucide-react"
-import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { BlogShell } from "@/components/blog/blog-shell"
 import { primaryButton, secondaryButton } from "@/components/blog/buttons"
 import { LogoMark } from "@/components/brand"
 import { GitHubMark } from "@/components/github-mark"
+import { JsonLd } from "@/components/json-ld"
 import { LifeField } from "@/components/life-field"
 import { analyticsInEu, cdn, emailProvider, hosting } from "@/lib/legal"
 import { links } from "@/lib/links"
+import { pageMetadata } from "@/lib/metadata"
 import {
   type PricingCell,
   pricingDescription,
   pricingInstallCommand,
   pricingPlans,
+  pricingQuestions,
   pricingRows,
 } from "@/lib/pricing"
+import { faqPageGraph } from "@/lib/structured-data"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/pricing" },
+export const metadata = pageMetadata({
+  path: "/pricing",
   title: "Pricing",
   description: pricingDescription,
-}
+  alternatesTypes: { "text/markdown": "/pricing.md" },
+})
+
+const graph = faqPageGraph("/pricing", "Sniptide pricing", pricingDescription, pricingQuestions)
 
 const rows = pricingRows
 
@@ -146,6 +152,7 @@ function Value({ cell }: { cell: PricingCell }) {
 export default function Page() {
   return (
     <BlogShell>
+      <JsonLd graph={graph} />
       <div
         data-cta-location="pricing"
         className="mx-auto w-full max-w-[1440px] px-5 pt-12 pb-12 md:px-10 md:pt-20 md:pb-16 lg:px-30"

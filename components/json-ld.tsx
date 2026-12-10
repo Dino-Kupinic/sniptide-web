@@ -1,8 +1,8 @@
 import demoPreviewLight from "@/assets/landing/demo-preview-light.webp"
 import { homeGraph, jsonLdDocuments, serializeJsonLd } from "@/lib/structured-data"
 
-export function JsonLd() {
-  return jsonLdDocuments(homeGraph(demoPreviewLight.src)).map((document, index) => (
+export function JsonLd({ graph }: { graph?: object[] } = {}) {
+  return jsonLdDocuments(graph ?? homeGraph(demoPreviewLight.src)).map((document, index) => (
     <script
       // biome-ignore lint/suspicious/noArrayIndexKey: the list is static and never reorders.
       key={index}

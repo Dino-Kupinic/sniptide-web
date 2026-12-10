@@ -13,6 +13,7 @@ import {
 } from "@/lib/site"
 
 const organizationId = `${siteUrl}/#organization`
+const websiteId = `${siteUrl}/#website`
 const softwareId = `${siteUrl}/#software`
 const screenshotId = `${siteUrl}/#screenshot`
 
@@ -39,7 +40,12 @@ export const structuredData = {
       "@id": organizationId,
       name: siteName,
       url: siteUrl,
-      logo: logoUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: logoUrl,
+        width: 512,
+        height: 512,
+      },
       description: siteDescription,
       sameAs: [repoUrl, xUrl, npmOrg],
       contactPoint: {
@@ -90,9 +96,14 @@ export const structuredData = {
       name: siteTitle,
       description: siteDescription,
       inLanguage: "en",
-      isPartOf: { "@id": `${siteUrl}/#website` },
+      isPartOf: { "@id": websiteId },
       about: { "@id": softwareId },
-      primaryImageOfPage: { "@type": "ImageObject", url: ogImageUrl },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: ogImageUrl,
+        width: 1200,
+        height: 630,
+      },
     },
     // The self-host section shows the source on GitHub and the Docker image it builds.
     {
@@ -121,6 +132,66 @@ export function homeGraph(screenshotSrc: string) {
       encodingFormat: "image/webp",
       width: 1266,
       height: 793,
+    },
+  ]
+}
+
+// Structured data for subpages (such as AboutPage, ContactPage, TechArticle), linked to the site's
+// main WebSite and Organization entities.
+export function subpageGraph({
+  type,
+  path,
+  name,
+  description,
+  dateModified,
+}: {
+  type: "AboutPage" | "ContactPage" | "WebPage" | "TechArticle"
+  path: string
+  name: string
+  description: string
+  dateModified?: string
+}) {
+  const url = `${siteUrl}${path}`
+  return [
+    {
+      "@type": type,
+      "@id": `${url}#webpage`,
+      url,
+      name,
+      ...(type === "TechArticle" ? { headline: name } : {}),
+      description,
+      ...(dateModified ? { dateModified } : {}),
+      inLanguage: "en",
+      isPartOf: { "@id": websiteId },
+      about: { "@id": organizationId },
+      ...(type === "TechArticle" ? { publisher: { "@id": organizationId } } : {}),
+    },
+  ]
+}
+
+// FAQPage structured data for pages with visible Q&A (such as /pricing).
+export function faqPageGraph(
+  path: string,
+  name: string,
+  description: string,
+  questions: readonly { question: string; answer: string }[],
+) {
+  const url = `${siteUrl}${path}`
+  return [
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      url,
+      name,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": websiteId },
+      about: { "@id": softwareId },
+      mainEntity: questions.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
     },
   ]
 }

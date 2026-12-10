@@ -1,5 +1,4 @@
 import { ArrowRightIcon } from "lucide-react"
-import type { Metadata } from "next"
 import { BlogShell } from "@/components/blog/blog-shell"
 import { MarkPair } from "@/components/compare/product-mark"
 import { benchmarksPath } from "@/lib/benchmarks"
@@ -12,12 +11,13 @@ import {
   competitorDataPath,
   product,
 } from "@/lib/compare"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  title: "Compare Sniptide",
+export const metadata = pageMetadata({
+  path: comparePath,
+  title: "Compare",
   description: compareDescription,
-  alternates: { canonical: comparePath },
-}
+})
 
 // The list of "Sniptide vs X" pages, each with its one-line answer.
 export default function Page() {

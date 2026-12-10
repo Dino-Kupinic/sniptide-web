@@ -7,7 +7,7 @@ import summary from "@/benchmarks/pastebins/results/summary.json"
 export const benchmarksPath = "/benchmarks"
 export const benchmarkPostSlug = "pastebin-benchmark"
 export const benchmarksDescription =
-  "Sniptide measured against GitHub Gist, Opengist, PrivateBin, GitLab Snippets, Pastebin, MicroBin, Hastebin, dpaste and more with one open method that anyone can rerun."
+  "Sniptide benchmarked against GitHub Gist, Opengist, PrivateBin, Pastebin, MicroBin, Hastebin and more with one open harness anyone can rerun."
 
 const repo = "https://github.com/Dino-Kupinic/sniptide-web"
 export const benchmarkSourceUrl = `${repo}/tree/main/benchmarks/pastebins`

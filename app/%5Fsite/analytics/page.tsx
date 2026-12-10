@@ -4,7 +4,7 @@ import { LegalPage } from "@/components/legal-page"
 import { app } from "@/lib/links"
 
 export const metadata: Metadata = {
-  title: "Analytics preference: Sniptide",
+  title: "Analytics preference",
   robots: { index: false, follow: false },
 }
 

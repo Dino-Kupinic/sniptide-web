@@ -1,14 +1,14 @@
-import type { Metadata } from "next"
 import { ConsentSettingsButton } from "@/components/consent-banner"
 import { LegalPage } from "@/components/legal-page"
 import { analyticsInEu, authority, cdn, emailProvider, hosting, operator } from "@/lib/legal"
 import { app, docsPages } from "@/lib/links"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/privacy" },
+export const metadata = pageMetadata({
+  path: "/privacy",
   title: "Privacy policy",
   description: "What personal data Sniptide processes, why, and what rights you have.",
-}
+})
 
 const analyticsStorage = analyticsInEu
   ? "PostHog stores the events in the European Union."

@@ -20,6 +20,7 @@ import {
   formatVerified,
 } from "@/lib/compare"
 import { links } from "@/lib/links"
+import { pageMetadata } from "@/lib/metadata"
 import { serializeJsonLd } from "@/lib/structured-data"
 
 type Props = { params: Promise<{ slug: string }> }
@@ -34,14 +35,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = comparePage((await params).slug)
   if (!page) return {}
-  return {
-    title: page.title,
+  return pageMetadata({
+    path: comparePagePath(page.slug),
+    absoluteTitle: page.title,
     description: page.description,
-    alternates: {
-      canonical: comparePagePath(page.slug),
-      types: { "text/markdown": compareMarkdownPath(page.slug) },
-    },
-  }
+    alternatesTypes: { "text/markdown": compareMarkdownPath(page.slug) },
+  })
 }
 
 // A "Sniptide vs X" page: the answer, who each tool is for, the table from the public data file,

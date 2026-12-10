@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import { BlogShell } from "@/components/blog/blog-shell"
 import { secondaryButton } from "@/components/blog/buttons"
 import { ChangelogList, type RenderedUnit } from "@/components/changelog/changelog-list"
@@ -7,12 +6,13 @@ import { GitHubMark } from "@/components/github-mark"
 import { type ChangelogEntry, changelogPath, groupEntries } from "@/lib/changelog"
 import { getChangelog } from "@/lib/changelog-source"
 import { links } from "@/lib/links"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  alternates: { canonical: changelogPath },
+export const metadata = pageMetadata({
+  path: changelogPath,
   title: "Changelog",
   description: "Every Sniptide release, newest first, with what changed for you in each one.",
-}
+})
 
 // Rendered per request from the hourly release cache in lib/changelog-source.ts, so a new release
 // shows up without a deploy. A prerendered page would keep a failed GitHub fetch (for example during
