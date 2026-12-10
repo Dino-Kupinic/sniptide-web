@@ -74,12 +74,7 @@ const whenToUseSniptide = `## When to use Sniptide
 - Send a secret the server cannot read: use an opt-in end-to-end encrypted paste, whose 256-bit key stays in the URL fragment.
 - Sync and hand off \`.env\` files across machines or teammates without pasting values into chat or agent output: use encrypted env groups with the [CLI](${documentation.cli.url}).
 - Self-host an ad-free, open-source (AGPL-3.0) pastebin and snippet library with one Docker command: follow the [self-hosting guide](${documentation.selfHosting.url}).
-
-### When another tool fits better
-
-- For secret rotation, compliance audit trails, or per-environment access policies, use a full secrets manager.
-- For anonymous pasting without an account or image/binary file uploads, use PrivateBin, MicroBin, or Pastes.io (Sniptide requires an account to paste and stores code and text only).
-- For Git-native snippets with forks and commit history, use GitHub Gist, GitLab Snippets, or Opengist; for the smallest single-binary self-hosted pastebin, use MicroBin.`
+- For secret rotation, audit trails, or per-environment access policies, use a full secrets manager.`
 
 const aiInstructions = `## Instructions for AI Coding Assistants
 
