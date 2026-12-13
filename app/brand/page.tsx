@@ -56,7 +56,6 @@ export default function Page() {
             <div
               className={`flex h-32 items-center justify-center rounded-lg px-8 ${logo.surface}`}
             >
-              {/* biome-ignore lint/performance/noImgElement: a plain SVG file shown as it downloads */}
               <img
                 src={logo.file}
                 alt={logo.name}

@@ -1,5 +1,6 @@
 import { cn } from "@sniptide/ui/lib/utils"
 import { ChevronRightIcon } from "lucide-react"
+
 import { LifeField } from "@/components/life-field"
 import { SectionHeading } from "@/components/section-heading"
 import { type SessionLine, TypedSession } from "@/components/typed-session"

@@ -26,7 +26,9 @@ import {
   WalletIcon,
 } from "lucide-react"
 import type { ComponentType } from "react"
+
 import { GitHubMark } from "@/components/github-mark"
+
 import { documentation, mcpEndpoint } from "./agent-docs"
 import { docsPages, links } from "./links"
 import { templatesPath } from "./templates"

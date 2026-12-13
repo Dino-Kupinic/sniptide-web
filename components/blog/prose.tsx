@@ -7,6 +7,7 @@ import {
   TriangleAlert,
 } from "lucide-react"
 import type { HTMLAttributes, ReactNode } from "react"
+
 import { ZoomImage, type ZoomImageProps } from "@/components/blog/zoom-image"
 
 // Prose components for blog posts, ported from the docs (apps/docs/components/prose.tsx in the app

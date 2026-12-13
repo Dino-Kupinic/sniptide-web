@@ -94,7 +94,6 @@ export function readConsent(): ConsentState {
 export function writeConsent(consent: Consent) {
   const next = normalizeConsent(consent)
   try {
-    // biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is missing in older Safari and Firefox.
     document.cookie = serializeConsent(
       next,
       window.location.hostname,

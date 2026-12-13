@@ -5,8 +5,9 @@ import { RadioGroup } from "@base-ui/react/radio-group"
 import { SearchIcon, XIcon } from "lucide-react"
 import { useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
-import { FeaturedPost, type ListPost, PostGrid, pageSize } from "@/components/blog/post-list"
-import { type Category, categories, featuredPost } from "@/lib/blog"
+
+import { FeaturedPost, type ListPost, pageSize, PostGrid } from "@/components/blog/post-list"
+import { categories, type Category, featuredPost } from "@/lib/blog"
 
 export type IndexPost = ListPost & { searchText: string }
 
@@ -64,7 +65,6 @@ export function BlogIndex({ posts }: { posts: IndexPost[] }) {
 
   // An observer only reports changes, so it is rebuilt after each page: a sentinel that is still in
   // view then loads the next page too.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: shown.length re-runs the effect on purpose
   useEffect(() => {
     const node = sentinel.current
     if (!hasMore || !node) return
@@ -107,7 +107,7 @@ export function BlogIndex({ posts }: { posts: IndexPost[] }) {
               aria-label="Category"
               value={category ?? "all"}
               onValueChange={(value) =>
-                pick(isCategory(value as string) ? (value as Category) : null)
+                pick(typeof value === "string" && isCategory(value) ? value : null)
               }
               className="flex shrink-0 gap-0.5 rounded-lg bg-muted p-[3px]"
             >

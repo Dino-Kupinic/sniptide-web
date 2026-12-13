@@ -1,4 +1,5 @@
 import { unstable_cache } from "next/cache"
+
 import { app } from "./links"
 
 export type AppStatus = "operational" | "degraded" | "outage" | "maintenance"

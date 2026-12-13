@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { readdirSync, statSync } from "node:fs"
 import { join, relative } from "node:path"
+
 import sitemap from "@/app/sitemap"
 import { GET as getRaw } from "@/app/templates/[name]/raw/[...path]/route"
 import { GET as getJson } from "@/app/templates/json/[name]/route"

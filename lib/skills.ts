@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
+
 import { siteUrl } from "@/lib/site"
 
 // https://agentskills.io discovery index, schema v0.2.0. Each digest hashes the raw bytes of the

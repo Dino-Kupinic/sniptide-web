@@ -1,5 +1,6 @@
 import { RssIcon } from "lucide-react"
 import { Suspense } from "react"
+
 import { BlogIndex, type IndexPost } from "@/components/blog/blog-index"
 import { BlogShell } from "@/components/blog/blog-shell"
 import { primaryButton, secondaryButton } from "@/components/blog/buttons"

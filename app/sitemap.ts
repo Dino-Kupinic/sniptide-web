@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+
 import { postPath } from "@/lib/blog"
 import { getPosts } from "@/lib/blog-source"
 import { getChangelog } from "@/lib/changelog-source"

@@ -5,14 +5,15 @@ import { NavigationMenu } from "@base-ui/react/navigation-menu"
 import { cn } from "@sniptide/ui/lib/utils"
 import { ArrowRightIcon, ArrowUpRightIcon, ChevronDownIcon } from "lucide-react"
 import type { CSSProperties, RefObject } from "react"
+
 import { CopyButton, FeatureVisual } from "@/components/nav-visuals"
 import {
   linkAttributes,
   type NavFeature,
   type NavItem,
+  navLinks,
   type NavMenu,
   type NavStrip,
-  navLinks,
 } from "@/lib/nav"
 
 export const focusRing =

@@ -3,6 +3,7 @@
 import { Menu } from "@base-ui/react/menu"
 import { ArrowRightIcon, CheckIcon, ChevronDownIcon, CopyIcon } from "lucide-react"
 import { useEffect, useState } from "react"
+
 import { type AgentId, AgentMark } from "@/components/agent-mark"
 import { agentSetupPrompt } from "@/lib/agent-setup-prompt"
 import { links } from "@/lib/links"

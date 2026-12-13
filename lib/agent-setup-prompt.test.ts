@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test"
+
 import { mcpEndpoint } from "./agent-docs"
 import { agentSetupPrompt } from "./agent-setup-prompt"
 

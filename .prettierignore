@@ -1,0 +1,8 @@
+.next/
+.source/
+assets/
+benchmarks/
+out/
+app/icon0.svg
+**/*.md
+**/*.mdx

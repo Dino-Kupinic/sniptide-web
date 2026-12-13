@@ -1,5 +1,7 @@
 import { z } from "zod"
+
 import data from "@/content/compare/competitors.json"
+
 import { benchmarksPath, compareBenchmark } from "./benchmarks"
 import { siteUrl } from "./site"
 
@@ -320,7 +322,7 @@ function oldestVerified(groups: CompareGroup[]) {
 
 function newestVerified(groups: CompareGroup[]) {
   const dates = verifiedDates(groups)
-  return dates[dates.length - 1] ?? dates[0]
+  return dates.at(-1) ?? dates[0]
 }
 
 export function formatVerified(date: string) {

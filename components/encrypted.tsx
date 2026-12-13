@@ -1,4 +1,5 @@
 import { ArrowRightIcon } from "lucide-react"
+
 import { EncryptionDemo } from "@/components/encryption-demo"
 import { SectionHeading } from "@/components/section-heading"
 import { docsPages } from "@/lib/links"

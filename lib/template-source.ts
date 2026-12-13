@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
+
 import { applyMdxPreset } from "fumadocs-mdx/config"
 import { defineCollections } from "fumadocs-mdx/macro"
+
 import { codeTheme } from "@/lib/code-theme"
 import {
   languageFor,

@@ -1,4 +1,5 @@
 import { unstable_cache } from "next/cache"
+
 import {
   type Announcement,
   type ChangelogEntry,
@@ -46,6 +47,7 @@ export async function getChangelog(): Promise<ChangelogEntry[] | null> {
     return await cachedEntries()
   } catch (error) {
     // Usually GitHub's limit of 60 unauthenticated requests an hour; GITHUB_TOKEN raises it.
+    // oxlint-disable-next-line no-console -- server-side fallback log when GitHub is unreachable.
     console.error("Could not load the changelog from GitHub:", error)
     return null
   }

@@ -4,6 +4,7 @@
 //
 //   bun scripts/generate-hero-still.ts
 import sharp from "sharp"
+
 import { drawHorizon } from "../lib/motion"
 
 // One pixel per canvas cell. The canvas uses 4px cells, so these are the hero's size divided by

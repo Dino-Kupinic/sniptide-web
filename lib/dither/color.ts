@@ -2,6 +2,7 @@
 
 import type { RefObject } from "react"
 import { useEffect, useState } from "react"
+
 import type { DitherColor, Rgba } from "@/lib/dither/tokens"
 import { cssColor } from "@/lib/dither/tokens"
 

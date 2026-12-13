@@ -1,4 +1,5 @@
 import { ArrowRightIcon } from "lucide-react"
+
 import secretsDark from "@/assets/landing/secrets-dark.webp"
 import { EnvTerminal } from "@/components/env-terminal"
 import { LifeField } from "@/components/life-field"

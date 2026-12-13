@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test"
 import { readdirSync } from "node:fs"
 import path from "node:path"
+
 import nextConfig from "@/next.config"
 
 // Paths without a page here fall through to the app, which serves them as share links. The app

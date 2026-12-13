@@ -3,6 +3,7 @@ import { ArrowLeftIcon } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
+
 import { BlogShell } from "@/components/blog/blog-shell"
 import { secondaryButton } from "@/components/blog/buttons"
 import { LifeBackground } from "@/components/blog/life-background"
@@ -99,7 +100,6 @@ export default async function Page({ params }: Props) {
       <script
         type="application/ld+json"
         // Built from the post's frontmatter and escaped by serializeJsonLd.
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD must be raw script text.
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(postStructuredData(post)) }}
       />
       <div className="relative isolate">

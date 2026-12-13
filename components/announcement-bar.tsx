@@ -1,4 +1,5 @@
 import { ArrowRightIcon } from "lucide-react"
+
 import { AnnouncementClose } from "@/components/announcement-close"
 import { LifeField } from "@/components/life-field"
 import { type Announcement, announcementStorageKey } from "@/lib/changelog"
@@ -17,10 +18,7 @@ export function AnnouncementBar({ announcement }: { announcement: Announcement }
     // underneath, softened by a light blur. Contrast is set for the worst case, a lit cell straight
     // under a letter: white text stays above 4.5:1 there and at 8:1 over the plain band.
     <div id="announcement" className="relative isolate overflow-hidden bg-[#2a26ec] text-white">
-      <script
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed script with a JSON-encoded key.
-        dangerouslySetInnerHTML={{ __html: dismissedScript }}
-      />
+      <script dangerouslySetInnerHTML={{ __html: dismissedScript }} />
       <style>{`html[data-dismissed-announcement="${safeVersion}"] #announcement{display:none}`}</style>
       <LifeField
         live="#6a66ff"

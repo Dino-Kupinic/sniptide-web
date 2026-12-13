@@ -102,7 +102,7 @@ export const useFrameLoop = (
   const callbackRef = useRef(callback)
   useEffect(() => {
     callbackRef.current = callback
-  })
+  }, [callback])
 
   const reducedMotion = usePrefersReducedMotion()
   const visible = useDocumentVisible()

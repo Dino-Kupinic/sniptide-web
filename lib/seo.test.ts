@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { existsSync } from "node:fs"
 import { join } from "node:path"
+
 import { metadata as analyticsMetadata } from "@/app/%5Fsite/analytics/page"
 import { metadata as aboutMetadata } from "@/app/about/page"
 import { metadata as acceptableUseMetadata } from "@/app/acceptable-use/page"
@@ -56,9 +57,9 @@ describe("search engine basics", () => {
   })
 
   test("every page in the sitemap has a date of its own or one from its content", () => {
-    const fromContent = ["/blog", "/templates", "/changelog", "/compare"]
+    const fromContent = new Set(["/blog", "/templates", "/changelog", "/compare"])
     for (const path of sitemapPaths) {
-      if (!fromContent.includes(path)) expect(pageUpdated[path]).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      if (!fromContent.has(path)) expect(pageUpdated[path]).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     }
     expect(Object.keys(pageUpdated).filter((path) => !sitemapPaths.includes(path))).toEqual([])
   })

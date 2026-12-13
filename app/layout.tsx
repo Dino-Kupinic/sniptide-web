@@ -4,6 +4,7 @@ import localFont from "next/font/local"
 
 import "./globals.css"
 import { cn } from "@sniptide/ui/lib/utils"
+
 import { ConsentBanner } from "@/components/consent-banner"
 import { WebMcp } from "@/components/webmcp"
 import { siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site"
@@ -76,7 +77,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       )}
     >
       <head>
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static inline script, no input. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>

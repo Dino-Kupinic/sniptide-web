@@ -1,5 +1,7 @@
 import { expect, test } from "bun:test"
+
 import { NextRequest } from "next/server"
+
 import { GET as skillIndex } from "@/app/.well-known/agent-skills/index.json/route"
 import { GET as catalog } from "@/app/.well-known/api-catalog/route"
 import { POST as mcp } from "@/app/api/mcp/route"

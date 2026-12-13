@@ -1,6 +1,7 @@
 "use client"
 import type { RefObject } from "react"
 import { useEffect, useState } from "react"
+
 import { readDitherCell } from "@/lib/dither/color"
 import { useInView } from "@/lib/dither/motion"
 export interface DitherGrid {
@@ -58,7 +59,7 @@ export const useLoadedImage = (src: string, enabled: boolean) => {
     }
     let cancelled = false
     const load = async () => {
-      let image: HTMLImageElement | null = null
+      let image: HTMLImageElement | null
       try {
         image = await loadImage(src)
       } catch {
@@ -68,7 +69,7 @@ export const useLoadedImage = (src: string, enabled: boolean) => {
         setResult({ image, src })
       }
     }
-    load()
+    void load()
     return () => {
       cancelled = true
     }

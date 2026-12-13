@@ -1,6 +1,8 @@
 import { expect, test } from "bun:test"
 import { createHash } from "node:crypto"
+
 import { NextRequest } from "next/server"
+
 import { GET as agentCard } from "@/app/.well-known/agent-card.json/route"
 import { GET as skillIndex } from "@/app/.well-known/agent-skills/index.json/route"
 import { GET as ard } from "@/app/.well-known/ard.json/route"
@@ -10,6 +12,7 @@ import { GET as auth } from "@/app/auth.md/route"
 import { GET as pricing } from "@/app/pricing.md/route"
 import { GET as skillsLlms } from "@/app/skills/llms.txt/route"
 import { proxy } from "@/proxy"
+
 import { isAiAgent } from "./accept"
 import { llmsTxt } from "./llms"
 

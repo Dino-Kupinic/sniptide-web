@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test"
+
 import { isSectionSeen, newMilestones, outboundHost, scrollPercent } from "./funnel"
 
 describe("scroll depth", () => {

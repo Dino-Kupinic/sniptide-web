@@ -1,12 +1,13 @@
 import { Badge } from "@sniptide/ui/components/badge"
 import Image from "next/image"
+
 import {
   categories,
   featuredPost,
   formatPostDate,
-  type PostMeta,
   postAuthor,
   postImage,
+  type PostMeta,
   postPath,
 } from "@/lib/blog"
 

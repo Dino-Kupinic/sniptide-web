@@ -4,6 +4,7 @@ import { Dialog } from "@base-ui/react/dialog"
 import { Switch } from "@sniptide/ui/components/switch"
 import { cn } from "@sniptide/ui/lib/utils"
 import { useCallback, useEffect, useId, useRef, useState } from "react"
+
 import { isAnalyticsExcluded } from "@/lib/analytics-preference"
 import {
   type Consent,

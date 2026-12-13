@@ -1,4 +1,5 @@
 import { Suspense } from "react"
+
 import { BlogShell } from "@/components/blog/blog-shell"
 import { LifeBackground } from "@/components/blog/life-background"
 import { TemplateGrid } from "@/components/templates/template-card"
@@ -26,7 +27,6 @@ export default async function Page() {
       <script
         type="application/ld+json"
         // Built from the templates' frontmatter and escaped by serializeJsonLd.
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD must be raw script text.
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(directoryStructuredData(templates)) }}
       />
       <div className="relative isolate" data-cta-location="template">

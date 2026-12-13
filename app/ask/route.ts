@@ -1,4 +1,5 @@
 import { z } from "zod"
+
 import { searchDocuments } from "@/lib/public-doc-search"
 
 const askSchema = z

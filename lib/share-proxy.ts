@@ -68,7 +68,7 @@ export function visitorAddress(headers: Headers, headerName = configuredIpHeader
   if (name === CLIENT_IP || name === PROXY_SECRET) return null
 
   const raw = headers.get(name)
-  if (raw == null) return null
+  if (raw === null) return null
   if (name === FORWARDED_FOR) {
     const hops = raw
       .split(",")
@@ -97,7 +97,7 @@ export function headersForUpstream(headers: Headers) {
 
 export function isPreviewBot(headers: Headers) {
   const agent = headers.get("user-agent")
-  return agent != null && PREVIEW_BOT.test(agent)
+  return agent !== null && PREVIEW_BOT.test(agent)
 }
 
 export type RevealBlock = { status: 403 } | { status: 405 }

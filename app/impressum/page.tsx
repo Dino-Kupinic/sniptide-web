@@ -47,7 +47,7 @@ export default function Impressum() {
 
       <dl className="grid gap-x-8 gap-y-4 md:grid-cols-[13rem_1fr]">
         {rows
-          .filter((row) => row.value)
+          .filter((row) => Boolean(row.value))
           .map(({ label, value }) => (
             <div key={label} className="contents">
               <dt className="font-medium">{label}</dt>

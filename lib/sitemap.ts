@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+
 import { siteUrl } from "./site"
 
 // When each page in sitemapPaths last changed in a way a reader would notice, as YYYY-MM-DD. Bump a

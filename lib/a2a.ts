@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto"
+
 import { documentation } from "@/lib/agent-docs"
 import { searchDocuments } from "@/lib/public-doc-search"
 import { siteName, siteUrl } from "@/lib/site"

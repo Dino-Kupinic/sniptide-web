@@ -1,4 +1,5 @@
 import { ArrowRightIcon } from "lucide-react"
+
 import { BlogShell } from "@/components/blog/blog-shell"
 import { MarkPair } from "@/components/compare/product-mark"
 import { benchmarksPath } from "@/lib/benchmarks"

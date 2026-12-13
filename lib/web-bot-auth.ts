@@ -34,7 +34,7 @@ export function parseWebBotAuthKeys(raw: string | undefined): PublicEd25519Jwk[]
   const list = Array.isArray(parsed)
     ? parsed
     : typeof parsed === "object" && parsed !== null && "keys" in parsed
-      ? (parsed as { keys: unknown }).keys
+      ? parsed.keys
       : [parsed]
   const result = keyListSchema.safeParse(list)
   return result.success ? result.data : null

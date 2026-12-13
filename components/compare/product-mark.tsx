@@ -1,4 +1,5 @@
 import Image from "next/image"
+
 import { LogoMark } from "@/components/brand"
 import { GitHubMark } from "@/components/github-mark"
 

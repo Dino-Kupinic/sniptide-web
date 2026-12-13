@@ -1,4 +1,5 @@
 import { z } from "zod"
+
 import { formatPostDate } from "@/lib/blog"
 import { links } from "@/lib/links"
 import { siteName, siteUrl } from "@/lib/site"
@@ -258,8 +259,7 @@ export function templateJson(template: TemplateMeta, files: TemplateFile[]) {
 // so a copy of the site on another host serves its own artwork: a logo the app draws as a mask in
 // its text color, or an icon with its short name. The files stay in /templates/<name>.json.
 export type TemplateVisual =
-  | { kind: "logo"; src: string; ratio: number }
-  | { kind: "icon"; src: string; mark: string }
+  { kind: "logo"; src: string; ratio: number } | { kind: "icon"; src: string; mark: string }
 
 // Lines of the main file a template card's cover shows, blurred behind the tool's logo.
 export const templatePreviewLines = 10

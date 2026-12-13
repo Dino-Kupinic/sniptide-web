@@ -2,6 +2,7 @@
 
 import { CheckIcon, CopyIcon, LayoutTemplateIcon, StarIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
+
 import { GitHubMark } from "@/components/github-mark"
 import { LifeField } from "@/components/life-field"
 import type { NavFeature } from "@/lib/nav"

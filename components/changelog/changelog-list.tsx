@@ -2,6 +2,7 @@
 
 import { ChevronRightIcon } from "lucide-react"
 import { type ReactNode, useEffect, useRef, useState } from "react"
+
 import {
   type ChangelogEntry,
   formatReleaseDate,
@@ -191,7 +192,6 @@ export function ChangelogList({ units }: { units: RenderedUnit[] }) {
 
   // An observer only reports changes, so it is rebuilt after each page: a sentinel that is still in
   // view after a page loads triggers the next one.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: shown.length rebuilds it after each page.
   useEffect(() => {
     const node = sentinel.current
     if (!hasMore || !node) return

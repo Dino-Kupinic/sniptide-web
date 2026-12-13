@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+
 import { ogImageUrl, siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site"
 
 const ogImage = {

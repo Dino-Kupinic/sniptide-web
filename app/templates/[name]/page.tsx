@@ -1,6 +1,7 @@
 import { ArrowRightIcon, ChevronRightIcon, FileTextIcon, SquarePenIcon } from "lucide-react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+
 import { BlogShell } from "@/components/blog/blog-shell"
 import { primaryButton, secondaryButton } from "@/components/blog/buttons"
 import { blogMdxComponents } from "@/components/blog/mdx"
@@ -30,8 +31,8 @@ import {
   templateMarkdownPath,
   templatePath,
   templateRawPath,
-  templateStructuredData,
   templatesPath,
+  templateStructuredData,
 } from "@/lib/templates"
 
 type Props = { params: Promise<{ name: string }> }
@@ -99,7 +100,6 @@ export default async function Page({ params }: Props) {
       <script
         type="application/ld+json"
         // Built from the template's frontmatter and escaped by serializeJsonLd.
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD must be raw script text.
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(templateStructuredData(template, files)),
         }}

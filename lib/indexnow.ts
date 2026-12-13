@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
+
 import { siteUrl } from "@/lib/site"
 
 // IndexNow tells Bing, Yandex, Naver, Seznam and Yep that a URL changed, so they recrawl it

@@ -28,7 +28,9 @@ export function ThemeSwitch({ className }: { className?: string }) {
     try {
       const stored = localStorage.getItem("theme")
       if (stored === "light" || stored === "dark") setTheme(stored)
-    } catch {}
+    } catch {
+      // localStorage may be blocked in private browsing.
+    }
   }, [])
 
   const choose = (next: Theme) => {
@@ -36,7 +38,9 @@ export function ThemeSwitch({ className }: { className?: string }) {
     try {
       if (next === "system") localStorage.removeItem("theme")
       else localStorage.setItem("theme", next)
-    } catch {}
+    } catch {
+      // localStorage may be blocked in private browsing.
+    }
     apply(next)
   }
 

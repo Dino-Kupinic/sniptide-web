@@ -25,7 +25,7 @@ function useActiveHeading(ids: string[]) {
       }
       // At the end of the page the last heading may never reach the band, so it wins there.
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-        current = headings[headings.length - 1]?.id
+        current = headings.at(-1)?.id
       }
       setActive(current)
     }

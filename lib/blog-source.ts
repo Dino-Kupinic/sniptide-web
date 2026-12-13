@@ -1,5 +1,6 @@
 import { applyMdxPreset } from "fumadocs-mdx/config"
 import { defineCollections } from "fumadocs-mdx/macro"
+
 import { type PostMeta, postSchema, publishedPosts, slugFromPath } from "@/lib/blog"
 import { codeTheme } from "@/lib/code-theme"
 

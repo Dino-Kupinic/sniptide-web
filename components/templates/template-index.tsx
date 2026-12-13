@@ -5,12 +5,13 @@ import { RadioGroup } from "@base-ui/react/radio-group"
 import { SearchIcon, XIcon } from "lucide-react"
 import { useSearchParams } from "next/navigation"
 import { useState } from "react"
+
 import { type TemplateCardData, TemplateGrid } from "@/components/templates/template-card"
 import {
   matchesTemplateQuery,
   type TemplateDepartment,
-  type TemplateMeta,
   templateDepartments,
+  type TemplateMeta,
 } from "@/lib/templates"
 
 export type IndexTemplate = TemplateCardData & Pick<TemplateMeta, "query">
@@ -75,7 +76,7 @@ export function TemplateIndex({ templates }: { templates: IndexTemplate[] }) {
             aria-label="Department"
             value={department ?? "all"}
             onValueChange={(value) =>
-              pick(isDepartment(value as string) ? (value as TemplateDepartment) : null)
+              pick(typeof value === "string" && isDepartment(value) ? value : null)
             }
             className="flex w-max min-w-full shrink-0 gap-0.5 rounded-lg bg-muted p-[3px] lg:w-auto lg:min-w-0"
           >

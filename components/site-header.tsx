@@ -4,14 +4,15 @@ import { cn } from "@sniptide/ui/lib/utils"
 import { ArrowUpRightIcon, ChevronRightIcon, StarIcon } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
+
 import { LogoMark, Wordmark } from "@/components/brand"
 import { GitHubMark } from "@/components/github-mark"
 import {
   DesktopNav,
   focusRing,
-  MobileNavMenus,
   menuItem,
   menuRow,
+  MobileNavMenus,
   staggerStyle,
 } from "@/components/site-nav"
 import { links } from "@/lib/links"

@@ -20,12 +20,17 @@ export async function hasAppSession(cookies: { name: string; value: string }[]):
     })
     if (!response.ok) return false
 
-    const data = await response.json()
+    const data: unknown = await response.json()
+    if (typeof data !== "object" || data === null) return false
+    const record = data as {
+      user?: { id?: unknown } | null
+      session?: { expiresAt?: unknown } | null
+    }
     return (
-      typeof data?.user?.id === "string" &&
-      data.user.id.length > 0 &&
-      typeof data?.session?.expiresAt === "string" &&
-      Date.parse(data.session.expiresAt) > Date.now()
+      typeof record.user?.id === "string" &&
+      record.user.id.length > 0 &&
+      typeof record.session?.expiresAt === "string" &&
+      Date.parse(record.session.expiresAt) > Date.now()
     )
   } catch {
     // Marketing remains available if session validation is unavailable or times out.

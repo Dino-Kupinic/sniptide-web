@@ -1,13 +1,14 @@
 import { SquarePenIcon } from "lucide-react"
 import type { CSSProperties, ReactNode } from "react"
+
 import { primaryButton } from "@/components/blog/buttons"
 import { templateLogoArtwork } from "@/components/templates/template-visual"
 import {
-  type TemplateLogo,
-  type TemplateMeta,
   templateCategories,
   templateEditorUrl,
   templateIconPath,
+  type TemplateLogo,
+  type TemplateMeta,
   templatePath,
 } from "@/lib/templates"
 
@@ -52,7 +53,6 @@ function TemplateCard({ template }: { template: TemplateCardData }) {
           ) : (
             <>
               {template.icon && (
-                // biome-ignore lint/performance/noImgElement: a 28px static SVG needs no image optimization.
                 <img
                   src={templateIconPath(template.icon)}
                   alt=""

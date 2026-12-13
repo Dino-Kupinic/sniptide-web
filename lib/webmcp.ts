@@ -234,7 +234,9 @@ export function registerPublicTools(documentHost: unknown, navigatorHost: unknow
       try {
         await context.registerTool(tool, { signal: controller.signal })
         registered.push(tool.name)
-      } catch {}
+      } catch {
+        // Ignore hosts that reject or abort registration during teardown.
+      }
     }
     await stopped
     if (legacy && context.unregisterTool) {

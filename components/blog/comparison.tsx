@@ -1,5 +1,6 @@
 import { CheckIcon, MinusIcon } from "lucide-react"
 import type { ReactNode } from "react"
+
 import { primaryButton, secondaryButton } from "@/components/blog/buttons"
 
 // A feature-by-product comparison for posts that compare tools. The post writes it as a plain

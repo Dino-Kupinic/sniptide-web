@@ -2,6 +2,7 @@
 
 import { ArrowUpRightIcon } from "lucide-react"
 import { useEffect, useState } from "react"
+
 import type { AppStatus, StatusReport } from "@/lib/app-status"
 
 const labels: Record<AppStatus, string> = {

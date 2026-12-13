@@ -3,6 +3,7 @@
 import { cn } from "@sniptide/ui/lib/utils"
 import type { ComponentProps, CSSProperties } from "react"
 import { useCallback, useEffect, useRef, useState } from "react"
+
 import type { DitherGrid } from "@/components/dithercn/logo-image"
 import {
   CANVAS_CLASS,
@@ -439,7 +440,6 @@ export const DitheredLogo = (allProps: DitheredLogoProps) => {
       className={cn("relative h-8 shrink-0 overflow-hidden", className)}
       style={rootStyle}
     >
-      {/* biome-ignore lint/performance/noImgElement: local SVG is also the canvas source and loading fallback. */}
       <img
         src={src}
         alt=""

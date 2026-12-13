@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server"
+
 import { isAiAgent, prefersMarkdown } from "@/lib/accept"
 import { agentDocuments, markdownPath, renderMarkdown } from "@/lib/agent-docs"
 import { headersForUpstream, type RevealBlock, revealBlock } from "@/lib/share-proxy"

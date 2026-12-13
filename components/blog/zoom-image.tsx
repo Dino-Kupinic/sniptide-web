@@ -120,7 +120,6 @@ export function ZoomImage({ src, darkSrc, alt, width, height, className }: ZoomI
 
   const picture = (sizes: string) => (
     <>
-      {/* biome-ignore lint/performance/noImgElement: post pictures are static files served as they are, and the viewer sizes them by CSS. */}
       <img
         src={src}
         alt={alt}
@@ -130,7 +129,6 @@ export function ZoomImage({ src, darkSrc, alt, width, height, className }: ZoomI
         className={cn(sizes, darkSrc && "dark:hidden")}
       />
       {darkSrc && (
-        // biome-ignore lint/performance/noImgElement: as above.
         <img
           src={darkSrc}
           alt={alt}

@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
+
 import { ImageResponse } from "next/og"
+
 import { bars, wordmark } from "@/components/brand"
 import { siteName } from "@/lib/site"
 import type { TemplateVisual } from "@/lib/templates"
@@ -220,11 +222,9 @@ export async function renderTemplateOgImage({
           }}
         >
           {lines.map((line, index) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: lines repeat, and the list never reorders.
             <div key={index} style={{ display: "flex", whiteSpace: "pre", height: 34 }}>
               <span style={{ width: 44, color: "#5c5959" }}>{index + 1}</span>
               {codeLine(line).map((part, partIndex) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: parts of one line never reorder.
                 <span key={partIndex} style={{ color: part.color }}>
                   {part.text}
                 </span>
@@ -271,11 +271,9 @@ export async function renderTemplateOgImage({
           }}
         >
           {visual.kind === "logo" ? (
-            // biome-ignore lint/performance/noImgElement: next/og renders plain img elements only.
             <img src={image} alt="" width={logoWidth} height={logoHeight} />
           ) : (
             <>
-              {/* biome-ignore lint/performance/noImgElement: next/og renders plain img elements only. */}
               <img src={image} alt="" width={56} height={56} />
               <div
                 style={{

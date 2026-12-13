@@ -2,6 +2,7 @@
 
 import { ArrowRightIcon, LockKeyholeIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
+
 import { exampleKey } from "@/lib/encryption-example"
 
 // The same paste on both sides of the encryption: what the author reads in the browser and what
@@ -101,7 +102,6 @@ export function EncryptionDemo() {
           </div>
           <div className={paneBody}>
             {plain.map((line, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: the lines are fixed and the empty one repeats no key otherwise.
               <span key={i} className="min-h-6 truncate">
                 {line}
               </span>
@@ -129,7 +129,6 @@ export function EncryptionDemo() {
           <div aria-hidden="true" className={paneBody}>
             {lines.map((line, i) => (
               <span
-                // biome-ignore lint/suspicious/noArrayIndexKey: each row keeps its place while its text changes.
                 key={i}
                 className="min-h-6 truncate text-[#6b6b6b] tabular-nums dark:text-[#a3a3a3]"
               >

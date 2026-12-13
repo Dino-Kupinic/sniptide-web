@@ -11,6 +11,7 @@ import {
   Share2Icon,
 } from "lucide-react"
 import { type ReactNode, useRef, useState } from "react"
+
 import { track } from "@/lib/tracking"
 
 type Props = {
@@ -89,7 +90,7 @@ export function PostRailActions(props: Props) {
           <RailRow
             onClick={() => {
               report(props, "copy_link")
-              share.copy(props.url)
+              void share.copy(props.url)
             }}
             icon={<CopiedIcon status={share.status} icon={<LinkIcon aria-hidden="true" />} />}
           >
@@ -115,7 +116,7 @@ export function PostRailActions(props: Props) {
           <RailRow
             onClick={() => {
               report(props, "copy_markdown")
-              markdown.copy(() => fetchMarkdown(props.markdownPath))
+              void markdown.copy(() => fetchMarkdown(props.markdownPath))
             }}
             icon={<CopiedIcon status={markdown.status} icon={<CopyIcon aria-hidden="true" />} />}
           >
@@ -235,7 +236,7 @@ export function PostActionsBar(props: Props) {
                 closeOnClick={false}
                 onClick={() => {
                   report(props, "copy_link")
-                  share.copy(props.url)
+                  void share.copy(props.url)
                 }}
               >
                 <CopiedIcon status={share.status} icon={<LinkIcon aria-hidden="true" />} />
@@ -279,7 +280,7 @@ export function PostActionsBar(props: Props) {
                 closeOnClick={false}
                 onClick={() => {
                   report(props, "copy_markdown")
-                  markdown.copy(() => fetchMarkdown(props.markdownPath))
+                  void markdown.copy(() => fetchMarkdown(props.markdownPath))
                 }}
               >
                 <CopiedIcon status={markdown.status} icon={<CopyIcon aria-hidden="true" />} />

@@ -1,9 +1,10 @@
 import posthog from "posthog-js"
+
 import { isAnalyticsExcluded } from "@/lib/analytics-preference"
 import {
-  type ConsentState,
   consentCookieDomain,
   consentLabel,
+  type ConsentState,
   onConsentChange,
   readConsent,
 } from "@/lib/consent"
@@ -57,7 +58,7 @@ export function startTracking() {
   if (!isProductionHost(window.location.hostname)) return
   started = true
   // PostHog starts after the country arrives, so the first pageview carries it too.
-  loadCountry().then((value) => {
+  void loadCountry().then((value) => {
     country = value
     init()
   })
@@ -153,9 +154,7 @@ function clearPostHogStorage() {
       if (!name?.startsWith("ph_")) continue
       const expired = `${name}=; Path=/; Max-Age=0`
       const domain = consentCookieDomain(window.location.hostname)
-      // biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is missing in older Safari and Firefox.
       document.cookie = expired
-      // biome-ignore lint/suspicious/noDocumentCookie: as above.
       if (domain) document.cookie = `${expired}; Domain=${domain}`
     }
     for (const storage of [window.localStorage, window.sessionStorage]) {

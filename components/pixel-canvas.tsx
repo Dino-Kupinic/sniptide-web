@@ -2,6 +2,7 @@
 
 import { cn } from "@sniptide/ui/lib/utils"
 import { useEffect, useRef } from "react"
+
 import { drawGrain, drawHorizon } from "@/lib/motion"
 
 type Kind = "horizon" | "grain"

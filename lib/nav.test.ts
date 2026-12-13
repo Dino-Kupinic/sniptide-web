@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test"
+
 import { links } from "./links"
 import { linkAttributes, menuItems, navMenus } from "./nav"
 

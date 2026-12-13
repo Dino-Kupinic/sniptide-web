@@ -1,5 +1,6 @@
 import { highlight } from "fumadocs-core/highlight"
 import type { ComponentProps, ReactNode } from "react"
+
 import type { TemplateCardData } from "@/components/templates/template-card"
 import { codeTheme } from "@/lib/code-theme"
 import { readTemplateFiles, type Template } from "@/lib/template-source"

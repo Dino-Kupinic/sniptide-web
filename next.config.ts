@@ -1,5 +1,6 @@
 import { createMDX } from "fumadocs-mdx/next"
 import type { NextConfig } from "next"
+
 import { documentation } from "./lib/agent-docs"
 import { appUrl } from "./lib/links"
 import { posthogAssetsHost, posthogHost, posthogProxyPath } from "./lib/posthog"

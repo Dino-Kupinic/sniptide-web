@@ -1,5 +1,6 @@
 import { ArrowUpRightIcon } from "lucide-react"
 import Image from "next/image"
+
 import grid from "@/assets/landing/footer-grid.png"
 import { LogoMark, Wordmark } from "@/components/brand"
 import { ConsentSettingsButton } from "@/components/consent-banner"

@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test"
+
 import { GET as installScript } from "../app/install.sh/route"
 import nextConfig from "../next.config"
 

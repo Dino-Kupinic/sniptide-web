@@ -1,6 +1,6 @@
 import { tools } from "@/components/works-with"
 import type { TemplateOgVisual } from "@/lib/og"
-import { type TemplateLogo, type TemplateMeta, templateIconPath } from "@/lib/templates"
+import { templateIconPath, type TemplateLogo, type TemplateMeta } from "@/lib/templates"
 
 type Artwork = { src: string; ratio: number }
 

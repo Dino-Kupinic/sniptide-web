@@ -1,5 +1,6 @@
 import { ChevronRightIcon } from "lucide-react"
 import Image from "next/image"
+
 import demoPreviewDark from "@/assets/landing/demo-preview-dark.webp"
 import demoPreviewLight from "@/assets/landing/demo-preview-light.webp"
 import { links } from "@/lib/links"

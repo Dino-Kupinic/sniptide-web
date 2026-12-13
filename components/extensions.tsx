@@ -2,6 +2,7 @@
 
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 import { type ComponentType, useCallback, useEffect, useRef, useState } from "react"
+
 import {
   ChromeReplica,
   PluginReplica,

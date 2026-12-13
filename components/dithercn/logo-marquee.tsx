@@ -3,6 +3,7 @@
 import { cn } from "@sniptide/ui/lib/utils"
 import type { ComponentProps, CSSProperties, RefObject } from "react"
 import { useEffect, useRef, useState } from "react"
+
 import type { DitheredLogoProps } from "@/components/dithercn/dithered-logo"
 import { DitheredLogo } from "@/components/dithercn/dithered-logo"
 import { useInView, usePrefersReducedMotion } from "@/lib/dither/motion"
@@ -491,7 +492,6 @@ export const LogoMarquee = (props: LogoMarqueeProps) => {
     size.group > 0 ? Math.min(MAX_COPIES, Math.max(2, Math.ceil(size.root / size.group) + 1)) : 2
 
   return (
-    // biome-ignore lint/a11y/useSemanticElements: this reusable div exposes region semantics and div event props.
     <div
       role="region"
       aria-label={label}
@@ -541,7 +541,6 @@ export const LogoMarquee = (props: LogoMarqueeProps) => {
         <div ref={trackRef} className="flex w-max will-change-transform">
           {Array.from({ length: copies }, (_, copy) => (
             <ul
-              // biome-ignore lint/suspicious/noArrayIndexKey: copies have fixed positions and identical contents.
               key={copy}
               ref={copy === 0 ? groupRef : undefined}
               aria-label={copy === 0 ? label : undefined}

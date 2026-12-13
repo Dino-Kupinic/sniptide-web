@@ -53,7 +53,6 @@ const DITHER_COLORS = {
  * Palette names win over the CSS keywords they share (`"red"` is the
  * dithercn red, not `#f00`).
  */
-// oxlint-disable-next-line typescript/ban-types -- `string & {}` keeps editor autocomplete for the names.
 export type DitherColor = DitherColorName | (string & {})
 
 const isColorName = (value: string): value is DitherColorName => Object.hasOwn(DITHER_COLORS, value)

@@ -1,5 +1,6 @@
 import { highlight } from "fumadocs-core/highlight"
 import type { ComponentProps, ReactNode } from "react"
+
 import { CodeBlock } from "@/components/blog/code-block"
 import { codeTheme } from "@/lib/code-theme"
 

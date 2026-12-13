@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+
 import { AnnouncementBar } from "@/components/announcement-bar"
 import { Cta } from "@/components/cta"
 import { SiteFooter } from "@/components/site-footer"

@@ -30,6 +30,7 @@ import {
   UserPlusIcon,
 } from "lucide-react"
 import { type KeyboardEvent, useId, useRef, useState } from "react"
+
 import { LogoMark } from "@/components/brand"
 import { LifeField } from "@/components/life-field"
 import { SectionHeading } from "@/components/section-heading"
@@ -93,7 +94,6 @@ function CodeLines({ widths }: { widths: string[] }) {
     <span className="flex flex-col gap-1.5">
       {widths.map((width, i) => (
         <span
-          // biome-ignore lint/suspicious/noArrayIndexKey: the lines are static decoration.
           key={i}
           className={cn(
             "block h-1.5 rounded-sm",
@@ -625,7 +625,6 @@ export function Sharing() {
         reasonClassName="text-[#a04577]"
       />
 
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: these handlers only hold the tour while the pointer or focus is inside; the tabs are the controls. */}
       <div
         className="relative overflow-hidden rounded-lg border border-white/70 max-md:-mx-5 max-md:rounded-none max-md:border-x-0 bg-linear-to-b from-white/75 to-white/60 text-[#1b1919] shadow-[inset_0_1px_0_rgb(255_255_255/0.8),0_2px_4px_rgb(43_10_31/0.06),0_24px_48px_-12px_rgb(43_10_31/0.22)] backdrop-blur-[3px] dark:border-white/15 dark:from-[#121111]/96 dark:to-[#121111]/94 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_24px_48px_-12px_rgb(43_10_31/0.4)] dark:text-[#f5f5f5]"
         onPointerEnter={() => setHeld(true)}

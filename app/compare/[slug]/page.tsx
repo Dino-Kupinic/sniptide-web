@@ -1,6 +1,7 @@
 import { ArrowLeftIcon } from "lucide-react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+
 import { BenchmarkTable } from "@/components/benchmarks/benchmark-table"
 import { BlogShell } from "@/components/blog/blog-shell"
 import { secondaryButton } from "@/components/blog/buttons"
@@ -57,7 +58,6 @@ export default async function Page({ params }: Props) {
       <script
         type="application/ld+json"
         // Built from lib/compare.ts and escaped by serializeJsonLd.
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD must be raw script text.
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(compareStructuredData(page)) }}
       />
       <article
