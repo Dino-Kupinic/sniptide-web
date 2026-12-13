@@ -2,7 +2,7 @@
 title: Docker Compose env_file example
 query: docker compose env file, docker compose env_file, env_file docker compose
 description: A Docker Compose env_file example with a required and an optional file, and how env_file, environment and the .env file each set variables.
-answer: env_file loads variables from a file into a service's container, while the .env file next to compose.yaml only fills in ${...} placeholders in the Compose file itself. Save the three files below, run docker compose run --rm app env, and check that the container sees the values from app.env.
+answer: env_file loads variables from a file into a service's container, while the .env file next to compose.yaml only fills in ${...} placeholders in the Compose file itself. Save the two files below, run docker compose run --rm app env, and check that the container sees the values from app.env.
 category: deploy
 department: engineering
 logo: docker
@@ -10,21 +10,28 @@ updated: 2026-12-13
 files:
   - compose.yaml
   - app.env
-  - .env
 related: [env-example, docker-compose-postgres, nextjs-dockerfile, python-dockerfile]
 post: env-file
 ---
 
 ## Check what the container sees
 
-You need Docker with Compose 2.24 or later, which added the `path` and `required` keys under `env_file`. Run these from the folder with `compose.yaml`:
+You need Docker with Compose 2.24 or later, which added the `path` and `required` keys under `env_file`.
+
+To try the `.env` side as well, create a `.env` file next to `compose.yaml` with one line. Compose reads it to fill in `${APP_PORT:-3000}`, and the container never sees it.
+
+```bash title=".env"
+APP_PORT=8080
+```
+
+Run these from the folder with `compose.yaml`:
 
 ```bash title="Terminal"
 docker compose config
 docker compose run --rm app env
 ```
 
-`docker compose config` prints the Compose file after Compose has read every file, so `ports` shows `3000` from `.env` and `environment` lists the values from `app.env`. `env` prints what the container actually gets, and `--rm` removes the container afterwards. The `app` service expects a `server.js` in the folder. Swap in your own image and command before you run `docker compose up`.
+`docker compose config` prints the Compose file after Compose has read every file, so `ports` shows `8080` from `.env`, or `3000` without it, and `environment` lists the values from `app.env`. `env` prints what the container actually gets, and `--rm` removes the container afterwards. The `app` service expects a `server.js` in the folder. Swap in your own image and command before you run `docker compose up`.
 
 ## env_file, environment and .env
 
