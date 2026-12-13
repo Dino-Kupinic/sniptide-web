@@ -29,7 +29,9 @@ leave an empty cell.
 ## Publish a new run
 
 1. Start the Benchmark workflow in GitHub Actions, or run `bench.sh` on a machine like the
-   published one.
+   published one. Its `sniptide_image` input, or `SNIPTIDE_IMAGE` for `bench.sh`, measures a
+   chosen Sniptide image, such as the tested CI image that `main` publishes before a release, and
+   the run measures `ghcr.io/dino-kupinic/sniptide:latest` without it.
 2. Copy `selfhost.json` and `hosted.json` from the run's artifact into
    `benchmarks/pastebins/results`, and run `bun report.ts` in `benchmarks/pastebins`. The report
    reads the run URL from the raw results, so `summary.json` links the right run.

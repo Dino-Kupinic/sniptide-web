@@ -60,6 +60,8 @@ function rank(table: BenchmarkTableData, key: string, lowerIsBetter = true) {
 }
 
 const codeRank = rank(hosted, "share-page-code-visible")
+const pagesRank = rank(selfhost, "share-pages-per-second-at-32-concurrent", false)
+const rawRank = rank(selfhost, "raw-reads-per-second-at-32-concurrent", false)
 const paintRank = rank(hosted, "share-page-lcp")
 const ordinals = [
   "first",
@@ -115,6 +117,12 @@ const footprintTable = benchmarkRows(selfhost, [
   ["image-size-uncompressed-with-any-database", "Image size with any database (MiB)"],
   ["errors-under-load", "Errors under load"],
 ])
+
+// The range of single share page times for the tools without accounts, search or revisions.
+const minimalPageTimes = ["privatebin", "microbin", "hastebin"]
+  .map((id) => value(benchmarkCell(selfhost, "share-page-html-median", id)))
+  .sort((a, b) => a - b)
+const minimalPage = { fastest: minimalPageTimes[0], slowest: minimalPageTimes.at(-1) }
 
 const db = selfhost.database
 const sniptide = (table: BenchmarkTableData, key: string) => benchmarkCell(table, key, "sniptide")
@@ -222,7 +230,7 @@ export default function Page() {
           <BenchmarkTable
             wide
             table={speedTable}
-            caption="Sniptide creates a paste and answers a raw read faster than Opengist, the closest tool in features, and the minimal tools serve the most share pages."
+            caption={`Sniptide serves the ${ordinal(pagesRank)} most share pages and the ${ordinal(rawRank)} most raw reads per second of the ${counts[pagesRank.of - 1]} tools, and it creates a paste faster than Opengist, the closest tool in features.`}
           />
           <BenchmarkTable
             wide
@@ -255,6 +263,13 @@ export default function Page() {
               {sniptide(selfhost, "raw-reads-per-second-at-32-concurrent")} raw reads per second
               instead of {cell(selfhost, "raw-reads-per-second-at-32-concurrent", "opengist")}.
             </li>
+            <li>
+              With {environment.concurrency} clients at once on two CPUs, it serves{" "}
+              {sniptide(selfhost, "share-pages-per-second-at-32-concurrent")} share pages per second
+              with a p99 of {sniptide(selfhost, "share-page-p99-under-load")} ms. It keeps a public
+              page it has just served in memory for five seconds, already compressed, so a link that
+              many people open at once is rendered at most once every five seconds.
+            </li>
           </ul>
 
           <h2 id="what-the-features-cost">What the features cost</h2>
@@ -266,11 +281,9 @@ export default function Page() {
           </p>
           <ul>
             <li>
-              A self-hosted Sniptide serves{" "}
-              {sniptide(selfhost, "share-pages-per-second-at-32-concurrent")} share pages per second
-              on two CPUs, because it renders highlighted code on the server for each uncached page.
-              PrivateBin, MicroBin and Hastebin have no accounts, search or revisions, and reach
-              hundreds to thousands.
+              One share page request takes {sniptide(selfhost, "share-page-html-median")} ms, where
+              PrivateBin, MicroBin and Hastebin, which have no accounts, search or revisions, answer
+              in {minimalPage.fastest} to {minimalPage.slowest} ms.
             </li>
             <li>
               It needs {sniptide(selfhost, "cold-start-to-first-response-whole-stack")} ms to start
