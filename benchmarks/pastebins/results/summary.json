@@ -1,14 +1,14 @@
 {
   "environment": {
-    "date": "2026-12-13T13:42:53.943Z",
-    "cpu": "4-CPU Intel(R) Xeon(R) 6973P-C",
+    "date": "2026-12-13T18:21:23.236Z",
+    "cpu": "4-CPU Intel(R) Xeon(R) 6975P-C",
     "serverCpus": "0,1",
     "region": "GitHub-hosted runner (Azure, United States)",
     "rounds": 3,
     "concurrency": 32,
-    "commit": "48b553733502954c6c4cb6022a93ad1e063cc65d",
-    "workflowRunId": "49116896984",
-    "workflowRunUrl": "https://github.com/Dino-Kupinic/sniptide-web/actions/runs/49116896984"
+    "commit": "7c657fbbf119da16bfb04ca0899f73c5e2244110",
+    "workflowRunId": "49146200074",
+    "workflowRunUrl": "https://github.com/Dino-Kupinic/sniptide-web/actions/runs/49146200074"
   },
   "selfhost": {
     "tools": [
@@ -42,52 +42,52 @@
       {
         "key": "create-a-paste-median",
         "label": "Create a paste, median (ms)",
-        "cells": ["6.8", "1.5", "102.5", "1.8", "0.6"]
+        "cells": ["4.8", "1.2", "77.1", "0.8", "0.6"]
       },
       {
         "key": "create-a-paste-p95",
         "label": "Create a paste, p95 (ms)",
-        "cells": ["13.4", "2.2", "114.7", "2.7", "1.3"]
+        "cells": ["10", "1.7", "81.9", "1.4", "1.2"]
       },
       {
         "key": "raw-read-median",
         "label": "Raw read, median (ms)",
-        "cells": ["3.03", "0.73", "3.21", "1.65", "0.45"]
+        "cells": ["1.24", "0.68", "2.81", "0.73", "0.48"]
       },
       {
         "key": "raw-read-p95",
         "label": "Raw read, p95 (ms)",
-        "cells": ["5.22", "0.87", "3.83", "2.19", "1.07"]
+        "cells": ["4.33", "0.81", "3.22", "0.86", "0.84"]
       },
       {
         "key": "share-page-html-median",
         "label": "Share page HTML, median (ms)",
-        "cells": ["17.4", "1.1", "12.2", "1.8", "0.3"]
+        "cells": ["13.7", "1.1", "11.9", "0.9", "0.3"]
       },
       {
         "key": "raw-reads-per-second-at-32-concurrent",
         "label": "Raw reads per second at 32 concurrent",
-        "cells": ["5,150", "2,955", "487", "647", "10,497"]
+        "cells": ["6,388", "3,403", "654", "1,790", "13,832"]
       },
       {
         "key": "share-pages-per-second-at-32-concurrent",
         "label": "Share pages per second at 32 concurrent",
-        "cells": ["3,166", "1,619", "103", "521", "13,079"]
+        "cells": ["3,730", "1,875", "148", "1,475", "18,042"]
       },
       {
         "key": "share-page-p99-under-load",
         "label": "Share page p99 under load (ms)",
-        "cells": ["58", "24", "527", "112", "4"]
+        "cells": ["46", "23", "375", "33", "3"]
       },
       {
         "key": "code-visible-in-a-browser",
         "label": "Code visible in a browser (ms)",
-        "cells": ["139", "132", "101", "134", "92"]
+        "cells": ["109", "117", "86", "109", "106"]
       },
       {
         "key": "largest-contentful-paint",
         "label": "Largest contentful paint (ms)",
-        "cells": ["130", "106", "120", "52", "104"]
+        "cells": ["112", "86", "104", "44", "118"]
       },
       {
         "key": "share-page-transfer-cold-cache",
@@ -102,12 +102,12 @@
       {
         "key": "cold-start-to-first-response-whole-stack",
         "label": "Cold start to first response, whole stack (ms)",
-        "cells": ["3,402", "1,253", "430", "230", "338"]
+        "cells": ["3,251", "1,202", "282", "182", "285"]
       },
       {
         "key": "cold-start-app-only",
         "label": "Cold start, app only (ms)",
-        "cells": ["1,671", "1,253", "430", "230", "338"]
+        "cells": ["1,555", "1,202", "282", "182", "285"]
       },
       {
         "key": "memory-at-idle-whole-stack",
@@ -122,12 +122,12 @@
       {
         "key": "peak-memory-under-load-whole-stack",
         "label": "Peak memory under load, whole stack (MiB)",
-        "cells": ["398", "27", "138", "5", "41"]
+        "cells": ["394", "27", "138", "5", "42"]
       },
       {
         "key": "peak-memory-under-load-app-only",
         "label": "Peak memory under load, app only (MiB)",
-        "cells": ["285", "27", "138", "5", "41"]
+        "cells": ["280", "27", "138", "5", "42"]
       },
       {
         "key": "image-size-uncompressed-with-any-database",
@@ -143,16 +143,16 @@
     "database": {
       "tool": "Sniptide",
       "name": "PostgreSQL",
-      "coldStartMs": 3402,
-      "databaseStartMs": 1731,
-      "appStartMs": 1671,
+      "coldStartMs": 3251,
+      "databaseStartMs": 1696,
+      "appStartMs": 1555,
       "databaseIdleMiB": 45,
       "appIdleMiB": 167
     },
     "failedRounds": {}
   },
   "hosted": {
-    "date": "2026-12-13T14:08:40.814Z",
+    "date": "2026-12-13T18:50:24.621Z",
     "region": "GitHub-hosted runner (Azure, United States)",
     "loads": 5,
     "tools": [
@@ -202,15 +202,15 @@
         "key": "new-paste-page-lcp",
         "label": "New paste page, LCP (ms)",
         "cells": [
-          "196",
-          "200",
-          "648",
+          "140",
+          "276",
+          "1,300",
           "refused (403)",
-          "408",
-          "516",
-          "480",
-          "428",
-          "200",
+          "364",
+          "412",
+          "312",
+          "496",
+          "216",
           "refused (403)"
         ]
       },
@@ -218,15 +218,15 @@
         "key": "new-paste-page-transfer",
         "label": "New paste page, transfer (KiB)",
         "cells": [
-          "709",
-          "932",
+          "707",
+          "1,229",
           "241",
           "refused (403)",
-          "1,756",
-          "931",
-          "48",
+          "1,754",
+          "925",
+          "47",
           "619",
-          "4,193",
+          "4,191",
           "refused (403)"
         ]
       },
@@ -238,31 +238,31 @@
       {
         "key": "share-page-code-visible",
         "label": "Share page, code visible (ms)",
-        "cells": ["127", "157", "769", "725", "341", "189", "268", "449", "175", "no fixture"]
+        "cells": ["112", "233", "1,576", "670", "401", "138", "324", "541", "158", "no fixture"]
       },
       {
         "key": "share-page-lcp",
         "label": "Share page, LCP (ms)",
-        "cells": ["200", "180", "628", "744", "380", "428", "276", "680", "188", "no fixture"]
+        "cells": ["132", "256", "1,348", "680", "444", "396", "332", "728", "164", "no fixture"]
       },
       {
         "key": "share-page-transfer",
         "label": "Share page, transfer (KiB)",
-        "cells": ["512", "891", "244", "3,328", "1,660", "1,041", "49", "674", "237", "no fixture"]
+        "cells": ["511", "894", "244", "3,328", "1,658", "1,039", "49", "674", "237", "no fixture"]
       },
       {
         "key": "raw-read-median",
         "label": "Raw read, median (ms)",
         "cells": [
-          "11",
-          "3",
-          "95",
-          "121",
-          "11",
+          "10",
+          "8",
+          "187",
+          "182",
+          "13",
           "refused (403)",
           "refused (403)",
-          "44",
-          "71",
+          "52",
+          "80",
           "no fixture"
         ]
       },
