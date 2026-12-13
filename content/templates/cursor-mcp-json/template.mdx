@@ -1,0 +1,83 @@
+---
+title: Cursor MCP server setup with .cursor/mcp.json
+query: cursor mcp server, how to add mcp server to cursor, cursor mcp.json
+description: A .cursor/mcp.json that adds an MCP server to Cursor, now Grok Build, with OAuth, plus variants for a token header and a local stdio server.
+answer: Cursor reads MCP servers from .cursor/mcp.json in your project and from ~/.cursor/mcp.json for every project. Save the file below in the project root, open Customize, turn the server on and sign in when Cursor asks.
+category: agents
+department: engineering
+logo: cursor
+updated: 2026-12-13
+files:
+  - .cursor/mcp.json
+related: [mcp-json, cursor-rules, agents-md, claude-code-hooks]
+post: add-mcp-server-claude-code
+---
+
+## Add the server and sign in
+
+Cursor became Grok Build on November 30, 2026. The desktop app still reads `.cursor/mcp.json`, and the `grok` terminal app reads the same file, so one config serves both. [Grok Build MCP documentation](https://docs.grok.com/build/agents-window/mcp)
+
+1. Save `.cursor/mcp.json` in the project root. Commit it if everyone on the project should get the server.
+2. Open **Customize** and turn on `sniptide`. Cursor opens the Sniptide sign-in page, because the server signs in with OAuth and needs no token in the file.
+3. Ask the agent to search your snippets, for example "find my Docker health check snippet". The first call asks for approval.
+
+If the server doesn't show up or doesn't connect, open the Output panel with `Cmd+Shift+U` on macOS or `Ctrl+Shift+U` on Windows and Linux, select **MCP Logs** and read the error after the initialization message.
+
+## Project or global
+
+| File | Who gets the server | Use it for |
+| --- | --- | --- |
+| `.cursor/mcp.json` in the project root | Everyone who opens the project | Servers the project depends on, such as its docs or issue tracker |
+| `~/.cursor/mcp.json` in your home directory | You, in every project | Personal servers, such as your own snippets or notes |
+
+Cloud agents don't read `~/.cursor/mcp.json`. Add the servers they need in the agents settings at cursor.com instead.
+
+## What each field does
+
+| Field | Server type | What it holds |
+| --- | --- | --- |
+| `url` | Remote | The server's HTTP endpoint. Cursor signs in with OAuth when the server asks for it. |
+| `headers` | Remote | Fixed request headers, such as `Authorization`, for servers that take a token instead of OAuth. |
+| `type`, `command`, `args` | Local | `"stdio"`, the program to start and its arguments. |
+| `env`, `envFile` | Local | Environment variables for the process, inline or from a file. |
+
+Values in `command`, `args`, `env`, `url` and `headers` can use `${env:NAME}` for an environment variable, `${workspaceFolder}` for the project folder and `${userHome}` for your home directory.
+
+## Variant: a remote server with a token
+
+Some servers take a token in a header instead of OAuth. Read it from the environment so the token stays out of the file and out of Git. Start Cursor from a shell where `GITHUB_TOKEN` is set, with a token scoped to the repositories and permissions you need.
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/readonly",
+      "headers": {
+        "Authorization": "Bearer ${env:GITHUB_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+## Variant: a local stdio server
+
+A stdio server is a program Cursor starts on your machine. This one needs Node.js and gives the agent access to the project's `docs` folder. Pin a reviewed version of the package before you commit the file for a team.
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "${workspaceFolder}/docs"]
+    }
+  }
+}
+```
+
+The filesystem server can read and write files in the folders you pass it. Ask the agent to list the files in `docs` to check it works.
+
+## The same server in Claude Code
+
+Claude Code reads project servers from `.mcp.json` in the repository root instead, with a `"type": "http"` field next to the URL. The [.mcp.json example](/templates/mcp-json) has the Claude Code version of this file, and the two can sit side by side in one repository.

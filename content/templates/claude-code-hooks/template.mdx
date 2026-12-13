@@ -1,12 +1,12 @@
 ---
 title: Claude Code hooks examples
-query: claude code hooks examples, claude code hooks
+query: claude code hooks examples, claude code hooks, claude code hooks settings.json
 description: Claude Code hooks examples in a settings.json that block edits to secrets and lockfiles, format every file Claude writes and notify you when it waits.
 answer: A Claude Code hook is a shell command that runs at a fixed point, such as before a tool call or after a file edit, so a rule holds every time instead of when Claude remembers it. Copy the settings file and the three scripts below into .claude, make the scripts executable, and restart Claude Code.
 category: agents
 department: engineering
 logo: claude
-updated: 2026-11-30
+updated: 2026-12-13
 files:
   - .claude/settings.json
   - .claude/hooks/protect-files.sh
@@ -38,7 +38,69 @@ Each entry under an event has a `matcher` and the commands to run. The matcher i
 
 `$CLAUDE_PROJECT_DIR` is the project root, so the commands work from any working directory. Keep the quotes around it for paths with spaces.
 
-Other events include `UserPromptSubmit`, `Stop`, `SessionStart` and `SubagentStop`. Exit code 0 lets the action continue, and any other code except 2 shows an error to you without blocking.
+## Which event to hook
+
+Claude Code has more than thirty events. These are the ones most projects use:
+
+| Event | Matcher matches | Can block | Typical use |
+| --- | --- | --- | --- |
+| `SessionStart` | `startup`, `resume`, `clear`, `compact` | No | Print the branch, open issues or other context for Claude to read first. |
+| `UserPromptSubmit` | Nothing | Yes | Refuse prompts that paste a secret, or add context to every prompt. |
+| `PreToolUse` | Tool name | Yes | Guard files and commands before they run. |
+| `PermissionRequest` | Tool name | Yes | Answer a permission prompt for a command you always allow or never allow. |
+| `PostToolUse` | Tool name | No | Format, lint or type check the file Claude just wrote. |
+| `Notification` | Notification type | No | Send a desktop or chat notification. |
+| `Stop` | Nothing | Yes | Keep Claude working until tests pass. |
+| `SubagentStop` | Agent type | Yes | The same check for a subagent. |
+| `PreCompact` | `manual`, `auto` | Yes | Save the transcript before Claude Code compacts it. |
+| `SessionEnd` | Exit reason | No | Clean up temporary files. |
+
+The full list, with the JSON each event receives, is in the [hooks reference](https://code.claude.com/docs/en/hooks).
+
+## Exit codes and JSON output
+
+| The hook | What happens |
+| --- | --- |
+| Exits 0 | The action continues. For `SessionStart` and `UserPromptSubmit`, plain text on stdout is added to Claude's context. |
+| Exits 2 | On an event that can block, the action stops and stderr goes to Claude as the reason. On other events, stderr is only shown. |
+| Exits with any other code | You see the error, and the action continues. |
+| Prints one JSON object and exits 0 | Claude Code reads fields such as `decision`, `reason` and `hookSpecificOutput` for finer control. |
+
+A command hook times out after 600 seconds by default. Set `"timeout"` in seconds on the hook entry for a shorter limit.
+
+## Variant: block dangerous shell commands
+
+`PreToolUse` can also answer with JSON, which lets the hook explain itself to Claude instead of only failing. Save this as `.claude/hooks/guard-bash.sh` and register it under `PreToolUse` with the matcher `Bash`:
+
+```bash title=".claude/hooks/guard-bash.sh"
+#!/usr/bin/env bash
+set -euo pipefail
+
+command=$(jq -r '.tool_input.command // empty')
+
+if printf '%s' "$command" | grep -Eq 'rm -rf /|git push (-f|--force)|curl [^|]*\| *(ba)?sh'; then
+  jq -n --arg reason "Blocked by guard-bash.sh: $command" '{
+    hookSpecificOutput: {
+      hookEventName: "PreToolUse",
+      permissionDecision: "deny",
+      permissionDecisionReason: $reason
+    }
+  }'
+fi
+```
+
+`permissionDecision` takes `allow`, `deny`, `ask` or `defer`. `ask` shows you the normal permission prompt, which suits commands you want to check by hand, such as a database migration. A pattern list like this one catches mistakes, and it is no sandbox, because a determined command can be written around it.
+
+## Matchers for MCP tools
+
+MCP tools are named `mcp__<server>__<tool>`, so the matcher `mcp__sniptide__.*` catches every tool from the server named `sniptide` in [.mcp.json](/templates/mcp-json), and `mcp__.*__.*write.*` catches write tools from any server. Use one to log or confirm what an agent does through a server.
+
+## When a hook doesn't run
+
+1. Run `/hooks` and check that the hook is listed under the right event, with the event name spelled exactly as in the reference.
+2. Check the matcher. It is case sensitive, so `edit` doesn't match the `Edit` tool.
+3. Run the script by hand with sample input, such as `echo '{"tool_input":{"file_path":".env"}}' | .claude/hooks/protect-files.sh; echo $?`, and check the exit code.
+4. Start Claude Code with `claude --debug` to see each hook as it runs, with its output and exit code.
 
 ## Variant: run tests before Claude stops
 

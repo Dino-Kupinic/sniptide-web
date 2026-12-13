@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "sniptide": {
+      "url": "https://app.sniptide.com/api/mcp"
+    }
+  }
+}
