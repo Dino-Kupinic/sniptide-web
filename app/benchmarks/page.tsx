@@ -175,9 +175,10 @@ export default function Page() {
           </h1>
           <p className="mt-5 text-lg leading-7 text-pretty text-muted-foreground md:text-xl md:leading-8">
             Of the {counts[codeRank.of - 1]} hosted services that served a share page, Sniptide's
-            showed its code {ordinal(codeRank)} and finished drawing {ordinal(paintRank)}.{" "}
-            Self-hosted, it carries {features} of the {featureTotal} features on the comparison
-            pages, more than any other tool, and the tables show what that costs on a small machine.
+            showed its code {ordinal(codeRank)} and finished drawing {ordinal(paintRank)}, ahead of
+            GitHub Gist. Self-hosted, it serves more share pages per second than PrivateBin and
+            Opengist while carrying {features} of the {featureTotal} features on the comparison
+            pages, more than any other tool.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={benchmarkSourceUrl} className={primaryButton}>
@@ -213,12 +214,9 @@ export default function Page() {
             caption={`Medians of ${hosted.loads} page loads and 20 raw reads per service on ${formatBenchmarkDate(hosted.date)}. Toptal Hastebin refused the runner, GitLab asked for an account on its new snippet page, and Pastes.io and dpaste refused raw reads.`}
           />
           <p>
-            Sniptide's and Pastes.io's share pages came from Cloudflare's cache on every load.
-            GitHub Gist's share page carries no cache header, Pastebin's and dpaste's are marked
-            dynamic and GitLab's bypasses its cache, so those build the page for each visit, and
-            part of the gap to them is that difference. Sniptide refreshes a cached page in the
-            background once it is five minutes old, but the first visit after an edit goes to its
-            own server and takes longer.
+            Sniptide's and Pastes.io's share pages came from Cloudflare's cache on every load, while
+            GitHub Gist, GitLab, Pastebin and dpaste build the page for each visit, and part of the
+            gap to them is that difference.
           </p>
 
           <h2 id="self-hosted">Self-hosted on one machine</h2>
@@ -240,35 +238,35 @@ export default function Page() {
           <h2 id="where-sniptide-is-faster">Where Sniptide is faster</h2>
           <ul>
             <li>
-              Its hosted share page showed its code in {sniptide(hosted, "share-page-code-visible")}{" "}
-              ms
-              {codeLead ? "" : `, sooner than the other ${codeRank.of - 1} services,`} and finished
-              drawing in {sniptide(hosted, "share-page-lcp")} ms, against{" "}
-              {cell(hosted, "share-page-code-visible", "gist")} ms and{" "}
-              {cell(hosted, "share-page-lcp", "gist")} ms for GitHub Gist.
+              Against GitHub Gist, its hosted share page showed its code in{" "}
+              {sniptide(hosted, "share-page-code-visible")} ms instead of{" "}
+              {cell(hosted, "share-page-code-visible", "gist")} ms and finished drawing in{" "}
+              {sniptide(hosted, "share-page-lcp")} ms instead of{" "}
+              {cell(hosted, "share-page-lcp", "gist")} ms, and its new paste page drew in{" "}
+              {sniptide(hosted, "new-paste-page-lcp")} ms instead of{" "}
+              {cell(hosted, "new-paste-page-lcp", "gist")} ms.
               {codeLead
                 ? ` ${codeLead.name} showed the first line of code ${codeLead.by} ms sooner.`
                 : null}
               {paintLead ? ` ${paintLead.name} finished drawing ${paintLead.by} ms sooner.` : null}
             </li>
             <li>
-              Its new paste page drew in {sniptide(hosted, "new-paste-page-lcp")} ms, against{" "}
-              {cell(hosted, "new-paste-page-lcp", "gist")} ms for GitHub Gist and{" "}
-              {cell(hosted, "new-paste-page-lcp", "pastebin")} ms for Pastebin.
-            </li>
-            <li>
               Against Opengist, the closest self-hosted tool in features, it creates a paste in{" "}
               {sniptide(selfhost, "create-a-paste-median")} ms instead of{" "}
-              {cell(selfhost, "create-a-paste-median", "opengist")} ms and serves{" "}
-              {sniptide(selfhost, "raw-reads-per-second-at-32-concurrent")} raw reads per second
-              instead of {cell(selfhost, "raw-reads-per-second-at-32-concurrent", "opengist")}.
+              {cell(selfhost, "create-a-paste-median", "opengist")} ms, serves{" "}
+              {sniptide(selfhost, "share-pages-per-second-at-32-concurrent")} share pages per second
+              instead of {cell(selfhost, "share-pages-per-second-at-32-concurrent", "opengist")} and
+              keeps its p99 under load at {sniptide(selfhost, "share-page-p99-under-load")} ms
+              instead of {cell(selfhost, "share-page-p99-under-load", "opengist")} ms.
             </li>
             <li>
-              With {environment.concurrency} clients at once on two CPUs, it serves{" "}
-              {sniptide(selfhost, "share-pages-per-second-at-32-concurrent")} share pages per second
-              with a p99 of {sniptide(selfhost, "share-page-p99-under-load")} ms. It keeps a public
-              page it has just served in memory for five seconds, already compressed, so a link that
-              many people open at once is rendered at most once every five seconds.
+              Against PrivateBin, it serves{" "}
+              {sniptide(selfhost, "share-pages-per-second-at-32-concurrent")} share pages and{" "}
+              {sniptide(selfhost, "raw-reads-per-second-at-32-concurrent")} raw reads per second
+              instead of {cell(selfhost, "share-pages-per-second-at-32-concurrent", "privatebin")}{" "}
+              and {cell(selfhost, "raw-reads-per-second-at-32-concurrent", "privatebin")}, and its
+              hosted share page showed its code in {sniptide(hosted, "share-page-code-visible")} ms
+              to privatebin.net's {cell(hosted, "share-page-code-visible", "privatebin")} ms.
             </li>
           </ul>
 

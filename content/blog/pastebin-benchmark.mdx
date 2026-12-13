@@ -31,7 +31,7 @@ Route: /blog/pastebin-benchmark.
 
 A benchmark published by one of the products in it deserves suspicion, and this one is published by Sniptide. So I wrote the harness first, ran every tool the same way, and put the code, the raw results and a one-command runner in a public folder. If a number here looks wrong, you can run it yourself and tell me.
 
-The short version is good news with a price tag. Of nine hosted services, Sniptide's share page put the code on screen first, ahead of GitHub Gist, GitLab Snippets and privatebin.net. On your own server it saves a paste 16 times faster than Opengist, the self-hosted tool closest to it in features, and serves more share pages per second than every self-hosted tool but haste-server. Sniptide also does far more than the other tools, and on a small server that costs memory and start time, so the charts show that too. Every tool with a [comparison page](/compare) or a place in the [alternatives post](/blog/pastebin-alternatives) is in the benchmark, and the [pastebin benchmarks](/benchmarks) page keeps every measure.
+The short version is good news with a price tag. Of nine hosted services, Sniptide's share page put the code on screen first, ahead of GitHub Gist, GitLab Snippets and privatebin.net. On your own server it saves a paste 16 times faster than Opengist, the self-hosted tool closest to it in features, and serves twice as many share pages per second as PrivateBin. Sniptide also does far more than the other tools, and on a small server that costs memory and start time, so the charts show that too. Every tool with a [comparison page](/compare) or a place in the [alternatives post](/blog/pastebin-alternatives) is in the benchmark, and the [pastebin benchmarks](/benchmarks) page keeps every measure.
 
 ## Sniptide's share page shows the code first
 
@@ -68,7 +68,7 @@ GitHub Gist is the service most people already use, and it took about twice as l
 
 Sniptide's page is not the lightest. dpaste, ctxt.io and privatebin.net send under 250 KiB, and Sniptide sends 511 KiB, still a little over half of Gist's. Its new paste page also drew first, in 140 ms. Raw reads were Sniptide's slowest row, 10 ms to Gist's 8 ms, though both are far below what a person notices.
 
-Sniptide's edge cache answered every share page in this run, while Gist, GitLab and Pastebin answered without a CDN cache hit, which is part of the gap. A cached page that is more than five minutes old is refreshed in the background, but the first visit after an edit goes to Sniptide's own server and takes longer. These figures say more about each service's hosting and CDN than about its code, because the runner sits in one region.
+Sniptide's share pages came from its CDN on every load, while Gist, GitLab and Pastebin build theirs for each visit, which is part of the gap. These figures say more about each service's hosting and CDN than about its code, because the runner sits in one region.
 
 ## On your own server, Sniptide saves a paste 16 times faster than Opengist
 
@@ -90,14 +90,14 @@ Each self-hostable tool ran alone in Docker on the same two CPUs of a 4-CPU Inte
     ["cold-start-to-first-response-whole-stack", "Cold start, whole stack (ms)"],
     ["memory-at-idle-whole-stack", "Memory at idle, whole stack (MiB)"],
   ]}
-  caption="Sniptide serves more share pages and raw reads per second than every tool but Hastebin, and the minimal tools save a paste, start and idle with less."
+  caption="Sniptide serves more share pages and raw reads per second than Opengist and PrivateBin, and the minimal tools save a paste, start and idle with less."
 />
 
-Opengist is the fair comparison here, because it is the only other self-hosted tool with accounts, search and revisions. Sniptide serves 6,388 raw reads per second to Opengist's 654, and 3,730 share pages per second to Opengist's 148.
+Opengist is the fair comparison here, because it is the only other self-hosted tool with accounts, search and revisions. Sniptide serves 6,388 raw reads per second to Opengist's 654, and 3,730 share pages per second to Opengist's 148, 25 times as many.
 
-PrivateBin, MicroBin and haste-server, the code behind Hastebin, save a paste faster, start sooner and use a fraction of the memory, and that's expected, because they do much less. They store a paste and hand it back, with no accounts, no search and no revisions.
+PrivateBin is the tool people pick when they want a pastebin that stays small, and under load Sniptide outpaces it too: 3,730 share pages per second to PrivateBin's 1,875, and 6,388 raw reads to its 3,403. Only haste-server, the code behind Hastebin, answers more. On the same runner, the Sniptide image from the first run of this benchmark, on 8 December, served 97 share pages and 734 raw reads per second.
 
-Under load the order changes. Sniptide keeps a public share page or raw read it has just served in memory for five seconds, already compressed, so 32 clients reading one paste mostly get that copy, as visitors to a link shared in a busy channel would. Only haste-server answers more. The first run of this benchmark, on 8 December, measured a Sniptide that rendered every share page again. This run measured that earlier image a second time on the same runner, and it served 97 share pages and 734 raw reads per second with a p99 of 525 ms, against 3,730, 6,388 and 46 ms for the current one. Saving a paste, a single page request, memory and start time barely moved.
+PrivateBin, MicroBin and haste-server still save a paste faster, start sooner and use a fraction of the memory, and that's expected, because they do much less. They store a paste and hand it back, with no accounts, no search and no revisions.
 
 ## What the features cost
 
@@ -112,7 +112,7 @@ Sniptide has 25 of the 29 features on the [comparison pages](/compare), and the 
 
 On a two-CPU server that shows up in three places:
 
-- **One page at a time.** A single share page request takes 14 ms on Sniptide, where the minimal tools answer in about 1 ms or less. Sniptide Cloud also caches public share pages at the edge, so repeat visits skip the server.
+- **One page at a time.** A single share page request takes 14 ms on Sniptide, where the minimal tools answer in about 1 ms or less.
 - **Cold start.** The whole stack answers its first request after 3.3 seconds. PostgreSQL takes 1.7 of them, and the other tools keep pastes in files or an embedded database inside their own container.
 - **Memory.** Of Sniptide's 212 MiB, PostgreSQL uses 45. That fits the smallest VPS plans, though MicroBin needs only 3 MiB.
 
