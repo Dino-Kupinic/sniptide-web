@@ -1,0 +1,16 @@
+services:
+  app:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: ["node", "server.js"]
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    env_file:
+      - path: ./app.env
+        required: true
+      - path: ./app.local.env
+        required: false
+    environment:
+      NODE_ENV: development

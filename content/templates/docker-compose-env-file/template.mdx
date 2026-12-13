@@ -1,0 +1,87 @@
+---
+title: Docker Compose env_file example
+query: docker compose env file, docker compose env_file, env_file docker compose
+description: A Docker Compose env_file example with a required and an optional file, and how env_file, environment and the .env file each set variables.
+answer: env_file loads variables from a file into a service's container, while the .env file next to compose.yaml only fills in ${...} placeholders in the Compose file itself. Save the two files below, run docker compose run --rm app env, and check that the container sees the values from app.env.
+category: deploy
+department: engineering
+logo: docker
+updated: 2026-12-13
+files:
+  - compose.yaml
+  - app.env
+related: [env-example, docker-compose-postgres, nextjs-dockerfile, python-dockerfile]
+post: env-file
+---
+
+## Check what the container sees
+
+You need Docker with Compose 2.24 or later, which added the `path` and `required` keys under `env_file`.
+
+To try the `.env` side as well, create a `.env` file next to `compose.yaml` with one line. Compose reads it to fill in `${APP_PORT:-3000}`, and the container never sees it.
+
+```bash title=".env"
+APP_PORT=8080
+```
+
+Run these from the folder with `compose.yaml`:
+
+```bash title="Terminal"
+docker compose config
+docker compose run --rm app env
+```
+
+`docker compose config` prints the Compose file after Compose has read every file, so `ports` shows `8080` from `.env`, or `3000` without it, and `environment` lists the values from `app.env`. `env` prints what the container actually gets, and `--rm` removes the container afterwards. The `app` service expects a `server.js` in the folder. Swap in your own image and command before you run `docker compose up`.
+
+## env_file, environment and .env
+
+These three look alike and do different jobs:
+
+| Where | What reads it | What it sets |
+| --- | --- | --- |
+| `env_file:` in a service | Compose, when it creates that service's container | Variables inside that container |
+| `environment:` in a service | Compose, when it creates that service's container | Variables inside that container, winning over `env_file` |
+| `.env` next to `compose.yaml` | Compose, when it reads `compose.yaml` | Values for `${...}` placeholders in the Compose file only |
+
+The container never sees `.env` unless a service also lists it under `env_file`. That is the usual reason a variable "isn't loading": it sits in `.env`, which only fills in `${APP_PORT:-3000}`, and the app looks for it in its own environment.
+
+## What each part does
+
+| Part | What it does |
+| --- | --- |
+| `path: ./app.env` with `required: true` | Loads the shared values. Compose stops with an error when the file is missing. |
+| `path: ./app.local.env` with `required: false` | Loads your own overrides and secrets when the file exists, and is skipped when it doesn't. |
+| `environment` | Sets values that should always win, such as `NODE_ENV`. |
+| `${APP_PORT:-3000}` | Takes `APP_PORT` from your shell or `.env`, and falls back to `3000`. |
+
+Files under `env_file` load in order, so a value in `app.local.env` replaces the same name in `app.env`. Paths are relative to the folder with `compose.yaml`. Each line is `NAME=value`, and lines that start with `#` are comments.
+
+Add `app.local.env` to `.gitignore`, and keep real secrets there or in your deployment's secret store. `app.env` is committed, so it holds only values that are safe to share, with secrets left empty.
+
+## Which value wins
+
+When the same variable is set in several places, Compose uses the first match in this order:
+
+1. `docker compose run -e NAME=value` on the command line.
+2. `environment` or `env_file` with a value taken from your shell, such as `LOG_LEVEL: ${LOG_LEVEL}`.
+3. `environment` with a value written in the Compose file.
+4. `env_file`.
+5. `ENV` in the image's Dockerfile.
+
+[Docker: environment variable precedence](https://docs.docker.com/compose/how-tos/environment-variables/envvars-precedence/)
+
+## Variant: one env file per environment
+
+To switch between environments without editing `compose.yaml`, name the file with a placeholder and pick it from `.env` or your shell:
+
+```yaml title="compose.yaml"
+services:
+  app:
+    env_file:
+      - path: ./app.${APP_ENV:-development}.env
+        required: true
+```
+
+`APP_ENV=staging docker compose up -d` then loads `app.staging.env`. Run `docker compose down` to stop and remove the containers when you're done.
+
+[Docker: set environment variables in containers](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/)
