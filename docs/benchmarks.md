@@ -16,8 +16,9 @@ run, where Sniptide is faster and what its features cost.
 - `summary.json`, every table cell as the report prints it, keyed by a row key such as
   `share-page-code-visible`, plus the run's date, runner and workflow run URL.
 
-Tables bold each row's best figure on a faint blue tint: the highest for a rate per second and the
-lowest for everything else. Charts sort the tools best first and draw Sniptide's bar in the pink
+Tables tint each row's three best figures blue, darkest for the best, which is also bold: the
+highest for a rate per second and the lowest for everything else. Ties share a place, and a row
+always leaves one figure plain, so a table of two tools marks only the winner. Charts sort the tools best first and draw Sniptide's bar in the pink
 highlight.
 
 The site reads only `summary.json`, through `lib/benchmarks.ts`. `/benchmarks` shows its tables,

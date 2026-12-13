@@ -6,19 +6,30 @@ export function figure(cell: string) {
   return /^\d+(\.\d+)?$/.test(text) ? Number(text) : null
 }
 
-// The columns that hold a row's best figure: the highest for a rate such as pages per second, the
-// lowest for everything else. A row without two figures, or where every figure ties, has none.
-function winners(label: string, cells: string[]) {
+// Each column's place in its row, 1 to 3, for the best three distinct figures: the highest first
+// for a rate such as pages per second, the lowest first for everything else. Tied figures share a
+// place. A row keeps at least one figure unplaced, so a two-tool table marks only its winner, and a
+// row without two figures, or where every figure ties, has no places.
+function places(label: string, cells: string[]) {
   const figures = cells.map(figure)
-  const known = figures.filter((value): value is number => value !== null)
-  if (known.length < 2 || known.every((value) => value === known[0])) return new Set<number>()
-  const best = /per second/i.test(label) ? Math.max(...known) : Math.min(...known)
-  return new Set(figures.flatMap((value, index) => (value === best ? [index] : [])))
+  const distinct = [...new Set(figures.filter((value): value is number => value !== null))]
+  if (distinct.length < 2) return new Map<number, number>()
+  distinct.sort((a, b) => (/per second/i.test(label) ? b - a : a - b))
+  const podium = distinct.slice(0, Math.min(3, distinct.length - 1))
+  return new Map(
+    figures.flatMap((value, index) => {
+      const place = value === null ? -1 : podium.indexOf(value)
+      return place < 0 ? [] : [[index, place + 1] as const]
+    }),
+  )
 }
+
+const placeNames = ["best", "second best", "third best"]
 
 // One table of benchmark results inside .blog-prose: the measure in the pinned first column and
 // one column per tool, with figures aligned right in tabular numerals (.benchmark-table in
-// app/globals.css) and each row's best figure in bold on a faint blue tint. The cells are the
+// app/globals.css). Each row's three best figures sit on a blue tint that fades from first to
+// third, the best in bold, and a screen reader hears the place after the figure. The cells are the
 // report's own text, so the page shows exactly what benchmarks/pastebins/results/RESULTS.md
 // shows. The table fits the text column and scrolls inside its own frame when it can't.
 export function BenchmarkTable({
@@ -53,22 +64,25 @@ export function BenchmarkTable({
           </thead>
           <tbody>
             {table.rows.map((row) => {
-              const best = winners(row.label, row.cells)
+              const placed = places(row.label, row.cells)
               return (
                 <tr key={row.key}>
                   <th scope="row">
                     <div className="blog-cell">{row.label}</div>
                   </th>
-                  {row.cells.map((cell, index) => (
-                    <td
-                      key={table.tools[index]?.id ?? index}
-                      className={best.has(index) ? "benchmark-win" : undefined}
-                    >
-                      <div className="blog-cell">
-                        {best.has(index) ? <strong>{cell}</strong> : cell}
-                      </div>
-                    </td>
-                  ))}
+                  {row.cells.map((cell, index) => {
+                    const place = placed.get(index)
+                    return (
+                      <td key={table.tools[index]?.id ?? index} data-place={place}>
+                        <div className="blog-cell">
+                          {place === 1 ? <strong>{cell}</strong> : cell}
+                          {place ? (
+                            <span className="sr-only">, {placeNames[place - 1]}</span>
+                          ) : null}
+                        </div>
+                      </td>
+                    )
+                  })}
                 </tr>
               )
             })}
