@@ -16,6 +16,9 @@ on:
       sniptide_image:
         description: Sniptide image to measure, such as a tested CI image from main (empty uses latest)
         default: ""
+      baseline_image:
+        description: Earlier Sniptide image to measure again on the same runner, for a before and after (empty skips it)
+        default: ""
   pull_request:
     paths:
       - benchmarks/pastebins/**
@@ -66,6 +69,15 @@ jobs:
           SNIPTIDE_IMAGE: ${{ inputs.sniptide_image || 'ghcr.io/dino-kupinic/sniptide:latest' }}
         run: taskset -c "$BENCH_CLIENT_CPUS" bun run selfhost --rounds "$ROUNDS" ${ONLY:+--only "$ONLY"}
 
+      # A before and after on one machine: the earlier image runs after the full run, on the same
+      # CPUs, so its figures compare directly with Sniptide's row in this run's report.
+      - name: Sniptide baseline image
+        if: ${{ !cancelled() && inputs.baseline_image != '' }}
+        env:
+          ROUNDS: ${{ inputs.rounds || '3' }}
+          SNIPTIDE_IMAGE: ${{ inputs.baseline_image }}
+        run: taskset -c "$BENCH_CLIENT_CPUS" bun run selfhost --rounds "$ROUNDS" --only sniptide --out results/baseline
+
       - name: Hosted services
         if: ${{ !cancelled() }}
         run: taskset -c "$BENCH_CLIENT_CPUS" bun run hosted
@@ -77,7 +89,7 @@ jobs:
           cat results/RESULTS.md >> "$GITHUB_STEP_SUMMARY"
           # The raw results also go to the log, so they can be read and committed without
           # downloading the artifact.
-          for file in results/selfhost.json results/hosted.json; do
+          for file in results/selfhost.json results/hosted.json results/baseline/selfhost.json; do
             if [ -f "$file" ]; then
               echo "::group::$file"
               echo "BEGIN $file"

@@ -32,6 +32,9 @@ leave an empty cell.
    published one. Its `sniptide_image` input, or `SNIPTIDE_IMAGE` for `bench.sh`, measures a
    chosen Sniptide image, such as the tested CI image that `main` publishes before a release, and
    the run measures `ghcr.io/dino-kupinic/sniptide:latest` without it.
+   Its `baseline_image` input measures an earlier Sniptide image again on the same runner after the
+   full run and writes `results/baseline/selfhost.json`, so a performance change gets a before and
+   after from one machine. The report and the site leave the baseline out.
 2. Copy `selfhost.json` and `hosted.json` from the run's artifact into
    `benchmarks/pastebins/results`, and run `bun report.ts` in `benchmarks/pastebins`. The report
    reads the run URL from the raw results, so `summary.json` links the right run.
