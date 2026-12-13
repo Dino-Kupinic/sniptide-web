@@ -11,7 +11,7 @@
     "setup": "bun scripts/setup.mjs",
     "doctor": "bun scripts/doctor.mjs",
     "lint": "oxlint .",
-    "lint:ci": "oxlint --deny-warnings . && bun fmt --check .",
+    "lint:ci": "next typegen && oxlint --deny-warnings . && bun fmt --check .",
     "format": "bun fmt",
     "fix": "oxlint --fix . && bun fmt",
     "typecheck": "next typegen && bun check --no-script",

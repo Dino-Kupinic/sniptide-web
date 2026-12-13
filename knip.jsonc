@@ -8,7 +8,7 @@
   // The exported @sniptide/ui PostCSS config loads this plugin, and the style sheets import Tailwind.
   // The benchmark is its own package with its own dependencies (benchmarks/pastebins/package.json).
   "ignore": ["benchmarks/**"],
-  "ignoreDependencies": ["@tailwindcss/postcss", "tailwindcss", "tsrs"],
+  "ignoreDependencies": ["@tailwindcss/postcss", "tailwindcss"],
   // `bun fmt` is a built-in Bun 1.4.4 subcommand; knip does not recognize it as built-in yet.
   "ignoreBinaries": ["fmt"],
 }
