@@ -13,6 +13,9 @@ on:
       only:
         description: Comma-separated tool ids (empty runs all)
         default: ""
+      sniptide_image:
+        description: Sniptide image to measure, such as a tested CI image from main (empty uses latest)
+        default: ""
   pull_request:
     paths:
       - benchmarks/pastebins/**
@@ -60,6 +63,7 @@ jobs:
         env:
           ROUNDS: ${{ inputs.rounds || '3' }}
           ONLY: ${{ inputs.only }}
+          SNIPTIDE_IMAGE: ${{ inputs.sniptide_image || 'ghcr.io/dino-kupinic/sniptide:latest' }}
         run: taskset -c "$BENCH_CLIENT_CPUS" bun run selfhost --rounds "$ROUNDS" ${ONLY:+--only "$ONLY"}
 
       - name: Hosted services
