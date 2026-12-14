@@ -2,8 +2,6 @@ import { LogoMark, Wordmark } from "@/components/brand"
 import { ConsentSettingsButton } from "@/components/consent-banner"
 import { lastUpdated, legalLinks } from "@/lib/legal"
 
-// Shared frame for the Impressum, privacy policy and terms. Headings, paragraphs, lists and links
-// take their style from the article, so each page is plain markup.
 const prose = [
   "mt-10 flex flex-col gap-4 text-base leading-6.5",
   "[&_h2]:mt-6 [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:leading-8 [&_h2]:font-medium [&_h2]:tracking-[-0.02em]",

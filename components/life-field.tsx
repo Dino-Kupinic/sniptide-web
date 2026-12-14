@@ -3,12 +3,6 @@
 import { cn } from "@sniptide/ui/lib/utils"
 import * as React from "react"
 
-// The Game of Life from the app's sign-in screen: live cells in one color and the trails they
-// leave fading through another. The field wraps at every edge, reseeds a patch when it runs low,
-// and the pointer sows new cells as it moves over it. It only runs while on screen, and under
-// reduced motion it draws one generation and sowing only adds cells. Keep it faint with the
-// wrapper's opacity so it never competes with text.
-
 const defaultCellSize = 8
 const defaultGenerationsPerSecond = 4
 const decay = 0.55
@@ -25,7 +19,7 @@ export function LifeField({
   live: string
   trail: string
   density?: number
-  // A short strip needs smaller cells, or the few rows it holds read as bars instead of life.
+
   cellSize?: number
   generationsPerSecond?: number
   className?: string
@@ -127,7 +121,7 @@ export function LifeField({
         glow = new Float32Array(cells.length)
         previous = new Float32Array(cells.length)
         sow(0, 0, columns, rows, density)
-        // A few generations in, the soup has settled into recognisable shapes.
+
         for (let i = 0; i < 12; i++) step()
       }
       draw(1)
@@ -163,7 +157,6 @@ export function LifeField({
       let elapsed = 0
       let before = performance.now()
       const tick = (now: number) => {
-        // A hidden tab pauses requestAnimationFrame, so cap the catch-up after it returns.
         elapsed += visible ? Math.min(now - before, 250) : 0
         before = now
         if (!visible) {

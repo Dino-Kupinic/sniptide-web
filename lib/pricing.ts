@@ -13,11 +13,6 @@ export const pricingDescription =
 
 export const pricingInstallCommand = "curl -fsSL https://sniptide.com/install.sh | sh"
 
-// Sniptide has no paid plan, so the page and pricing.md state that plainly and name no prices or
-// tiers. Sniptide Cloud is the hosted app at sniptide.com, which runs on one server, so neither
-// claims anything about regions or redundancy. The rows below follow the app's self-hosting docs:
-// ACCOUNT_STORAGE_BYTES and ACCOUNT_PASTE_LIMIT accept "unlimited", and SNIPTIDE_EDITION=selfhost
-// marks public links noindex while the cloud edition lets search engines list them.
 export const pricingRows: PricingRow[] = [
   { label: "Price", cloud: "Free", selfHost: "Free, plus your server" },
   { label: "Who runs the server", cloud: "We do", selfHost: "You do" },

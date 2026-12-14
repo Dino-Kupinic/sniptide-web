@@ -1,8 +1,5 @@
 import { type SessionLine, TypedSession } from "@/components/typed-session"
 
-// An agent session that pulls the checkout env group, runs the tests and starts the app with the
-// keys set. The output matches what the CLI prints: `env pull` reports a count, and `env run`
-// passes the command's own output through.
 const lines: SessionLine[] = [
   { kind: "prompt", text: "Run the checkout tests with the real keys, then start the app." },
   { kind: "command", text: "sniptide env pull checkout" },

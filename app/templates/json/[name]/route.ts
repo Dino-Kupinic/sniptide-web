@@ -2,9 +2,6 @@ import { siteUrl } from "@/lib/site"
 import { getTemplate, getTemplates, readTemplateFiles } from "@/lib/template-source"
 import { templateJson, templatePath } from "@/lib/templates"
 
-// A template's files as JSON at /templates/<name>.json (rewritten here in next.config.ts). The
-// app's editor reads it for /new?template=<name>, so the files in this repository are the one
-// source for both. Any site may read it.
 export const dynamic = "force-static"
 export const dynamicParams = false
 

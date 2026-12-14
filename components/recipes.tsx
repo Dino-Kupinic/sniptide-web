@@ -3,7 +3,6 @@ import { SectionHeading } from "@/components/section-heading"
 import { type SessionLine, TypedSession } from "@/components/typed-session"
 import { documentation } from "@/lib/agent-docs"
 
-// What the CLI prints for each step: `push` reports the new paste, `pull` lists what it wrote.
 const push: SessionLine[] = [
   { kind: "command", text: "sniptide push ./confirm-dialog --collection components" },
   { kind: "output", text: "Created k7Qe2x (3 files).", tone: "success" },

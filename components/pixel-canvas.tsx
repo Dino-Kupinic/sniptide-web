@@ -2,12 +2,11 @@
 
 import { cn } from "@sniptide/ui/lib/utils"
 import { useEffect, useRef } from "react"
+
 import { drawGrain, drawHorizon } from "@/lib/motion"
 
 type Kind = "horizon" | "grain"
 
-// A low-resolution canvas scaled up without smoothing. It only animates while on screen, and
-// draws one still frame when the visitor prefers reduced motion.
 export function PixelCanvas({ kind, className }: { kind: Kind; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
@@ -40,7 +39,7 @@ export function PixelCanvas({ kind, className }: { kind: Kind; className?: strin
         off.height = H
         image = offCtx.createImageData(W, H)
       }
-      // The studies start six seconds in, so the first frame already has movement in it.
+
       const t = reduce ? 6 : (now - start) / 1000 + 6
       if (kind === "horizon") {
         const night = document.documentElement.classList.contains("dark")
@@ -77,7 +76,7 @@ export function PixelCanvas({ kind, className }: { kind: Kind; className?: strin
       visible = entry?.isIntersecting ?? true
     })
     visibility.observe(canvas)
-    // Redraw when the color scheme flips, which matters for the still frame.
+
     const theme = new MutationObserver(() => render(performance.now()))
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
 

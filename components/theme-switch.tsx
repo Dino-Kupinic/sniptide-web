@@ -12,15 +12,12 @@ const options: { value: Theme; label: string; icon: typeof SunIcon }[] = [
   { value: "dark", label: "Dark", icon: MoonIcon },
 ]
 
-// Mirrors the theme script in app/layout.tsx, which applies the stored choice before first paint.
 function apply(theme: Theme) {
   const dark =
     theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
   document.documentElement.classList.toggle("dark", dark)
 }
 
-// A three-stop slider for the color scheme. The thumb springs to the chosen stop, and under
-// reduced motion it snaps.
 export function ThemeSwitch({ className }: { className?: string }) {
   const [theme, setTheme] = useState<Theme>("system")
 

@@ -5,12 +5,13 @@ import { RadioGroup } from "@base-ui/react/radio-group"
 import { SearchIcon, XIcon } from "lucide-react"
 import { useSearchParams } from "next/navigation"
 import { useState } from "react"
+
 import { type TemplateCardData, TemplateGrid } from "@/components/templates/template-card"
 import {
   matchesTemplateQuery,
   type TemplateDepartment,
-  type TemplateMeta,
   templateDepartments,
+  type TemplateMeta,
 } from "@/lib/templates"
 
 export type IndexTemplate = TemplateCardData & Pick<TemplateMeta, "query">
@@ -19,8 +20,6 @@ function isDepartment(value: string | null): value is TemplateDepartment {
   return value !== null && value in templateDepartments
 }
 
-// The URL keeps the filters (?department=product&q=docker), so a filtered list can be shared and
-// the back button restores it, as on the blog index.
 function writeParams(department: TemplateDepartment | null, query: string) {
   const params = new URLSearchParams()
   if (department) params.set("department", department)
@@ -29,8 +28,6 @@ function writeParams(department: TemplateDepartment | null, query: string) {
   window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname)
 }
 
-// The directory: a department filter and a search field that stay above a grid of template cards.
-// Every department is offered, with how many templates it holds.
 export function TemplateIndex({ templates }: { templates: IndexTemplate[] }) {
   const params = useSearchParams()
   const initial = params.get("department")
@@ -67,15 +64,12 @@ export function TemplateIndex({ templates }: { templates: IndexTemplate[] }) {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        {/* Six departments don't fit beside the search field below lg, so the tabs scroll sideways
-            there and bleed into the page gutter to let the last tab scroll fully into view. Phones
-            also drop the counts. */}
         <div className="-mx-5 flex min-w-0 overflow-x-auto px-5 [scrollbar-width:none] md:-mx-10 md:px-10 lg:mx-0 lg:overflow-visible lg:px-0">
           <RadioGroup
             aria-label="Department"
             value={department ?? "all"}
             onValueChange={(value) =>
-              pick(isDepartment(value as string) ? (value as TemplateDepartment) : null)
+              pick(typeof value === "string" && isDepartment(value) ? value : null)
             }
             className="flex w-max min-w-full shrink-0 gap-0.5 rounded-lg bg-muted p-[3px] lg:w-auto lg:min-w-0"
           >

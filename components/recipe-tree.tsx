@@ -1,8 +1,5 @@
 import { FileIcon, FolderIcon } from "lucide-react"
 
-// The Components collection next to the project it was pulled into. The steps are the same six
-// files the CLI session reports writing, and each lands at the path it was saved from, so the
-// figure shows the two halves of the section's claim: the order and the paths.
 const steps = [
   { title: "Confirm dialog", path: "src/components/confirm-dialog.tsx" },
   { title: "Toaster", path: "src/components/toaster.tsx" },
@@ -12,8 +9,6 @@ const steps = [
   { title: "Design tokens", path: "src/styles/tokens.css" },
 ]
 
-// The project after the pull. `added` marks the files the collection wrote, and the rest were
-// already there, which shows the pull leaves them alone.
 const tree: { name: string; depth: number; folder?: boolean; added?: boolean }[] = [
   { name: "src", depth: 0, folder: true },
   { name: "components", depth: 1, folder: true },

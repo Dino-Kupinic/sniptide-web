@@ -31,8 +31,8 @@ The `/compare` pages read every fact from `content/compare/competitors.json`, an
 ## Verification and workflow
 
 - Run `bun run setup` once to create `.env.local`, and `bun run doctor` (`--json` for agents) to check Bun, Node, `.env.local`, and `@sniptide/ui`.
-- Run `bun run fix` to apply Biome formatting, import order, and safe lint fixes.
-- Run `bun run check` (Biome CI with `--error-on-warnings` plus `next typegen && tsc --noEmit`) for fast diagnostics, and `bun run verify` (`check`, `test`, `build`) before opening a pull request.
+- Run `bun run fix` to apply Oxlint auto-fixes and `bun fmt` formatting and import sorting.
+- Run `bun run check` (`oxlint --deny-warnings`, `bun fmt --check`, and `next typegen && bun check --no-script`) for fast diagnostics, and `bun run verify` (`check`, `check:unused`, `test`, `build`) before opening a pull request.
 - Run `bun run check:agents` against a running local server when changing agent discovery routes (`/.well-known/mcp.json`, `/llms.txt`, `/api/mcp`, `/api/a2a`, `/ask`).
 - Use Conventional Commits (`type(scope): description`, imperative, lowercase, no trailing period) for commits and PR titles; see `CONTRIBUTING.md`.
 

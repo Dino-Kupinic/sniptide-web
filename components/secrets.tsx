@@ -1,4 +1,5 @@
 import { ArrowRightIcon } from "lucide-react"
+
 import secretsDark from "@/assets/landing/secrets-dark.webp"
 import { EnvTerminal } from "@/components/env-terminal"
 import { LifeField } from "@/components/life-field"
@@ -6,7 +7,6 @@ import { Screenshot } from "@/components/screenshot"
 import { SectionHeading } from "@/components/section-heading"
 import { docsPages } from "@/lib/links"
 
-// The encryption facts mirror lib/env/crypto.ts in the app repo.
 const facts = [
   {
     title: "Encrypted per value",
@@ -26,7 +26,6 @@ const facts = [
   },
 ]
 
-// Dark in both themes, like a terminal.
 export function Secrets() {
   return (
     <section
@@ -41,7 +40,6 @@ export function Secrets() {
         reasonClassName="text-[#8f8cff]"
       />
 
-      {/* The real env group page, with the agent's terminal laid over its corner. */}
       <figure className="relative flex flex-col gap-3 lg:pb-16">
         <Screenshot
           light={secretsDark}

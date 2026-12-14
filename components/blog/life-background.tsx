@@ -5,12 +5,9 @@ import { useEffect, useRef } from "react"
 const cell = 8
 const gap = 1
 const tickMs = 360
-// A board that settles into still lifes and blinkers looks frozen, so it reseeds on a timer.
+
 const reseedEvery = 240
 
-// Conway's Game of Life on a wrapping grid of small squares in the brand blue, drawn behind the
-// top of the blog index. It runs only while on screen and the tab is visible, and shows a still frame when
-// the reader prefers reduced motion. A canvas with no content is skipped by assistive technology.
 export function LifeBackground({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -92,8 +89,6 @@ export function LifeBackground({ className }: { className?: string }) {
       if (generation >= reseedEvery) seed()
     }
 
-    // Newborn cells start faint and darken over a few generations, so the board shimmers instead
-    // of blinking.
     function draw() {
       if (!context || !canvas) return
       context.clearRect(0, 0, canvas.width, canvas.height)
@@ -125,7 +120,7 @@ export function LifeBackground({ className }: { className?: string }) {
 
     readColor()
     resize()
-    // A few generations in, the random noise has turned into shapes.
+
     for (let i = 0; i < 12; i++) step()
     draw()
 
@@ -136,7 +131,7 @@ export function LifeBackground({ className }: { className?: string }) {
       start()
     })
     visibility.observe(canvas)
-    // The theme switches by a class on <html>, which changes --life.
+
     const theme = new MutationObserver(() => {
       readColor()
       draw()

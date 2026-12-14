@@ -1,5 +1,6 @@
 /// <reference types="bun" />
 import { afterEach, describe, expect, test } from "bun:test"
+
 import { parseBetterStackState, statusPageUrl } from "@/lib/app-status"
 
 function page(state: unknown) {

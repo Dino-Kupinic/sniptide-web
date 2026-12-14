@@ -2,6 +2,7 @@
 
 import { ArrowUpRightIcon } from "lucide-react"
 import { useEffect, useState } from "react"
+
 import type { AppStatus, StatusReport } from "@/lib/app-status"
 
 const labels: Record<AppStatus, string> = {
@@ -14,9 +15,6 @@ const labels: Record<AppStatus, string> = {
 const pill =
   "inline-flex h-8 items-center gap-2 rounded-md border border-[#e8e8e8] px-3 text-[13px] leading-[18px] motion-safe:animate-in motion-safe:fade-in-0 dark:border-[#262626]"
 
-// The app's health as one line under the footer text. It stays empty until the check answers, and
-// stays empty when the check fails, so it never claims a state it did not see. With a status page
-// configured, the line reads that page's state and links to it.
 export function StatusBadge() {
   const [report, setReport] = useState<StatusReport | null>(null)
 

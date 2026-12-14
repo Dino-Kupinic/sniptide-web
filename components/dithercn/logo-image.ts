@@ -1,6 +1,7 @@
 "use client"
 import type { RefObject } from "react"
 import { useEffect, useState } from "react"
+
 import { readDitherCell } from "@/lib/dither/color"
 import { useInView } from "@/lib/dither/motion"
 export interface DitherGrid {
@@ -13,10 +14,6 @@ export interface DitherGrid {
 type ImageFit = "cover" | "contain"
 const imageCache = new Map<string, Promise<HTMLImageElement>>()
 
-/**
- * Load and decode an image once per URL. Cross-origin images need CORS
- * headers, as the pixels are read back from a canvas.
- */
 const decode = async (src: string) => {
   const image = new Image()
   image.crossOrigin = "anonymous"
@@ -26,7 +23,6 @@ const decode = async (src: string) => {
     await image.decode()
     return image
   } catch (error) {
-    // Let a later call try again.
     imageCache.delete(src)
     throw error
   }
@@ -42,10 +38,6 @@ const loadImage = (src: string): Promise<HTMLImageElement> => {
   return promise
 }
 
-/**
- * Load an image when `enabled` turns true (usually when its box nears the
- * viewport). `status` is `"idle"` until then.
- */
 export const useLoadedImage = (src: string, enabled: boolean) => {
   const [result, setResult] = useState<{
     src: string
@@ -58,7 +50,7 @@ export const useLoadedImage = (src: string, enabled: boolean) => {
     }
     let cancelled = false
     const load = async () => {
-      let image: HTMLImageElement | null = null
+      let image: HTMLImageElement | null
       try {
         image = await loadImage(src)
       } catch {
@@ -68,7 +60,7 @@ export const useLoadedImage = (src: string, enabled: boolean) => {
         setResult({ image, src })
       }
     }
-    load()
+    void load()
     return () => {
       cancelled = true
     }
@@ -82,7 +74,6 @@ export const useLoadedImage = (src: string, enabled: boolean) => {
     : ({ image: null, status: "error" } as const)
 }
 
-/** `true` once the element has come within `rootMargin` of the viewport. */
 export const useSeen = (ref: RefObject<Element | null>, rootMargin = "320px") => {
   const inView = useInView(ref, { rootMargin })
   const [seen, setSeen] = useState(false)
@@ -111,10 +102,6 @@ const gridFor = (width: number, height: number, cell: number): DitherGrid => {
 const sameGrid = (a: DitherGrid | null, b: DitherGrid) =>
   a !== null && a.columns === b.columns && a.rows === b.rows && a.scale === b.scale
 
-/**
- * The cell grid for the element's current size, updated on resize and
- * zoom. `cell` is in CSS pixels; omit it to read `--dither-cell`.
- */
 export const useDitherGrid = (
   ref: RefObject<HTMLElement | null>,
   cell?: number,
@@ -153,7 +140,6 @@ const makeCanvas = (width: number, height: number) => {
   return canvas
 }
 
-/** Where the image lands in a `columns` x `rows` box, as object-fit does. */
 const fitRect = (image: HTMLImageElement, columns: number, rows: number, fit: ImageFit) => {
   const scaleX = columns / image.naturalWidth
   const scaleY = rows / image.naturalHeight
@@ -168,11 +154,6 @@ const fitRect = (image: HTMLImageElement, columns: number, rows: number, fit: Im
   }
 }
 
-/**
- * Draw `image` into a `columns` x `rows` buffer, one pixel per cell.
- * Large downscales halve in steps first, which keeps fine detail from
- * aliasing into noise.
- */
 export const rasterize = (
   image: HTMLImageElement,
   columns: number,
@@ -218,6 +199,5 @@ export const sizeCanvas = (canvas: HTMLCanvasElement, grid: DitherGrid) => {
 export const CANVAS_CLASS =
   "pointer-events-none absolute top-0 left-0 max-w-none [image-rendering:pixelated]"
 
-/** Fades a canvas in once its first frame is drawn. */
 export const FADE_CLASS =
   "transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"

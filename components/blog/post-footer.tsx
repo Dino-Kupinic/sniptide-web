@@ -1,8 +1,7 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
+
 import { type PostMeta, postPath } from "@/lib/blog"
 
-// The end of a post: the posts on either side of it. The way into the product is the
-// wide call to action below the post (BlogShell).
 export function PostFooter({ newer, older }: { newer?: PostMeta; older?: PostMeta }) {
   return (
     <footer className="mt-16 flex flex-col gap-10">

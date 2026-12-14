@@ -1,5 +1,6 @@
 import { ArrowUpRightIcon } from "lucide-react"
 import Image from "next/image"
+
 import grid from "@/assets/landing/footer-grid.png"
 import { LogoMark, Wordmark } from "@/components/brand"
 import { ConsentSettingsButton } from "@/components/consent-banner"
@@ -9,7 +10,6 @@ import { legalLinks } from "@/lib/legal"
 import { linkAttributes, menuItems, navMenus, sectionHref } from "@/lib/nav"
 import { heroTitle, repoUrl, xUrl } from "@/lib/site"
 
-// The header's menus as columns, with each menu's featured link last, then the profiles.
 const columns = [
   ...navMenus.map((menu) => ({ label: menu.label, items: menuItems(menu) })),
   {
@@ -21,7 +21,6 @@ const columns = [
   },
 ]
 
-// Moonlit in dark mode; light mode inverts the grid and sets the logo in blue and black.
 const markStops: [number, string][] = [
   [0, "#E4E3FF"],
   [0.5, "#8F8CFF"],
@@ -34,17 +33,12 @@ const wordmarkStops: [number, string][] = [
   [1, "#8F8CFF"],
 ]
 
-// sectionBase prefixes the landing page's section links on other pages, as in the header.
 export function SiteFooter({ sectionBase = "" }: { sectionBase?: string }) {
   return (
     <footer
       data-cta-location="footer"
       className="@container relative overflow-clip bg-white text-black dark:bg-[#08080b] dark:text-[#d4d4dc]"
     >
-      {/* Dithered glow grid, cropped so its lower rows meet the tagline. From md up it stays at its
-          1440px size, centered under the content, and past 1440px its sides fade into the footer
-          so the grid ends softly instead of stretching. In dark mode it lightens onto the footer
-          so its black edges vanish. */}
       <Image
         src={grid}
         alt=""
@@ -54,9 +48,6 @@ export function SiteFooter({ sectionBase = "" }: { sectionBase?: string }) {
       />
       <div className="pointer-events-none absolute bottom-[-40px] left-[-100px] hidden h-60 w-147.5 bg-[radial-gradient(ellipse_50%_50%_at_50%_50%,rgb(42_38_236/0.35),transparent)] md:bottom-[-60px] md:left-[calc(50%-600px)] md:h-80 md:w-300 dark:block" />
 
-      {/* The text, links and wordmark share the header's 1440px frame, so they stay centered on
-          wide screens while the grid above runs edge to edge. The top padding starts them below
-          the grid's last lit row. */}
       <div className="relative mx-auto flex max-w-[1440px] flex-col px-5 pt-76 md:px-6 md:pt-136">
         <div className="grid gap-x-6 gap-y-12 md:grid-cols-6">
           <div className="flex flex-col items-start gap-5 md:col-span-2 md:pr-6 xl:pr-12">

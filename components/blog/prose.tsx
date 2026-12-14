@@ -7,11 +7,8 @@ import {
   TriangleAlert,
 } from "lucide-react"
 import type { HTMLAttributes, ReactNode } from "react"
-import { ZoomImage, type ZoomImageProps } from "@/components/blog/zoom-image"
 
-// Prose components for blog posts, ported from the docs (apps/docs/components/prose.tsx in the app
-// repo) so a post reads like a docs page. They render on the server, use the theme tokens, and keep
-// their text in the page so the Markdown twin and feed readers still read well.
+import { ZoomImage, type ZoomImageProps } from "@/components/blog/zoom-image"
 
 type CalloutType = "info" | "note" | "tip" | "warn" | "warning"
 
@@ -32,9 +29,6 @@ export type CalloutProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> & {
   title?: ReactNode
 }
 
-// A constraint, warning or shortcut beside the main flow: a hairline panel one fill step above the
-// page, with a 16px icon whose shape names the kind. The text stays in the foreground colour so a
-// warning reads at full contrast, and red stays reserved for destructive actions.
 export function Callout({ type = "info", title, className, children, ...props }: CalloutProps) {
   const kind = calloutKind(type)
   const { icon: Icon, className: iconClass } = calloutIcons[kind]
@@ -63,9 +57,6 @@ export function Callout({ type = "info", title, className, children, ...props }:
 
 export type ParamsProps = HTMLAttributes<HTMLDListElement>
 
-// Reference entries for a function's or command's inputs. Each entry is one row: the name and type
-// in mono, a Required mark or the default, then the description in full sentences below. A list
-// keeps long descriptions readable where a four-column table would squeeze them into fragments.
 export function Params({ className, ...props }: ParamsProps) {
   return (
     <dl
@@ -110,9 +101,6 @@ export function Param({ name, type, default: fallback, required, children }: Par
 
 export type FilesProps = HTMLAttributes<HTMLDivElement> & { label?: string }
 
-// A folder layout, such as what an install writes to disk. Rows are mono names with a 16px icon,
-// nested folders indent on a hairline, and a row can carry one line on what the file is for. The
-// tree is a nested list, so screen readers announce its depth and count.
 export function Files({ label, className, children, ...props }: FilesProps) {
   return (
     <div
@@ -161,9 +149,6 @@ export function File({ name, children }: EntryProps) {
   )
 }
 
-// Numbered steps on a hairline rail: each <Step> starts with a heading, and its number sits in a
-// mono square level with that heading. The numbers come from a CSS counter, so they stay in order
-// when steps are added or moved.
 export function Steps({ className, ...props }: HTMLAttributes<HTMLOListElement>) {
   return (
     <ol
@@ -194,9 +179,6 @@ export function Step({ className, children, ...props }: HTMLAttributes<HTMLLIEle
 export type FigureProps = HTMLAttributes<HTMLElement> &
   Partial<ZoomImageProps> & { caption: ReactNode }
 
-// A picture with a caption that says what the reader should notice. Given a src (and a darkSrc for
-// dark mode), it shows a picture that opens full screen with zoom; otherwise it frames its
-// children. The caption sits centered below in the secondary text colour at 13px.
 export function Figure({
   caption,
   src,

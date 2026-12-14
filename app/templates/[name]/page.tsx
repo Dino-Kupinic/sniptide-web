@@ -1,6 +1,7 @@
 import { ArrowRightIcon, ChevronRightIcon, FileTextIcon, SquarePenIcon } from "lucide-react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+
 import { BlogShell } from "@/components/blog/blog-shell"
 import { primaryButton, secondaryButton } from "@/components/blog/buttons"
 import { blogMdxComponents } from "@/components/blog/mdx"
@@ -30,13 +31,12 @@ import {
   templateMarkdownPath,
   templatePath,
   templateRawPath,
-  templateStructuredData,
   templatesPath,
+  templateStructuredData,
 } from "@/lib/templates"
 
 type Props = { params: Promise<{ name: string }> }
 
-// Rendered once when the site builds, which is when the template files are read from the checkout.
 export const dynamic = "force-static"
 export const dynamicParams = false
 
@@ -98,14 +98,12 @@ export default async function Page({ params }: Props) {
       <FunnelTracking />
       <script
         type="application/ld+json"
-        // Built from the template's frontmatter and escaped by serializeJsonLd.
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD must be raw script text.
+
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(templateStructuredData(template, files)),
         }}
       />
-      {/* The page keeps a 44rem column for the files and the explanation, with the contents list in
-          a rail on wide screens, like a blog post. */}
+
       <article
         data-cta-location="template"
         className="mx-auto grid w-full max-w-[1440px] px-5 pt-8 pb-12 md:px-10 md:pt-14 md:pb-16 lg:px-30 xl:grid-cols-[minmax(0,1fr)_44rem_minmax(0,1fr)] xl:gap-x-16"

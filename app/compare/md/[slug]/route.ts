@@ -1,8 +1,6 @@
 import { comparePage, comparePagePath, comparePages, renderCompareMarkdown } from "@/lib/compare"
 import { siteUrl } from "@/lib/site"
 
-// A comparison page as Markdown at /compare/<slug>.md (rewritten here in next.config.ts), like a
-// blog post's twin, for agents and readers that prefer plain text.
 export const dynamic = "force-static"
 export const dynamicParams = false
 

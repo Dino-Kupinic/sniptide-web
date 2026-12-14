@@ -2,6 +2,7 @@
 
 import { ChevronRightIcon } from "lucide-react"
 import { type ReactNode, useEffect, useRef, useState } from "react"
+
 import {
   type ChangelogEntry,
   formatReleaseDate,
@@ -9,15 +10,12 @@ import {
   releasesRepo,
 } from "@/lib/changelog"
 
-// An entry with its body already rendered on the server.
 export type RenderedEntry = ChangelogEntry & { content: ReactNode }
 
 export type RenderedUnit =
   | { type: "entry"; entry: RenderedEntry }
   | { type: "maintenance"; entries: [RenderedEntry, ...RenderedEntry[]] }
 
-// How many rows the list shows at first and adds each time the reader reaches its end. A run of
-// maintenance releases counts as one row.
 const pageSize = 20
 
 const kindLabels = { feature: "Feature", fix: "Fix", internal: "Maintenance" } as const
@@ -164,8 +162,6 @@ export function ChangelogList({ units }: { units: RenderedUnit[] }) {
   const shown = units.slice(0, count)
   const hasMore = units.length > shown.length
 
-  // A link to an older release (#v0.12.0) reveals the page that holds it and opens its group,
-  // then scrolls to it once it is in the document.
   useEffect(() => {
     function reveal() {
       const id = decodeURIComponent(window.location.hash.slice(1))
@@ -189,9 +185,6 @@ export function ChangelogList({ units }: { units: RenderedUnit[] }) {
     setTarget(null)
   }, [target])
 
-  // An observer only reports changes, so it is rebuilt after each page: a sentinel that is still in
-  // view after a page loads triggers the next one.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: shown.length rebuilds it after each page.
   useEffect(() => {
     const node = sentinel.current
     if (!hasMore || !node) return
@@ -237,7 +230,6 @@ export function ChangelogList({ units }: { units: RenderedUnit[] }) {
         })}
       </ol>
       {hasMore && (
-        // Scrolling near it loads the next page; it is a button so keyboards can do the same.
         <button
           ref={sentinel}
           type="button"

@@ -1,12 +1,11 @@
 import { StarIcon } from "lucide-react"
+
 import { documentation } from "@/lib/agent-docs"
 import { links } from "@/lib/links"
 
 const outline =
   "raised-button flex h-11 items-center justify-center gap-2 border border-[#e8e8e8] bg-white [--button-depth:#d0d0d0] px-3 text-sm leading-5 font-medium whitespace-nowrap hover:border-[#1b1919] sm:px-4.5 sm:text-[15px] dark:border-[#262626] dark:bg-[#121216] dark:[--button-depth:#2a2a33] dark:hover:border-[#f5f5f5]"
 
-// The closing section offers both ways in, the hosted app and your own server, and sits on the
-// footer's surface so the footer grid rises straight out of it.
 export function Cta({ stars }: { stars: number | null }) {
   const formattedStars =
     stars === null

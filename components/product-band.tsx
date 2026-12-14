@@ -1,5 +1,6 @@
 import { ChevronRightIcon } from "lucide-react"
 import Image from "next/image"
+
 import demoPreviewDark from "@/assets/landing/demo-preview-dark.webp"
 import demoPreviewLight from "@/assets/landing/demo-preview-light.webp"
 import { links } from "@/lib/links"
@@ -19,9 +20,7 @@ export function ProductBand() {
         <ChevronRightIcon className="size-2.5" strokeWidth={3} />
       </a>
 
-      {/* On phones the app runs off the right edge, like a window that doesn't fit the screen. */}
       <div className="relative h-85 w-full self-start overflow-clip rounded-t-lg border-t border-l border-[#e8e8e8] bg-white dark:border-[#0a0a0a] dark:bg-[#0a0a0a] md:aspect-[1360/640] md:h-auto md:w-full md:max-w-340 md:self-center md:border-r">
-        {/* The app follows the color scheme, so each scheme shows its own screenshot of the demo. */}
         <Image
           src={demoPreviewLight}
           alt={alt}
@@ -35,11 +34,10 @@ export function ProductBand() {
           className="hidden h-auto w-200 max-w-none md:w-full dark:block"
         />
 
-        {/* Dimmed so the button reads as the way in. */}
         <div className="absolute inset-0 flex items-center justify-center bg-[#0a0a0a]/45">
           <a
             href={links.demo}
-            // /demo signs the visitor in with a cookie, which crawlers don't keep.
+
             rel="nofollow"
             className="raised-button flex h-12 items-center gap-2.5 bg-white [--button-depth:#b6b4ff] [--button-focus:white] px-5.5 text-base leading-5 font-semibold text-[#2a26ec]"
           >

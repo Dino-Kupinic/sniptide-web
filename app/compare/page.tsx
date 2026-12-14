@@ -1,4 +1,5 @@
 import { ArrowRightIcon } from "lucide-react"
+
 import { BlogShell } from "@/components/blog/blog-shell"
 import { MarkPair } from "@/components/compare/product-mark"
 import { benchmarksPath } from "@/lib/benchmarks"
@@ -19,7 +20,6 @@ export const metadata = pageMetadata({
   description: compareDescription,
 })
 
-// The list of "Sniptide vs X" pages, each with its one-line answer.
 export default function Page() {
   return (
     <BlogShell cta>

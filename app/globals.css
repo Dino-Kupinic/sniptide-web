@@ -351,9 +351,9 @@ p {
     linear-gradient(to right, var(--background) 30%, transparent) left / 2.5rem 100% no-repeat local,
     linear-gradient(to left, var(--background) 30%, transparent) right / 2.5rem 100% no-repeat local,
     linear-gradient(to right, color-mix(in oklab, var(--foreground) 10%, transparent), transparent)
-    left / 0.75rem 100% no-repeat scroll,
+      left / 0.75rem 100% no-repeat scroll,
     linear-gradient(to left, color-mix(in oklab, var(--foreground) 10%, transparent), transparent)
-    right / 0.75rem 100% no-repeat scroll;
+      right / 0.75rem 100% no-repeat scroll;
 }
 
 .blog-prose table {
@@ -660,7 +660,6 @@ p {
   letter-spacing: -0.02em;
 }
 
-/* biome-ignore lint/style/noDescendingSpecificity: the comparison's group-row rule targets other elements. */
 .blog-prose .blog-feature-grid.blog-feature-grid > p > strong {
   font-weight: 500;
   color: var(--foreground);

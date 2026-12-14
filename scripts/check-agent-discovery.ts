@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+
 import { documentation, mcpEndpoint } from "../lib/agent-docs"
 import { siteUrl } from "../lib/site"
 

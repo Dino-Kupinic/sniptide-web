@@ -7,7 +7,7 @@ import { type KeyboardEvent, type PointerEvent, useRef, useState, type WheelEven
 
 export type ZoomImageProps = {
   src: string
-  // The same picture for dark mode, when the post has one.
+
   darkSrc?: string
   alt: string
   width?: number
@@ -22,14 +22,11 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value))
 }
 
-// A picture in a post that opens full screen when clicked. In the viewer, a click or a tap zooms to
-// 2x at that point and back, the wheel and a pinch zoom between 1x and 4x, dragging pans, and the
-// toolbar and the + - 0 keys do the same. Escape or the close button returns to the post.
 export function ZoomImage({ src, darkSrc, alt, width, height, className }: ZoomImageProps) {
   const [open, setOpen] = useState(false)
   const [scale, setScale] = useState(1)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
-  // Pans and pinches follow the finger directly; only clicks and buttons animate.
+
   const [dragging, setDragging] = useState(false)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
   const gesture = useRef({ moved: false, pinch: 0, startScale: 1 })
@@ -45,7 +42,6 @@ export function ZoomImage({ src, darkSrc, alt, width, height, className }: ZoomI
     if (value === 1) setOffset({ x: 0, y: 0 })
   }
 
-  // Zooms so that the point under the cursor stays where it is.
   function zoomAt(next: number, clientX: number, clientY: number, target: HTMLElement) {
     const value = clamp(next, minScale, maxScale)
     const rect = target.getBoundingClientRect()
@@ -120,7 +116,6 @@ export function ZoomImage({ src, darkSrc, alt, width, height, className }: ZoomI
 
   const picture = (sizes: string) => (
     <>
-      {/* biome-ignore lint/performance/noImgElement: post pictures are static files served as they are, and the viewer sizes them by CSS. */}
       <img
         src={src}
         alt={alt}
@@ -130,7 +125,6 @@ export function ZoomImage({ src, darkSrc, alt, width, height, className }: ZoomI
         className={cn(sizes, darkSrc && "dark:hidden")}
       />
       {darkSrc && (
-        // biome-ignore lint/performance/noImgElement: as above.
         <img
           src={darkSrc}
           alt={alt}

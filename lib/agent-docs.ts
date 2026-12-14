@@ -18,7 +18,7 @@ export const documentation = {
 } as const
 
 export const mcpEndpoint = `${appBase}/api/mcp`
-// How the product MCP server authenticates, for the server card and the discovery manifest.
+
 const mcpAuthentication = {
   type: "oauth2",
   protectedResourceMetadata: `${appBase}/.well-known/oauth-protected-resource/api/mcp`,
@@ -44,7 +44,7 @@ export const mcpServerCard = {
       headers: [
         {
           name: "Authorization",
-          // OAuth clients get their token from the flow the 401 points to and set this themselves.
+
           isRequired: false,
           value: "Bearer {token}",
           variables: {
@@ -357,7 +357,7 @@ export const agentDocuments = [
 export function markdownPath(path: string) {
   return path === "/" ? "/index.md" : path === "/docs/auth" ? "/auth.md" : `${path}.md`
 }
-// /auth.md starts with its heading, because auth.md readers expect the document to open with one.
+
 export function renderMarkdown(doc: AgentDocument, { frontmatter = true } = {}) {
   return [
     ...(frontmatter

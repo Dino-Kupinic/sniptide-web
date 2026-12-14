@@ -1,11 +1,8 @@
 import Image from "next/image"
+
 import { LogoMark } from "@/components/brand"
 import { GitHubMark } from "@/components/github-mark"
 
-// Each product's mark on a 56px tile, for the "Sniptide vs X" pairs on /compare. GitHub and
-// Pastebin publish one-color marks, so they take the text color. PrivateBin and MicroBin keep their
-// own colors, and Opengist's black mark inverts in dark mode. A product without a published mark
-// gets its initial. public/compare/README.md lists where each mark comes from.
 const tile =
   "flex size-14 shrink-0 items-center justify-center rounded-lg border bg-card md:size-16"
 
@@ -30,7 +27,6 @@ function PrivateBinMark({ className }: { className?: string }) {
   )
 }
 
-// Marks served from public/compare as files.
 const fileMarks: Record<string, { src: string; className?: string }> = {
   opengist: { src: "/compare/opengist.svg", className: "dark:invert" },
   microbin: { src: "/compare/microbin.png", className: "rounded-md" },
@@ -89,8 +85,6 @@ function ProductMark({ id, name }: { id: string; name?: string }) {
   )
 }
 
-// Sniptide's mark, "vs" and the other product's mark, with the pair named for assistive
-// technology.
 export function MarkPair({ competitor, name }: { competitor: string; name: string }) {
   return (
     <span className="flex items-center gap-3" role="img" aria-label={`Sniptide vs ${name}`}>

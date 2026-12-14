@@ -1,9 +1,6 @@
 import { cn } from "@sniptide/ui/lib/utils"
 import Image, { type StaticImageData } from "next/image"
 
-// A crop of the real app. With both shots the frame follows the color scheme; with one it shows
-// that shot in both, for sections whose own background stays the same. A wide screen passes
-// `crop` so phones show its left part at a readable size instead of shrinking all of it.
 export function Screenshot({
   light,
   dark,

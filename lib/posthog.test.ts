@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test"
+
 import { GET as countryRoute } from "@/app/%5Fsite/country/route"
+
 import { deploymentEnvironment, isProductionHost, visitorCountry, withCountry } from "./posthog"
 
 describe("deployment environment", () => {

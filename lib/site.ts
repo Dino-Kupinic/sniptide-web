@@ -1,4 +1,3 @@
-// Facts about Sniptide that llms.txt and the JSON-LD both state.
 export const siteUrl = "https://sniptide.com"
 export const appBase = "https://app.sniptide.com"
 export const repoUrl = "https://github.com/Dino-Kupinic/sniptide"
@@ -6,8 +5,6 @@ export const xUrl = "https://x.com/sniptide"
 
 export const siteName = "Sniptide"
 
-// The hero's headline and the line under it. The browser tab, search results and link previews for
-// the home page say the same thing, so they read them from here.
 export const heroTitle = "The pastebin for your agents."
 export const heroSummary =
   "Let your coding agents search, read and save snippets. Open source and self-hostable."
@@ -37,10 +34,9 @@ export const features = [
 ]
 
 export const logoUrl = `${siteUrl}/web-app-manifest-512x512.png`
-// The 1200 by 630 card from app/opengraph-image.tsx, the same one link previews show.
+
 export const ogImageUrl = `${siteUrl}/opengraph-image`
 
-// Every page that belongs in sitemap.xml, as a path on siteUrl. Add a page here when it ships.
 export const sitemapPaths = [
   "/",
   "/about",

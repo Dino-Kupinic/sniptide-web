@@ -1,21 +1,20 @@
 import { Badge } from "@sniptide/ui/components/badge"
 import Image from "next/image"
+
 import {
   categories,
   featuredPost,
   formatPostDate,
-  type PostMeta,
   postAuthor,
   postImage,
+  type PostMeta,
   postPath,
 } from "@/lib/blog"
 
 export type ListPost = PostMeta & { minutes: number }
 
-// How many cards the grid shows at first and adds each time the reader scrolls to its end.
 export const pageSize = 9
 
-// The whole card is the link's hit target: the title's ::after covers its positioned parent.
 const coverLink =
   "outline-none after:absolute after:inset-0 after:z-10 focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-link"
 
@@ -31,8 +30,6 @@ function CategoryDate({ post }: { post: ListPost }) {
   )
 }
 
-// A picture with an optional dark version. The generated Open Graph card is served by a route, so
-// it skips the image optimizer.
 function Picture({
   src,
   darkSrc,
@@ -72,9 +69,6 @@ function Picture({
   )
 }
 
-// The one big post at the top of the index. The text sits on the left, and the cover (or the share
-// picture) fills the right side from the top edge to the bottom. On phones the picture follows the
-// text.
 export function FeaturedPost({ post }: { post: ListPost }) {
   const author = postAuthor(post)
   return (
@@ -108,8 +102,7 @@ export function FeaturedPost({ post }: { post: ListPost }) {
             <span>{post.minutes} min read</span>
           </p>
         </div>
-        {/* The frame runs the full height of the panel on wide screens and keeps the picture's shape
-            on phones. A cover is centered, and the share picture is a finished card. */}
+
         <div className="relative aspect-[16/10] min-w-0 overflow-hidden border-t bg-background lg:aspect-auto lg:min-h-[26rem] lg:border-t-0 lg:border-l">
           <Picture
             src={post.cover ?? postImage(post)}
@@ -124,8 +117,6 @@ export function FeaturedPost({ post }: { post: ListPost }) {
   )
 }
 
-// Every other post: its cover illustration (or the share picture when it has none), the category and
-// date, the title and its description.
 function PostCard({ post }: { post: ListPost }) {
   return (
     <li className="group relative flex min-w-0 flex-col gap-4">
@@ -165,8 +156,6 @@ export function PostGrid({ posts }: { posts: ListPost[] }) {
   )
 }
 
-// The index as the server renders it before the filters hydrate: the featured post and the first
-// page of cards.
 export function IndexFallback({ posts }: { posts: ListPost[] }) {
   const featured = featuredPost(posts)
   const rest = posts.filter((post) => post !== featured).slice(0, pageSize)

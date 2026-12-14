@@ -1,10 +1,6 @@
 import { ComparisonCell } from "@/components/blog/comparison"
 import type { CompareGroup, Product } from "@/lib/compare"
 
-// A comparison page's table, drawn from content/compare/competitors.json with the blog's
-// comparison styles (.blog-comparison in app/globals.css): group rows, markers for yes and no, and
-// Sniptide's column tinted because Sniptide publishes the page. Each cell carries its source in a
-// tooltip, and the page lists every source below the table.
 export function CompareTable({
   products,
   groups,

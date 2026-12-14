@@ -1,18 +1,12 @@
 import { z } from "zod"
+
 import data from "@/content/compare/competitors.json"
+
 import { benchmarksPath, compareBenchmark } from "./benchmarks"
 import { siteUrl } from "./site"
 
-// The facts behind the comparison pages at /compare. They live in one public file,
-// content/compare/competitors.json, which the site also serves at /compare/competitors.json, so
-// every cell on a page traces back to a source URL and the day someone last checked it.
-// docs/compare.md explains how to update a fact.
-
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
 
-// A cell value uses the same notation as the blog's Comparison component: "✓" for yes, "–" for no
-// or not documented, "?" when the docs don't say, a leading "~" for partial support, and any other
-// text as a short note.
 const factSchema = z.object({ value: z.string().min(1), source: z.string(), verified: isoDate })
 
 const productSchema = z.object({
@@ -43,14 +37,12 @@ export function product(id: string): Product {
   return found
 }
 
-// One comparison page. The copy states who each tool fits and when to pick the other one, and it
-// only makes claims the data file backs, so a changed fact means checking this copy too.
 export type ComparePage = {
   slug: string
   competitor: string
   title: string
   description: string
-  // The answer in one or two sentences, under the heading.
+
   summary: string
   forThem: string
   forSniptide: string
@@ -267,8 +259,6 @@ function cell(item: Product, featureId: string): CompareCell {
   return { ...fact, sourceTitle: source.title, sourceUrl: source.url }
 }
 
-// The table for a set of products, in the data file's feature order. A row where every product
-// says no tells the reader nothing about the choice, so it is left out.
 export function compareGroups(products: Product[]): CompareGroup[] {
   const groups: CompareGroup[] = []
   for (const feature of competitorData.features) {
@@ -284,8 +274,6 @@ export function compareGroups(products: Product[]): CompareGroup[] {
   return groups
 }
 
-// The sources a table cites, per product, each with the most recent day one of its facts was
-// checked.
 function compareSources(products: Product[], groups: CompareGroup[]) {
   return products.map((item, column) => {
     const byUrl = new Map<string, { title: string; url: string; verified: string }>()
@@ -305,7 +293,6 @@ function compareSources(products: Product[], groups: CompareGroup[]) {
   })
 }
 
-// The oldest check behind a table, which is what the caption promises.
 function verifiedDates(groups: CompareGroup[]) {
   const dates = groups
     .flatMap((group) => group.rows.flatMap((row) => row.cells.map((item) => item.verified)))
@@ -320,7 +307,7 @@ function oldestVerified(groups: CompareGroup[]) {
 
 function newestVerified(groups: CompareGroup[]) {
   const dates = verifiedDates(groups)
-  return dates[dates.length - 1] ?? dates[0]
+  return dates.at(-1) ?? dates[0]
 }
 
 export function formatVerified(date: string) {
@@ -344,7 +331,6 @@ export function comparison(page: ComparePage) {
   }
 }
 
-// Plain text for a cell, for the Markdown twin and screen readers.
 export function cellText(value: string) {
   if (value === "✓") return "Yes"
   if (value === "–") return "No"
@@ -353,8 +339,6 @@ export function cellText(value: string) {
   return value
 }
 
-// The benchmark section of a comparison page's Markdown twin, or nothing for a tool the benchmark
-// doesn't cover.
 function speedSection(page: ComparePage) {
   const speed = compareBenchmark(page.competitor)
   if (!speed) return ""
@@ -428,7 +412,6 @@ ${sourceLines.join("\n")}
 `
 }
 
-// WebPage and breadcrumb structured data for a comparison page.
 export function compareStructuredData(page: ComparePage) {
   const { newest } = comparison(page)
   const url = `${siteUrl}${comparePagePath(page.slug)}`
@@ -459,8 +442,6 @@ export function compareStructuredData(page: ComparePage) {
 export const compareDescription =
   "How Sniptide compares to Gist, Pastebin, PrivateBin, Opengist, MicroBin, Hastebin and Pastes.io, with a source for every fact and when each tool fits better."
 
-// How many rows of the comparison tables a product fully supports: every fact that is a yes or a
-// note such as "Up to 10", leaving out no, not documented and partial support.
 export function featureCount(id: string) {
   return Object.values(product(id).facts).filter(
     (fact) => fact.value !== "–" && fact.value !== "?" && !fact.value.startsWith("~"),

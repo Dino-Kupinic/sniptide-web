@@ -1,4 +1,3 @@
-// The marketing site's raised buttons at the slim 32px size, shared by the blog's calls to action.
 const raised =
   "raised-button inline-flex h-[30px] items-center gap-1.5 whitespace-nowrap border px-3 text-sm leading-5 font-medium"
 

@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test"
+
 import { registerPublicTools } from "./webmcp"
 
 type Tool = {
@@ -9,7 +10,10 @@ type Tool = {
   execute: (input?: Record<string, unknown>) => Promise<string>
 }
 
-const tick = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
+const tick = () =>
+  new Promise<void>((resolve) => {
+    setTimeout(resolve, 0)
+  })
 
 const expectedToolNames = [
   "search_templates",

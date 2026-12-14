@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js"
 import { z } from "zod"
+
 import { agentDocuments, markdownPath, renderMarkdown } from "@/lib/agent-docs"
 import { searchDocuments } from "@/lib/public-doc-search"
 
@@ -10,7 +11,7 @@ const inputs = {
   search_docs: { query: z.string().min(1).max(500) },
   read_doc: { path: z.string().min(1).max(100) },
 }
-// The guides only describe Sniptide. Nothing here reads account data or changes anything.
+
 const annotations = { readOnlyHint: true, destructiveHint: false, openWorldHint: false }
 
 const instructions =
@@ -23,8 +24,6 @@ function rpcError(id: unknown, code: number, message: string, data?: unknown, st
   )
 }
 
-// The SDK answers an unknown tool or bad arguments with a tool result, which agents can mistake
-// for a normal answer. Those calls get a JSON-RPC Invalid params error (-32602) instead.
 function checkToolCall(message: unknown): Response | null {
   if (!message || typeof message !== "object") return null
   const { id, method, params } = message as { id?: unknown; method?: unknown; params?: unknown }

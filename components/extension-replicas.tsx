@@ -9,11 +9,6 @@ import {
   SearchIcon,
 } from "lucide-react"
 
-// Drawings of Sniptide inside each tool, built from the extensions' real labels and commands so
-// they read like the tool without copying its look. They are decorative: the card around each one
-// names the tool and says what the extension does, so every replica is hidden from assistive
-// technology.
-
 const window =
   "absolute overflow-hidden rounded-lg border border-[#e8e8e8] bg-white text-[#1b1919] shadow-[0_1px_2px_rgb(0_0_0/0.06),0_8px_24px_-6px_rgb(0_0_0/0.14)] dark:border-[#2f2c2c] dark:bg-[#121111] dark:text-[#f4f4f4] dark:shadow-[0_1px_2px_rgb(0_0_0/0.4),0_8px_24px_-6px_rgb(0_0_0/0.6)]"
 const muted = "text-[#6b6b6b] dark:text-[#a3a3a3]"
@@ -33,7 +28,6 @@ function Dots() {
   )
 }
 
-// The editor with the Snippets view open and Insert Snippet in the command palette.
 export function VSCodeReplica() {
   const recent: [string, typeof GlobeIcon][] = [
     ["Confirm dialog", LinkIcon],
@@ -97,7 +91,6 @@ export function VSCodeReplica() {
   )
 }
 
-// A docs page with a code block selected, and the toast the extension shows after saving it.
 export function ChromeReplica() {
   return (
     <div
@@ -144,7 +137,6 @@ export function ChromeReplica() {
   )
 }
 
-// The launcher running Search Pastes, with the code of the highlighted paste beside the list.
 export function RaycastReplica() {
   const rows = ["Confirm dialog", "Toaster", "Retry with backoff", "Keyset pagination"]
   return (
@@ -191,7 +183,6 @@ export function RaycastReplica() {
   )
 }
 
-// The plugin install in a terminal, with the five skills it adds.
 export function PluginReplica() {
   const skills = [
     "setup-sniptide",

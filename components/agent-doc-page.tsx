@@ -1,4 +1,5 @@
 import Link from "next/link"
+
 import { LogoMark, Wordmark } from "@/components/brand"
 import { type AgentDocument, documentation } from "@/lib/agent-docs"
 

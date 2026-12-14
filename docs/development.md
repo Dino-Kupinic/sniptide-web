@@ -24,7 +24,7 @@ bun update @sniptide/ui
 ## Checks
 
 ```bash
-bunx biome ci .
+bun run lint:ci
 bun run check:unused
 bun run typecheck
 bun run test

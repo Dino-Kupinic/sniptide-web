@@ -1,6 +1,5 @@
 import { cn } from "@sniptide/ui/lib/utils"
 
-// The two-tone heading of the feature sections: the claim in ink, the reason in the accent colour.
 export function SectionHeading({
   claim,
   reason,

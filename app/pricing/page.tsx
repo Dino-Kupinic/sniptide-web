@@ -1,5 +1,6 @@
 import { BanIcon, ChartColumnIcon, CheckIcon, CookieIcon } from "lucide-react"
 import type { ReactNode } from "react"
+
 import { BlogShell } from "@/components/blog/blog-shell"
 import { primaryButton, secondaryButton } from "@/components/blog/buttons"
 import { LogoMark } from "@/components/brand"
@@ -61,7 +62,6 @@ const questions: { question: string; answer: ReactNode }[] = [
   },
 ]
 
-// Germany's flag, drawn rather than an emoji, which some systems show as the letters "DE".
 function GermanFlag() {
   return (
     <svg aria-hidden="true" viewBox="0 0 5 3" className="h-3 w-5 shrink-0 rounded-[2px] border">
@@ -72,8 +72,6 @@ function GermanFlag() {
   )
 }
 
-// Facts a visitor weighs before signing up, each backed by the privacy policy or the repository.
-// The analytics line shows only while the site's PostHog host is in the EU.
 const trust: { icon: ReactNode; label: string; href?: string }[] = [
   { icon: <GermanFlag />, label: `Servers in ${hosting.country}` },
   ...(analyticsInEu
@@ -84,7 +82,6 @@ const trust: { icon: ReactNode; label: string; href?: string }[] = [
   { icon: <GitHubMark className="size-4" />, label: "Open source", href: links.github },
 ]
 
-// The hosted app: the sign-in screen's Game of Life behind the logo and the address it lives at.
 function CloudVisual() {
   return (
     <div className="relative h-44 overflow-hidden border-b bg-sidebar">
@@ -106,7 +103,6 @@ function CloudVisual() {
   )
 }
 
-// Your own server: the one command that installs it, as the vision page and the docs give it.
 function SelfHostVisual() {
   return (
     <div className="flex h-44 flex-col justify-center gap-1 border-b bg-[#0c0b0b] px-5 font-mono text-xs leading-5 text-[#f4f4f4]">

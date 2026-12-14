@@ -4,18 +4,18 @@ import { type BenchmarkTable, benchmarkCell } from "@/lib/benchmarks"
 type Props = {
   table: BenchmarkTable
   row: string
-  // The measure with its unit, such as "Share page drawn (ms)". It titles the chart.
+  
   title: string
-  // What the reader should notice, in one sentence.
+  
   caption: string
 }
 
-// One measure as horizontal bars, one per tool, best first, on a shared zero-based scale. Bars
-// use the link blue (Tide Blue, or Tide Light in dark mode) and Sniptide's bar the pink highlight,
-// the one emphasized mark DESIGN.md allows a chart. Every bar carries its value as text, so the
-// chart doesn't rely on color, and the full figures are in the table next to it. A tool without a
-// figure, such as one that refused the runner, shows the report's reason instead of a bar. The
-// chart sits flat on the page, as the blog's style guide asks of charts.
+
+
+
+
+
+
 export function BenchmarkChart({ table, row, title, caption }: Props) {
   const higherIsBetter = /per second/i.test(title)
   const bars = table.tools.map((tool) => {

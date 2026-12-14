@@ -1,11 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
+
 import { siteUrl } from "@/lib/site"
 
-// IndexNow tells Bing, Yandex, Naver, Seznam and Yep that a URL changed, so they recrawl it
-// without waiting for the next sitemap fetch. Google doesn't take part. The key isn't a secret:
-// search engines verify it by fetching public/<key>.txt, which holds the same value. The file is
-// the only copy of the key, so secret scanners don't flag a key-shaped string in the source.
 export function indexNowKey(publicDir = "public") {
   const files = readdirSync(publicDir).filter((name) => /^[a-f0-9]{32}\.txt$/.test(name))
   const [file] = files
@@ -23,19 +20,16 @@ export function indexNowKeyLocation(key = indexNowKey()) {
 
 export const indexNowEndpoint = "https://api.indexnow.org/indexnow"
 
-// IndexNow accepts at most 10,000 URLs in one request.
 const maxUrls = 10_000
 
 export type SitemapEntry = { url: string; lastModified?: string }
 
 export type Changes = {
-  // Entries the deploy adds or re-dates. The live sitemap must list each with this date.
   updated: SitemapEntry[]
-  // URLs the deploy drops. The live sitemap must no longer list them.
+
   removed: string[]
 }
 
-// Sitemap dates compare by day, since the sitemap states some as dates and others as timestamps.
 function day(value: string | Date | undefined) {
   if (!value) return undefined
   return (value instanceof Date ? value.toISOString() : value).slice(0, 10)
@@ -55,9 +49,6 @@ export function parseSitemap(xml: string): SitemapEntry[] {
   })
 }
 
-// What the checkout changes compared with the live site. An entry dated today or yesterday (UTC)
-// counts as updated even when the live sitemap already lists it, so a run that starts after the
-// deploy finished still submits the new post.
 export function findChanges(local: SitemapEntry[], live: SitemapEntry[], now: Date): Changes {
   const liveDates = new Map(live.map((entry) => [entry.url, entry.lastModified]))
   const localUrls = new Set(local.map((entry) => entry.url))
@@ -73,7 +64,6 @@ export function findChanges(local: SitemapEntry[], live: SitemapEntry[], now: Da
   }
 }
 
-// True once the live sitemap reflects every change, which means the deploy is serving them.
 export function isLive(changes: Changes, live: SitemapEntry[]) {
   const liveDates = new Map(live.map((entry) => [entry.url, entry.lastModified]))
   return (

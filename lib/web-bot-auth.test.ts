@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test"
+
 import { GET } from "@/app/.well-known/http-message-signatures-directory/route"
-import { type PublicEd25519Jwk, parseWebBotAuthKeys } from "./web-bot-auth"
+
+import { parseWebBotAuthKeys, type PublicEd25519Jwk } from "./web-bot-auth"
 
 const sampleKey: PublicEd25519Jwk = {
   kty: "OKP",

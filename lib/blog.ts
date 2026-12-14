@@ -1,8 +1,8 @@
 import { z } from "zod"
+
 import { type Author, authorKeys, authors } from "@/lib/authors"
 import { siteName, siteUrl } from "@/lib/site"
 
-// The categories the index filters by. Every post has exactly one; tags stay finer-grained.
 export const categories = {
   product: "Product",
   engineering: "Engineering",
@@ -15,27 +15,24 @@ export type Category = keyof typeof categories
 
 const categoryKeys = Object.keys(categories) as [Category, ...Category[]]
 
-// Frontmatter of a post in content/blog. The file name (without .mdx) is the slug.
 export const postSchema = z.object({
   title: z.string().min(1).max(70),
-  // One sentence. It is the search snippet, the feed summary and the line on the index.
+
   description: z.string().min(50).max(160),
   date: z.iso.date(),
   updated: z.iso.date().optional(),
   author: z.enum(authorKeys),
   category: z.enum(categoryKeys),
   tags: z.array(z.string().regex(/^[a-z0-9-]+$/)).default([]),
-  // A replacement for the generated Open Graph card, as a path under public/.
+
   image: z.string().startsWith("/").optional(),
-  // The post's main picture, as a path under public/, with an optional dark version. It sits at
-  // the top of the post and of the index. Use a real screen from the product. Every post needs one
-  // (lib/blog.test.ts checks), and coverAlt describes it for screen readers.
+
   cover: z.string().startsWith("/").optional(),
   coverDark: z.string().startsWith("/").optional(),
   coverAlt: z.string().optional(),
-  // Pins the post to the top of the index in place of the newest one.
+
   featured: z.boolean().default(false),
-  // Drafts render in development and are left out of production builds, the sitemap and the feed.
+
   draft: z.boolean().default(false),
 })
 
@@ -48,7 +45,6 @@ export const feedPath = "/blog/rss.xml"
 export const atomPath = "/blog/atom.xml"
 export const jsonFeedPath = "/blog/feed.json"
 
-// The feeds the index offers, in the order its subscribe menu lists them.
 export const feeds = [
   { label: "RSS", path: feedPath, type: "application/rss+xml" },
   { label: "Atom", path: atomPath, type: "application/atom+xml" },
@@ -67,12 +63,10 @@ export function postAuthor(post: Pick<PostMeta, "author">): Author {
   return authors[post.author]
 }
 
-// A post's slug from its file path in the collection (welcome.mdx is "welcome").
 export function slugFromPath(path: string) {
   return path.replace(/^.*\//, "").replace(/\.mdx?$/, "")
 }
 
-// Newest first; posts from the same day keep a stable order by slug.
 function sortPosts<T extends PostMeta>(posts: T[]): T[] {
   return [...posts].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 }
@@ -84,18 +78,14 @@ export function publishedPosts<T extends PostMeta>(
   return sortPosts(includeDrafts ? posts : posts.filter((post) => !post.draft))
 }
 
-// The post's share picture: its own image, or the generated Open Graph card (1200 by 630).
 export function postImage(post: Pick<PostMeta, "slug" | "image">) {
   return post.image ?? `${postPath(post.slug)}/opengraph-image`
 }
 
-// The post at the top of the index: the newest featured post, or the newest post when none is
-// featured. Expects posts sorted newest first.
 export function featuredPost<T extends PostMeta>(posts: T[]): T | undefined {
   return posts.find((post) => post.featured) ?? posts[0]
 }
 
-// Minutes at 230 words a minute, rounded up, from the post's Markdown.
 export function readingMinutes(markdown: string) {
   const words = markdown
     .replace(/```[\s\S]*?```/g, " ")
@@ -104,7 +94,6 @@ export function readingMinutes(markdown: string) {
   return Math.max(1, Math.ceil(words / 230))
 }
 
-// Dates are calendar days with no time zone, so they format in UTC to keep the day.
 export function formatPostDate(date: string) {
   return new Intl.DateTimeFormat("en-US", {
     year: "numeric",
@@ -123,8 +112,6 @@ function escapeXml(value: string) {
     .replace(/'/g, "&apos;")
 }
 
-// RSS 2.0 with the latest 20 posts. Each item carries the summary; the full post is one click away
-// and its Markdown is linked for readers that prefer it.
 export function renderFeed(posts: PostMeta[]) {
   const latest = sortPosts(posts).slice(0, 20)
   const updated = latest[0] ? new Date(`${latest[0].updated ?? latest[0].date}T00:00:00Z`) : null
@@ -167,7 +154,6 @@ function feedUpdated(posts: PostMeta[]) {
   return new Date(`${latest ? (latest.updated ?? latest.date) : "2026-11-06"}T00:00:00Z`)
 }
 
-// Atom 1.0 with the same 20 posts as the RSS feed.
 export function renderAtomFeed(posts: PostMeta[]) {
   const latest = sortPosts(posts).slice(0, 20)
   const entries = latest
@@ -201,7 +187,6 @@ ${entries}
 `
 }
 
-// JSON Feed 1.1 (jsonfeed.org) with the same 20 posts.
 export function renderJsonFeed(posts: PostMeta[]) {
   const latest = sortPosts(posts).slice(0, 20)
   return {
@@ -225,7 +210,6 @@ export function renderJsonFeed(posts: PostMeta[]) {
   }
 }
 
-// BlogPosting JSON-LD for a post page, tied to the organization graph on the home page.
 export function postStructuredData(post: PostMeta) {
   const url = `${siteUrl}${postPath(post.slug)}`
   const author = postAuthor(post)
@@ -249,8 +233,6 @@ export function postStructuredData(post: PostMeta) {
   }
 }
 
-// A post's MDX source without its {/* … */} comments: the writing brief and notes to the editor
-// stay in the file but out of the Markdown twin, the search text and the reading time.
 export function stripMdxComments(text: string) {
   return text.replace(/\{\/\*[\s\S]*?\*\/\}\n*/g, "").replace(/\n{3,}/g, "\n\n")
 }

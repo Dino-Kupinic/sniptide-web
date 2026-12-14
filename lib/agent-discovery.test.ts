@@ -1,10 +1,11 @@
 import { expect, test } from "bun:test"
-import { GET as getCard } from "@/app/.well-known/mcp/server-card.json/route"
+
 import { GET as getManifest } from "@/app/.well-known/mcp.json/route"
+import { GET as getCard } from "@/app/.well-known/mcp/server-card.json/route"
 import { GET as getAuth } from "@/app/auth.md/route"
+import { GET as getDocsMarkdown } from "@/app/docs.md/route"
 import { GET as getAuthMarkdown } from "@/app/docs/auth.md/route"
 import { GET as getMcpMarkdown } from "@/app/docs/mcp.md/route"
-import { GET as getDocsMarkdown } from "@/app/docs.md/route"
 import robots from "@/app/robots"
 import sitemap from "@/app/sitemap"
 import { documentation } from "@/lib/agent-docs"

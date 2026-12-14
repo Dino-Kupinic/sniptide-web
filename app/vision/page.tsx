@@ -8,8 +8,6 @@ export const metadata = pageMetadata({
     "Why Sniptide exists, why pastebins stopped getting better, and where the open-source pastebin for coding agents is going.",
 })
 
-// The founder's statement of why Sniptide exists, written in the first person and signed at the
-// end. The claims about installation and integrations match the app repository's README.
 export default function Page() {
   return (
     <LegalPage title="Vision" updated={false}>

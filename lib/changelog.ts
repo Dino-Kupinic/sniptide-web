@@ -1,8 +1,6 @@
 export const changelogPath = "/changelog"
 export const releasesRepo = "Dino-Kupinic/sniptide"
 
-// What a release means for someone using Sniptide. Internal releases (CI, tests, refactors and
-// other maintenance) stay listed but collapse into short rows.
 export type ReleaseKind = "feature" | "fix" | "internal"
 
 export type ChangelogEntry = {
@@ -12,12 +10,12 @@ export type ChangelogEntry = {
   url: string
   kind: ReleaseKind
   title: string
-  // Markdown below the title. Empty when the title says everything.
+
   body: string
   pulls: number[]
-  // True when the release-notes workflow wrote the post; false for the commit-list fallback.
+
   written: boolean
-  // Set by featured="true" on the notes marker. Only featured releases take the announcement bar.
+
   featured: boolean
 }
 
@@ -31,8 +29,6 @@ export type GithubRelease = {
   prerelease: boolean
 }
 
-// The release-notes workflow in the app repo wraps its post in these markers and keeps the
-// semantic-release list below them, so the site can tell the post from the commit list.
 const notesBlock =
   /<!--\s*sniptide-notes:start((?:\s+[a-z]+="?[a-z-]+"?)*)\s*-->([\s\S]*?)<!--\s*sniptide-notes:end\s*-->/
 
@@ -47,8 +43,6 @@ function capitalize(text: string) {
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
-// A semantic-release item reduced to its subject: no scope, Linear ID, PR or commit links. The
-// generator turns "@handle" into a link to a GitHub user, which is undone here.
 export function cleanSubject(line: string) {
   return line
     .replace(/^\s*[*-]\s+/, "")
@@ -80,7 +74,6 @@ function isKind(value: string | undefined): value is ReleaseKind {
   return value === "feature" || value === "fix" || value === "internal"
 }
 
-// A post from the release-notes workflow: the first heading is the title, the rest the body.
 function parseWritten(attributes: string, content: string) {
   const kindAttribute = parseAttributes(attributes).kind
   const lines = content.trim().split("\n")
@@ -91,7 +84,7 @@ function parseWritten(attributes: string, content: string) {
     lines.splice(headingIndex, 1)
   }
   let body = lines.join("\n").trim()
-  // An internal note is often one sentence with no heading; that sentence becomes the title.
+
   if (!title) {
     const [first = "", ...rest] = body.split(/\n\s*\n/)
     title = first.replace(/\s+/g, " ").trim()
@@ -100,16 +93,12 @@ function parseWritten(attributes: string, content: string) {
   return { kind: isKind(kindAttribute) ? kindAttribute : "feature", title, body }
 }
 
-// Releases featured from this repo, for a launch whose pull request shipped without the `featured`
-// label. Editing the marker on the GitHub release does the same without a deploy.
 const featuredReleases = new Set(["0.82.0"])
 
 function isFeatured(attributes: string) {
   return parseAttributes(attributes).featured === "true"
 }
 
-// The semantic-release list, for releases the workflow has not rewritten: the most user-facing
-// section names the kind, its first item the title, and any other user-facing items the body.
 function parseCommitList(body: string) {
   const items: { kind: ReleaseKind; subject: string }[] = []
   let kind: ReleaseKind = "internal"
@@ -153,7 +142,6 @@ export function parseRelease(release: GithubRelease): ChangelogEntry {
   }
 }
 
-// Published releases only, newest first.
 export function toEntries(releases: GithubRelease[]) {
   return releases
     .filter((release) => !release.draft && !release.prerelease && release.published_at)
@@ -161,7 +149,6 @@ export function toEntries(releases: GithubRelease[]) {
     .sort((a, b) => b.date.localeCompare(a.date))
 }
 
-// Consecutive internal releases share one collapsed row so maintenance does not bury the features.
 export type ChangelogUnit =
   | { type: "entry"; entry: ChangelogEntry }
   | { type: "maintenance"; entries: [ChangelogEntry, ...ChangelogEntry[]] }
@@ -190,20 +177,12 @@ export function formatReleaseDate(date: string) {
   }).format(new Date(date))
 }
 
-// `action` is the call to action at the end of the bar. `version` keys the dismissal, so it must
-// differ between announcements.
 export type Announcement = { version: string; title: string; href: string; action: string }
 
-// Where the bar remembers the release a reader closed.
 export const announcementStorageKey = "sniptide-announcement-dismissed"
 
-// How long a feature release stays in the bar above the header.
 const announcementDays = 14
 
-// The newest featured release from the last two weeks, or nothing. A release is featured only when
-// its notes marker says so (the app repo's release-notes workflow sets it from a `featured` PR
-// label) or featuredReleases lists it, so the bar speaks up for launches and stays quiet for
-// routine releases.
 export function pickAnnouncement(entries: ChangelogEntry[], now = Date.now()): Announcement | null {
   const cutoff = now - announcementDays * 24 * 60 * 60 * 1000
   const entry = entries.find((item) => item.kind === "feature" && item.featured)
@@ -216,9 +195,6 @@ export function pickAnnouncement(entries: ChangelogEntry[], now = Date.now()): A
   }
 }
 
-// Announcements for launches that ship in this repo and never get a release in the app repo, such
-// as new templates. One takes the bar from `from` until `until` and outranks a featured release
-// while it runs. Closing it hides it on that reader's device until the next announcement.
 const siteAnnouncements = [
   {
     version: "templates-2026-12",

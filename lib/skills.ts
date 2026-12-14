@@ -1,10 +1,9 @@
 import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
+
 import { siteUrl } from "@/lib/site"
 
-// https://agentskills.io discovery index, schema v0.2.0. Each digest hashes the raw bytes of the
-// SKILL.md served from public/skills, so a client can check it fetched the file this index lists.
 const agentSkillsSchema = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
 
 export const agentSkills = [

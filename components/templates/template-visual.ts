@@ -1,11 +1,9 @@
 import { tools } from "@/components/works-with"
 import type { TemplateOgVisual } from "@/lib/og"
-import { type TemplateLogo, type TemplateMeta, templateIconPath } from "@/lib/templates"
+import { templateIconPath, type TemplateLogo, type TemplateMeta } from "@/lib/templates"
 
 type Artwork = { src: string; ratio: number }
 
-// Most logos reuse the artwork of the "Works with" row, so each mark has one source in
-// public/logos. A tool that isn't in that row names its file and aspect ratio here instead.
 const logoArtwork: Record<TemplateLogo, (typeof tools)[number]["alt"] | Artwork> = {
   claude: "Claude Code",
   cursor: "Cursor",
@@ -21,8 +19,6 @@ export function templateLogoArtwork(logo: TemplateLogo): Artwork | undefined {
   return tools.find((tool) => tool.alt === artwork)
 }
 
-// The visual a template's share card shows. lib/templates.test.ts checks that every template has
-// a logo or an icon with a mark.
 export function templateOgVisual(
   template: Pick<TemplateMeta, "logo" | "icon" | "mark" | "title">,
 ): TemplateOgVisual | null {

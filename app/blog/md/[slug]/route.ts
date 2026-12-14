@@ -2,8 +2,6 @@ import { formatPostDate, postAuthor, postPath, stripMdxComments } from "@/lib/bl
 import { getPost, getPosts } from "@/lib/blog-source"
 import { siteUrl } from "@/lib/site"
 
-// A post as Markdown at /blog/<slug>.md (rewritten here in next.config.ts), like the .md twins of
-// the other pages, for agents and readers that prefer plain text.
 export const dynamic = "force-static"
 export const dynamicParams = false
 

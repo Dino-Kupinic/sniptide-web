@@ -10,7 +10,6 @@ export function generateStaticParams() {
   return getTemplates().map((template) => ({ name: template.name }))
 }
 
-// The template's title beside a glimpse of its main file under its logo or icon, rendered once per template at build time.
 export default async function Image({ params }: { params: Promise<{ name: string }> }) {
   const template = getTemplate((await params).name)
   const visual = template && templateOgVisual(template)

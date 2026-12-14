@@ -33,7 +33,6 @@ const logos = [
   },
 ]
 
-// The brand colors from DESIGN.md in the app repo.
 const colors = [
   { name: "Tide Blue", hex: "#2A26EC", use: "The logo mark, buttons and links" },
   { name: "Pink", hex: "#F6A9D3", use: "The second brand color, used sparingly" },
@@ -56,7 +55,6 @@ export default function Page() {
             <div
               className={`flex h-32 items-center justify-center rounded-lg px-8 ${logo.surface}`}
             >
-              {/* biome-ignore lint/performance/noImgElement: a plain SVG file shown as it downloads */}
               <img
                 src={logo.file}
                 alt={logo.name}

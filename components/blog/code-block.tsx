@@ -4,11 +4,6 @@ import { cn } from "@sniptide/ui/lib/utils"
 import { CheckIcon, CopyIcon } from "lucide-react"
 import { type ComponentProps, type ReactNode, useRef, useState } from "react"
 
-// A code block from a fenced block in a post: a hairline panel on the card surface, an optional
-// file name in a 36px mono title row (```ts title="sniptide.config.ts"), and a copy button. Shiki
-// colours the tokens with the --syntax-* variables, so light and dark switch with the page.
-// Fumadocs adds a language icon as an `icon` attribute, which this block doesn't show. `actions`
-// adds links before the copy button in the title row, such as a template file's raw link.
 export function CodeBlock({
   title,
   actions,

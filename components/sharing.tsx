@@ -30,27 +30,19 @@ import {
   UserPlusIcon,
 } from "lucide-react"
 import { type KeyboardEvent, useId, useRef, useState } from "react"
+
 import { LogoMark } from "@/components/brand"
 import { LifeField } from "@/components/life-field"
 import { SectionHeading } from "@/components/section-heading"
 import { docsPages, links } from "@/lib/links"
 
-// The pink section keeps its pink in both themes, and a window on top of it carries the content
-// in the page's own colors, so every line of text sits on white or on the dark canvas. The pink
-// behind it runs a sparse Game of Life that the pointer can sow.
-
-// Muted text leans pink so it keeps AA contrast on the glass window over the pink.
 const muted = "text-[#5c4653] dark:text-[#cbbfc5]"
 const line = "border-[#2b0a1f]/10 dark:border-white/10"
 const blueText = "text-[#2a26ec] dark:text-[#f6a9d3]"
 
-// ---------- Infographics. Each repeats what its tab's cards say, so screen readers skip it. ----------
-
 const wireGray = "text-[#b8b8b8] dark:text-[#4a4747]"
 const wireBlue = "text-[#2a26ec] dark:text-[#f6a9d3]"
 
-// Curved connectors drawn in a stretchable box: each path runs from a point on one edge to a point
-// on the other, in percent. The blue ones carry a slow dash that flows from start to end.
 function Wires({
   paths,
   className,
@@ -93,7 +85,6 @@ function CodeLines({ widths }: { widths: string[] }) {
     <span className="flex flex-col gap-1.5">
       {widths.map((width, i) => (
         <span
-          // biome-ignore lint/suspicious/noArrayIndexKey: the lines are static decoration.
           key={i}
           className={cn(
             "block h-1.5 rounded-sm",
@@ -196,7 +187,6 @@ function ProtectGraphic() {
   const stops = ["1h", "1d", "1w", "1m", "never"]
   return (
     <div className="flex flex-col gap-9">
-      {/* The lifecycle: blue up to the first view, dashed to the end, where the paste is gone. */}
       <div className="relative grid grid-cols-4">
         <span className="absolute top-5.5 left-[12.5%] h-px w-[50%] bg-[#2a26ec] dark:bg-[#f6a9d3]" />
         <span className="absolute top-5.5 left-[62.5%] w-[25%] border-t border-dashed border-[#b0b0b0] dark:border-[#4a4747]" />
@@ -227,7 +217,7 @@ function ProtectGraphic() {
           <span className="font-medium">Expires after</span>
           <span className={cn("font-medium", blueText)}>1 week</span>
         </span>
-        {/* Each stop is the centre of one of five equal cells, so dots, thumb and labels line up. */}
+
         <div className="relative grid h-6 grid-cols-5 items-center rounded-md bg-[#ececec] dark:bg-[#242222]">
           <span className="absolute inset-y-0 left-0 w-1/2 rounded-l-md bg-[#2a26ec]" />
           {stops.map((stop, i) => (
@@ -308,7 +298,7 @@ function TrackGraphic() {
             <span className={cn("text-sm leading-5", muted)}>unique</span>
           </span>
         </span>
-        {/* Gridlines at 0, 50 and 100 sit behind bars that share one scale. */}
+
         <div className="relative h-36">
           {[0, 50, 100].map((value) => (
             <span
@@ -349,7 +339,6 @@ function TrackGraphic() {
         </span>
       </div>
 
-      {/* Revisions: a short history with the size of each change, newest first. */}
       <ol
         className={cn("relative flex flex-col rounded-lg border bg-white dark:bg-[#121111]", line)}
       >
@@ -388,7 +377,7 @@ function ConnectGraphic() {
     { icon: BracesIcon, label: "TypeScript" },
     { icon: BracesIcon, label: "Python" },
   ]
-  // Rows sit at the centre of equal slices of the column, so the wires can aim at them in percent.
+
   const at = (i: number, n: number) => ((2 * i + 1) / (2 * n)) * 100
   const chip = cn(
     "flex h-9 items-center gap-2 rounded-lg border bg-white px-2 font-mono text-xs whitespace-nowrap sm:px-2.5 dark:bg-[#121111]",
@@ -453,8 +442,6 @@ function ConnectGraphic() {
     </div>
   )
 }
-
-// ---------- Tabs ----------
 
 type Feature = { icon: LucideIcon; title: string; text: string }
 
@@ -583,9 +570,7 @@ const tabs: {
 export function Sharing() {
   const id = useId()
   const [active, setActive] = useState(0)
-  // The tour moves on every five seconds until someone picks a tab, and it waits while the
-  // pointer or focus is inside the window. Under reduced motion the countdown never runs, so it
-  // never advances on its own.
+
   const [stopped, setStopped] = useState(false)
   const [held, setHeld] = useState(false)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
@@ -625,7 +610,6 @@ export function Sharing() {
         reasonClassName="text-[#a04577]"
       />
 
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: these handlers only hold the tour while the pointer or focus is inside; the tabs are the controls. */}
       <div
         className="relative overflow-hidden rounded-lg border border-white/70 max-md:-mx-5 max-md:rounded-none max-md:border-x-0 bg-linear-to-b from-white/75 to-white/60 text-[#1b1919] shadow-[inset_0_1px_0_rgb(255_255_255/0.8),0_2px_4px_rgb(43_10_31/0.06),0_24px_48px_-12px_rgb(43_10_31/0.22)] backdrop-blur-[3px] dark:border-white/15 dark:from-[#121111]/96 dark:to-[#121111]/94 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_24px_48px_-12px_rgb(43_10_31/0.4)] dark:text-[#f5f5f5]"
         onPointerEnter={() => setHeld(true)}
@@ -666,7 +650,6 @@ export function Sharing() {
                       : cn(muted, "hover:bg-white/40 dark:hover:bg-white/5"),
                   )}
                 >
-                  {/* The countdown to the next tab: a faint wash that fills the selected tab. */}
                   {selected && !stopped && (
                     <span
                       key={active}
@@ -705,8 +688,6 @@ export function Sharing() {
           </button>
         </div>
 
-        {/* Every panel sits in the same grid cell, so the window keeps the height of the tallest
-            one and the page below never jumps when the tab changes. */}
         <div className="grid">
           {tabs.map((tab, i) => (
             <div
@@ -726,8 +707,7 @@ export function Sharing() {
                   </h3>
                   <p className={cn("text-base leading-6.5", muted)}>{tab.summary}</p>
                 </div>
-                {/* One panel split into four cells with hairlines between them. On desktops it grows to the
-                    height of the drawing beside it. */}
+
                 <ul
                   className={cn(
                     "grid overflow-hidden rounded-lg border sm:grid-cols-2 lg:grow lg:grid-rows-2",

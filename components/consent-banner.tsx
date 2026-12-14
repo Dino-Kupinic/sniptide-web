@@ -4,6 +4,7 @@ import { Dialog } from "@base-ui/react/dialog"
 import { Switch } from "@sniptide/ui/components/switch"
 import { cn } from "@sniptide/ui/lib/utils"
 import { useCallback, useEffect, useId, useRef, useState } from "react"
+
 import { isAnalyticsExcluded } from "@/lib/analytics-preference"
 import {
   type Consent,
@@ -19,8 +20,6 @@ import {
 import { posthogKey } from "@/lib/posthog"
 import { track } from "@/lib/tracking"
 
-// The site's raised buttons (app/globals.css): Deny, settings and Save match Sign in, and Accept all
-// matches Get started. Colors are the landing page's own.
 const surface =
   "border border-[#e8e8e8] bg-white text-[#1b1919] dark:border-[#262626] dark:bg-[#0c0b0b] dark:text-[#f5f5f5]"
 const muted = "text-[#6b6b6b] dark:text-[#9a9a9a]"
@@ -51,9 +50,6 @@ const categories: { id: ConsentCategory | "essential"; label: string }[] = [
   { id: "replay", label: "Session replay" },
 ]
 
-// Asks once per six months which kinds of cookies analytics may use (lib/tracking.ts). The banner
-// offers Deny and Consent settings as secondary buttons and Accept all as the primary one. Consent settings opens a switch per category.
-// Neither blocks the page. Without a PostHog key there is nothing to ask about, so both stay hidden.
 export function ConsentBanner() {
   const [banner, setBanner] = useState(false)
   const [settings, setSettings] = useState(false)
@@ -87,7 +83,7 @@ export function ConsentBanner() {
   function toggle(category: ConsentCategory, on: boolean) {
     setDraft((current) => {
       if (category === "analytics") return normalizeConsent({ ...current, analytics: on })
-      // Turning replay on turns analytics on, since replay needs it.
+
       return { analytics: current.analytics || on, replay: on }
     })
   }
@@ -231,7 +227,6 @@ function CategoryRow({
   )
 }
 
-// Opens the cookie settings, for the footer and the privacy policy.
 export function ConsentSettingsButton({
   className,
   children = "Cookies",

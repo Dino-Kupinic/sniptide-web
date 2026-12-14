@@ -14,9 +14,6 @@ export const metadata = pageMetadata({
   description: "Every Sniptide release, newest first, with what changed for you in each one.",
 })
 
-// Rendered per request from the hourly release cache in lib/changelog-source.ts, so a new release
-// shows up without a deploy. A prerendered page would keep a failed GitHub fetch (for example during
-// the Docker build) for a full revalidation period; here the next request simply tries again.
 export const dynamic = "force-dynamic"
 
 const releasesUrl = `${links.github}/releases`
