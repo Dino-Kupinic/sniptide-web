@@ -8,7 +8,6 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime"
 
 const safeHref = /^(https?:|mailto:|#|\/)/i
 
-// The release title is the entry's h2, so headings inside a release start one level lower.
 const components = {
   h1: (props: ComponentProps<"h3">) => <h3 {...props} />,
   h2: (props: ComponentProps<"h3">) => <h3 {...props} />,
@@ -18,9 +17,6 @@ const components = {
   ),
 }
 
-// Renders a release body on the server. Release notes are GitHub-flavoured Markdown written by the
-// release-notes workflow or by hand on GitHub. Raw HTML in them is dropped rather than rendered,
-// and links keep only web, mail and in-page targets.
 export function ReleaseMarkdown({ markdown }: { markdown: string }) {
   const tree = toHast(
     fromMarkdown(markdown, { extensions: [gfm()], mdastExtensions: [gfmFromMarkdown()] }),

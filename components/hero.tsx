@@ -9,9 +9,6 @@ export function Hero() {
       data-cta-location="hero"
       className="relative flex h-160 flex-col justify-end overflow-clip bg-white p-3 md:block md:h-200 md:p-0 dark:bg-[#0a0a0a]"
     >
-      {/* Pixel horizon: a day seascape in light mode, a pink dusk in dark mode. Phones get a crop
-          of the desktop scene around the sun rather than a squeezed one. Until the canvas draws, its
-          first frame shows as a still, from `scripts/generate-hero-still.ts`. */}
       <PixelCanvas
         kind="horizon"
         className="absolute bottom-0 left-[calc((100%-1178px)*0.8)] h-180 w-[1178px] bg-[url(/landing/hero-day-phone.png)] bg-size-[100%_100%] [image-rendering:pixelated] md:top-[-80px] md:bottom-auto md:left-0 md:h-[calc(100%+80px)] md:w-full md:bg-[url(/landing/hero-day-desktop.png)] dark:bg-[url(/landing/hero-night-phone.png)] md:dark:bg-[url(/landing/hero-night-desktop.png)]"

@@ -3,7 +3,6 @@ import type { MetadataRoute } from "next"
 import { documentation } from "@/lib/agent-docs"
 import { siteUrl } from "@/lib/site"
 
-// Public pastes remain crawlable. Cloudflare’s email protection endpoint is edge infrastructure.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {

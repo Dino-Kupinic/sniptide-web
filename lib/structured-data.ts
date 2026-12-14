@@ -17,11 +17,9 @@ const websiteId = `${siteUrl}/#website`
 const softwareId = `${siteUrl}/#software`
 const screenshotId = `${siteUrl}/#screenshot`
 
-// The product band's screenshot of the demo dashboard, which the page and the JSON-LD both describe.
 export const screenshotCaption =
   "The Sniptide demo dashboard with connected coding agents, agent activity, and recent pastes."
 
-// Profiles and listings for Sniptide. Personal profiles of the operator stay out.
 const npmOrg = "https://www.npmjs.com/org/sniptide"
 const organizationProfiles = [
   "https://www.linkedin.com/company/sniptide",
@@ -111,7 +109,7 @@ export const structuredData = {
       sameAs: [repoUrl, mcpRegistry, ...packages, ...mcpDirectories],
       publisher: { "@id": organizationId },
     },
-    // The home page itself, which presents the software.
+
     {
       "@type": "WebPage",
       "@id": `${siteUrl}/#webpage`,
@@ -128,7 +126,7 @@ export const structuredData = {
         height: 630,
       },
     },
-    // The self-host section shows the source on GitHub and the Docker image it builds.
+
     {
       "@type": "SoftwareSourceCode",
       "@id": `${siteUrl}/#source`,
@@ -143,7 +141,6 @@ export const structuredData = {
   ],
 }
 
-// The home page's graph with the screenshot, whose URL the bundler fingerprints at build time.
 export function homeGraph(screenshotSrc: string) {
   return [
     ...structuredData["@graph"],
@@ -159,8 +156,6 @@ export function homeGraph(screenshotSrc: string) {
   ]
 }
 
-// Structured data for subpages (such as AboutPage, ContactPage, TechArticle), linked to the site's
-// main WebSite and Organization entities.
 export function subpageGraph({
   type,
   path,
@@ -192,7 +187,6 @@ export function subpageGraph({
   ]
 }
 
-// FAQPage structured data for pages with visible Q&A (such as /pricing).
 export function faqPageGraph(
   path: string,
   name: string,
@@ -219,13 +213,10 @@ export function faqPageGraph(
   ]
 }
 
-// One document per node, each with its own @context and @type at the top, because some readers
-// look only at a script's top-level @type and never walk an @graph.
 export function jsonLdDocuments(graph: object[]) {
   return graph.map((node) => ({ "@context": "https://schema.org", ...node }))
 }
 
-// JSON.stringify doesn't escape "<", so "</script>" in a value would end the tag early.
 export function serializeJsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c")
 }

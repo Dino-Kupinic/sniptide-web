@@ -6,7 +6,7 @@ export function JsonLd({ graph }: { graph?: object[] } = {}) {
     <script
       key={index}
       type="application/ld+json"
-      // Static data from lib/structured-data.ts, escaped by serializeJsonLd.
+
       dangerouslySetInnerHTML={{ __html: serializeJsonLd(document) }}
     />
   ))

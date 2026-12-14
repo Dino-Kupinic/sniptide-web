@@ -4,7 +4,6 @@ import { agentSkills } from "@/lib/skills"
 
 export const dynamic = "force-static"
 
-// The focused index for /skills, linked from the root llms.txt like /docs/llms.txt.
 export function GET() {
   const text = [
     "# Sniptide agent skills",

@@ -3,8 +3,6 @@ import { siteUrl } from "@/lib/site"
 import { getTemplate, getTemplates, readTemplateFiles } from "@/lib/template-source"
 import { renderTemplateMarkdown, templatePath } from "@/lib/templates"
 
-// A template as Markdown at /templates/<name>.md (rewritten here in next.config.ts), like a blog
-// post's twin, for agents and readers that prefer plain text.
 export const dynamic = "force-static"
 export const dynamicParams = false
 

@@ -85,7 +85,7 @@ export default async function Page({ params }: Props) {
   const minutes = readingMinutes(stripMdxComments(await post.entry.getText("processed")))
   const Body = post.entry.body
   const { newer, older } = adjacentPosts(post.slug)
-  // The contents list needs at least two sections to be worth showing.
+
   const actions = {
     title: post.title,
     url: `${siteUrl}${postPath(post.slug)}`,
@@ -99,14 +99,12 @@ export default async function Page({ params }: Props) {
       <FunnelTracking />
       <script
         type="application/ld+json"
-        // Built from the post's frontmatter and escaped by serializeJsonLd.
+
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(postStructuredData(post)) }}
       />
       <div className="relative isolate">
-        {/* The index's Game of Life, fainter, behind the top of the post. */}
         <LifeBackground className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] w-full opacity-[0.05] [mask-image:linear-gradient(to_bottom,black_0%,black_25%,transparent_90%)] dark:opacity-[0.09]" />
-        {/* On wide screens the text keeps its 35rem column in the middle. The left rail holds the way
-            back, the author and the actions, the right rail the contents, and both stay in view. */}
+
         <article
           data-cta-location="blog-post"
           className="mx-auto grid w-full max-w-[1440px] px-5 pt-8 pb-12 md:px-10 md:pt-14 md:pb-16 lg:px-30 xl:grid-cols-[minmax(0,1fr)_35rem_minmax(0,1fr)] xl:gap-x-16"
@@ -123,8 +121,6 @@ export default async function Page({ params }: Props) {
               </a>
               {post.draft && <span className="text-highlight">Draft</span>}
               <span className="ml-auto text-right">
-                {/* A post that changed after it was published shows the newer date, which is also its
-                    dateModified in the JSON-LD. */}
                 {post.updated && post.updated !== post.date ? (
                   <span className="whitespace-nowrap">
                     Updated <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>

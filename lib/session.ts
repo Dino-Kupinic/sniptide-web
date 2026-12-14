@@ -2,8 +2,6 @@ import { app } from "./links"
 
 const SESSION_COOKIES = new Set(["better-auth.session_token", "__Secure-better-auth.session_token"])
 
-// Cookie presence is only a hint: expired or revoked sessions must stay on marketing.
-// Ask the app on the root page; /home never reads cookies or depends on the app.
 export async function hasAppSession(cookies: { name: string; value: string }[]): Promise<boolean> {
   const cookie = cookies
     .filter(({ name, value }) => SESSION_COOKIES.has(name) && value)
@@ -33,7 +31,6 @@ export async function hasAppSession(cookies: { name: string; value: string }[]):
       Date.parse(record.session.expiresAt) > Date.now()
     )
   } catch {
-    // Marketing remains available if session validation is unavailable or times out.
     return false
   }
 }

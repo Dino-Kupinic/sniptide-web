@@ -44,8 +44,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
-// A "Sniptide vs X" page: the answer, who each tool is for, the table from the public data file,
-// how fast each tool is from the pastebin benchmark, when to pick each tool, how to move over, and every source with the day it was checked.
 export default async function Page({ params }: Props) {
   const page = comparePage((await params).slug)
   if (!page) notFound()
@@ -57,7 +55,7 @@ export default async function Page({ params }: Props) {
     <BlogShell cta>
       <script
         type="application/ld+json"
-        // Built from lib/compare.ts and escaped by serializeJsonLd.
+
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(compareStructuredData(page)) }}
       />
       <article

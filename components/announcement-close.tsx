@@ -4,15 +4,12 @@ import { XIcon } from "lucide-react"
 
 import { announcementStorageKey } from "@/lib/changelog"
 
-// Remembers the closed release, so the bar stays away until a newer feature replaces it.
 export function AnnouncementClose({ version }: { version: string }) {
   function close() {
     document.documentElement.dataset.dismissedAnnouncement = version
     try {
       localStorage.setItem(announcementStorageKey, version)
-    } catch {
-      // Without storage the bar closes for this page view only.
-    }
+    } catch {}
   }
   return (
     <button

@@ -4,8 +4,6 @@ import { EncryptionDemo } from "@/components/encryption-demo"
 import { SectionHeading } from "@/components/section-heading"
 import { docsPages } from "@/lib/links"
 
-// The facts mirror the encrypted pastes page in the app's docs, so the section never promises more
-// than an encrypted paste does.
 const facts = [
   {
     title: "Encrypted before it is saved",

@@ -28,7 +28,6 @@ export const baseTwitter = {
   site: "@sniptide",
 }
 
-// Home page metadata shared by / and /home so both carry canonical / and og:url.
 export const homeMetadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
@@ -46,8 +45,6 @@ export const homeMetadata: Metadata = {
   },
 }
 
-// Subpage metadata builder. Next.js shallow-merges `openGraph` and `twitter`, so every page sets
-// the shared fields, its canonical og:url, and the default site card images.
 export function pageMetadata({
   path,
   title,

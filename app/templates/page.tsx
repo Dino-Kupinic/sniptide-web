@@ -16,8 +16,6 @@ export const metadata = pageMetadata({
   description: templatesDescription,
 })
 
-// The public directory of templates: a department filter and search above a grid of cards, each
-// with a peek at the template's main file.
 export default async function Page() {
   const templates = getTemplates()
   const cards = await templateCards(templates)
@@ -26,7 +24,7 @@ export default async function Page() {
     <BlogShell cta>
       <script
         type="application/ld+json"
-        // Built from the templates' frontmatter and escaped by serializeJsonLd.
+
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(directoryStructuredData(templates)) }}
       />
       <div className="relative isolate" data-cta-location="template">
@@ -41,7 +39,7 @@ export default async function Page() {
               explains what every section does and opens in the Sniptide editor as a paste you own.
             </p>
           </header>
-          {/* The filters read the URL, so the full grid renders until the page hydrates. */}
+
           <Suspense fallback={<TemplateGrid templates={cards} />}>
             <TemplateIndex templates={cards} />
           </Suspense>

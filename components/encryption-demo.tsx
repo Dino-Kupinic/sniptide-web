@@ -5,9 +5,6 @@ import { useEffect, useRef, useState } from "react"
 
 import { exampleKey } from "@/lib/encryption-example"
 
-// The same paste on both sides of the encryption: what the author reads in the browser and what
-// the server stores. While the figure is on screen the stored side scrambles into fresh ciphertext
-// every few seconds, the way a new nonce changes every save. Under reduced motion it stays still.
 const plain = [
   "# Staging access",
   "",
@@ -16,7 +13,6 @@ const plain = [
   "rotate it after the demo.",
 ]
 
-// The first frame, fixed so the server render and the first client render agree.
 const initialCipher = [
   "q9F2kLx0Vb7mYt4Rw1Pz",
   "Hc8sNd3Ue6Ga5Jo2Xi0K",
@@ -48,14 +44,13 @@ function useCipher() {
     })
     observer.observe(element)
 
-    // Every 3.5 seconds, eight quick frames of noise settle on a new ciphertext.
     const cycle = setInterval(() => {
       if (!visible) return
       let frame = 0
       clearInterval(frames)
       frames = setInterval(() => {
         frame++
-        // The last row keeps the base64 padding, like the end of a real ciphertext.
+
         setLines(
           initialCipher.map((line, i) =>
             i === 4 ? `${randomLine(18)}==` : randomLine(line.length),
@@ -125,7 +120,7 @@ export function EncryptionDemo() {
               ciphertext
             </span>
           </div>
-          {/* The noise means nothing, so assistive technology hears the figure's label instead. */}
+
           <div aria-hidden="true" className={paneBody}>
             {lines.map((line, i) => (
               <span

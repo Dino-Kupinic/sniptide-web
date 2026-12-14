@@ -9,17 +9,12 @@ import { agentSetupPrompt } from "@/lib/agent-setup-prompt"
 import { links } from "@/lib/links"
 import { track } from "@/lib/tracking"
 
-// Every agent starts at sign-up: the account is what the agent connects to.
 const agents: { id: AgentId; label: string }[] = [
   { id: "claude", label: "Claude Code" },
   { id: "openai", label: "Codex" },
   { id: "cursor", label: "Cursor" },
 ]
 
-// The hero's second call to action: the agent marks stacked like avatars, and a menu with one row
-// per agent at the size of the hero buttons. The trigger skips the press so the menu below it does
-// not jump. Below a hairline, the last row copies a prompt that has the reader's own agent connect
-// itself (lib/agent-setup-prompt.ts). It stays open after a copy so the row can confirm it.
 export function AgentSetupMenu() {
   const [copied, setCopied] = useState<"done" | "failed" | null>(null)
 
@@ -59,7 +54,6 @@ export function AgentSetupMenu() {
         />
       </Menu.Trigger>
       <Menu.Portal>
-        {/* The popup renders outside the hero, so it carries the hero's tracking location. */}
         <Menu.Positioner
           data-cta-location="hero"
           sideOffset={8}

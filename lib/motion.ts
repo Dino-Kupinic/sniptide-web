@@ -1,13 +1,8 @@
-// Pixel motion for the landing page, ported from the motion studies in the Paper project
-// (landing-v4/motion/sniptide-motion.html for day, night.html for night). Everything is drawn at
-// low resolution into an ImageData, ordered-dithered into a few brand colours, then scaled up.
-
 type Rgb = readonly [number, number, number]
 
 const TAU = Math.PI * 2
 
 function bayer(n: number): number[] {
-  // Standard Bayer matrix, built recursively from the 2x2 case, normalised to (0, 1).
   function build(size: number): number[][] {
     if (size === 1) return [[0]]
     const half = size / 2
@@ -40,7 +35,6 @@ function hash(a: number, b: number, c: number) {
 
 export type HorizonMode = "day" | "night"
 
-// White, pale lavender, lavender, brand blue, ink. Night swaps the pale step for pink.
 const ramps: Record<HorizonMode, Rgb[]> = {
   day: [
     [255, 255, 255],
@@ -58,8 +52,6 @@ const ramps: Record<HorizonMode, Rgb[]> = {
   ],
 }
 
-// Study 11, pixel horizon: sky, a striped setting sun and sea bands drifting at different speeds.
-// Fills `image` (W×H cells) for time `t` in seconds.
 export function drawHorizon(image: ImageData, t: number, mode: HorizonMode, mobile: boolean) {
   const { data, width: W, height: H } = image
   const night = mode === "night"
@@ -135,7 +127,6 @@ export function drawHorizon(image: ImageData, t: number, mode: HorizonMode, mobi
 }
 
 function noise(x: number, y: number, z: number) {
-  // Smooth value noise on an integer lattice, enough for a slow paper grain.
   const xi = Math.floor(x)
   const yi = Math.floor(y)
   const zi = Math.floor(z)
@@ -164,7 +155,6 @@ function noise(x: number, y: number, z: number) {
 
 const grainInk: Rgb = [246, 169, 211]
 
-// The pink section's paper grain: slow noise, ordered-dithered into pink dots on a clear ground.
 export function drawGrain(image: ImageData, t: number) {
   const { data, width: W, height: H } = image
   for (let y = 0; y < H; y++) {

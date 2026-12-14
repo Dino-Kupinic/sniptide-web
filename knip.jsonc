@@ -4,7 +4,12 @@
   // output, even when no other file imports it.
   "ignoreExportsUsedInFile": { "interface": true, "type": true },
   // Scripts run directly by path (`bun scripts/...`).
-  "entry": ["scripts/generate-hero-still.ts", "scripts/doctor.mjs", "scripts/setup.mjs"],
+  "entry": [
+    "scripts/generate-hero-still.ts",
+    "scripts/doctor.mjs",
+    "scripts/oxlint-no-comments.mjs",
+    "scripts/setup.mjs",
+  ],
   // The exported @sniptide/ui PostCSS config loads this plugin, and the style sheets import Tailwind.
   // The benchmark is its own package with its own dependencies (benchmarks/pastebins/package.json).
   "ignore": ["benchmarks/**"],

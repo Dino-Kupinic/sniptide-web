@@ -12,8 +12,6 @@ import {
 import { SectionHeading } from "@/components/section-heading"
 import { docsPages } from "@/lib/links"
 
-// One card per place Sniptide runs outside the app, each with a drawing of it and a link to its
-// guide.
 const tools: { replica: ComponentType; title: string; text: string; href: string }[] = [
   {
     replica: VSCodeReplica,
@@ -44,8 +42,6 @@ const tools: { replica: ComponentType; title: string; text: string; href: string
 const arrowButton =
   "flex size-10 items-center justify-center rounded-full border border-[#e8e8e8] bg-white text-[#1b1919] transition-colors hover:bg-[#f4f4f4] focus-visible:ring-3 focus-visible:ring-[#2a26ec]/30 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none dark:border-[#2f2c2c] dark:bg-[#121111] dark:text-[#f4f4f4] dark:hover:bg-[#242222] dark:focus-visible:ring-[#8f8cff]/40"
 
-// The track scrolls natively, so touch, trackpad and keyboard scrolling all work, and the buttons
-// move it one card at a time. Each button turns off at its end of the track.
 function useTrack() {
   const ref = useRef<HTMLUListElement>(null)
   const [edges, setEdges] = useState({ start: true, end: false })

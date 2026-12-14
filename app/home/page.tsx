@@ -19,8 +19,6 @@ import { getAnnouncement } from "@/lib/changelog-source"
 import { getGithubStars } from "@/lib/github-stars"
 import { homeMetadata } from "@/lib/metadata"
 
-// The same page as /. The canonical link folds it into / for search engines; adding noindex as
-// well would send them two conflicting signals.
 export const metadata = homeMetadata
 
 export const revalidate = 3600

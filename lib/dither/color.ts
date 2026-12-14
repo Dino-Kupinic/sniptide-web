@@ -20,12 +20,6 @@ const getProbe = () => {
   return probe
 }
 
-/**
- * Resolve a colour to sRGB. CSS variables resolve in the context of `el`
- * (the document root by default), so scoped overrides apply. Any format
- * the browser understands works, including oklch, because the colour is
- * painted into a 1x1 canvas and read back.
- */
 const resolveColor = (value: DitherColor, el?: Element | null): Rgba => {
   const host = el ?? document.documentElement
   const span = document.createElement("span")
@@ -46,7 +40,6 @@ const resolveColor = (value: DitherColor, el?: Element | null): Rgba => {
   return [r / 255, g / 255, b / 255, a / 255]
 }
 
-/** The dither cell size in CSS pixels, read from `--dither-cell` on `el`. */
 export const readDitherCell = (el?: Element | null): number => {
   const host = el ?? document.documentElement
   const value = Number.parseFloat(getComputedStyle(host).getPropertyValue("--dither-cell"))
@@ -56,11 +49,6 @@ export const readDitherCell = (el?: Element | null): number => {
 const themeListeners = new Set<() => void>()
 let themeObserver: MutationObserver | null = null
 
-/**
- * Call `listener` whenever the class or style of `<html>` changes, which is
- * how next-themes and most theme switchers swap palettes. One observer is
- * shared by every subscriber. Returns the unsubscribe function.
- */
 const subscribeToTheme = (listener: () => void): (() => void) => {
   themeListeners.add(listener)
   if (!themeObserver) {
@@ -89,15 +77,6 @@ type ResolvedColors<Names extends readonly DitherColor[]> = {
   readonly [Index in keyof Names]: Rgba
 }
 
-/**
- * Resolve a list of colours (CSS variable names by default) and re-resolve
- * them when the site theme changes. Returns `null` until mounted.
- *
- * ```ts
- * const colors = useDitherColors(ref);
- * if (colors) { const [ink, paper] = colors; }
- * ```
- */
 export function useDitherColors(
   el?: RefObject<Element | null>,
 ): ResolvedColors<typeof DEFAULT_NAMES> | null

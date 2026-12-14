@@ -1,9 +1,6 @@
 import { cn } from "@sniptide/ui/lib/utils"
 import { useId } from "react"
 
-// The Sniptide logo from the brand files (brand/sniptide-lockup.svg in the Paper project): six
-// widening bars and the SNIPTIDE wordmark. Both fill with currentColor unless given a gradient.
-
 export const bars = [
   "2,2.56 22,2.00 22,2.74 2,2.74",
   "2,4.59 22,3.48 22,4.96 2,4.96",
@@ -56,7 +53,6 @@ export function Wordmark({ className, stops }: { className?: string; stops?: Sto
   const id = useId()
   return (
     <svg viewBox="1341 238 4340 683" aria-hidden="true" className={cn("shrink-0", className)}>
-      {/* The path is drawn upside down and flipped back, so the gradient runs bottom to top. */}
       {stops && <Gradient id={id} stops={stops} vertical={[1, 0]} />}
       <g
         transform="translate(0,1080) scale(0.1,-0.1)"

@@ -1,9 +1,5 @@
 import summary from "@/benchmarks/pastebins/results/summary.json"
 
-// The pastebin benchmark's latest results, as benchmarks/pastebins/report.ts writes them. The
-// /benchmarks page, the compare pages and the blog's numbers all come from this one file, and the
-// same run's raw results sit next to it in the repository, so anyone can check a figure.
-
 export const benchmarksPath = "/benchmarks"
 export const benchmarkPostSlug = "pastebin-benchmark"
 export const benchmarksDescription =
@@ -47,7 +43,6 @@ type Summary = {
 
 export const benchmark = summary as Summary
 
-// The day the latest run measured, as YYYY-MM-DD.
 export const benchmarkDate = benchmark.environment.date.slice(0, 10)
 
 export function formatBenchmarkDate(date: string) {
@@ -59,7 +54,6 @@ export function formatBenchmarkDate(date: string) {
   })
 }
 
-// One figure as the report printed it, such as "179" or "refused (403)".
 export function benchmarkCell(table: BenchmarkTable, key: string, toolId: string) {
   const column = table.tools.findIndex((tool) => tool.id === toolId)
   const row = table.rows.find((r) => r.key === key)
@@ -67,7 +61,6 @@ export function benchmarkCell(table: BenchmarkTable, key: string, toolId: string
   return row.cells[column] as string
 }
 
-// A smaller table with chosen rows under new labels, and optionally only some tools' columns.
 export function benchmarkRows(
   table: BenchmarkTable,
   rows: [key: string, label: string][],
@@ -84,7 +77,6 @@ export function benchmarkRows(
   }
 }
 
-// Whether the hosted run measured this service's share page, rather than being refused by it.
 function measuredHosted(toolId: string) {
   return (
     benchmark.hosted.tools.some((tool) => tool.id === toolId) &&
@@ -101,9 +93,6 @@ const hostedRows: [key: string, label: string][] = [
   ["raw-read-median", "Raw read, median (ms)"],
 ]
 
-// Sniptide next to one hosted service on a comparison page, from the hosted run. The self-hosted
-// figures stay on the benchmarks page, where every tool's footprint sits next to its features.
-// Returns null for a service the hosted run didn't measure.
 export function compareBenchmark(competitorId: string) {
   if (!measuredHosted(competitorId)) return null
   const date = formatBenchmarkDate(benchmarkDate)

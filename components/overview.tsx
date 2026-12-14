@@ -6,9 +6,6 @@ import { SectionHeading } from "@/components/section-heading"
 import { type SessionLine, TypedSession } from "@/components/typed-session"
 import { documentation } from "@/lib/agent-docs"
 
-// The capability map: every core feature in one view. The small tiles link down to their
-// sections, and the agents tile links to the MCP guide, since agents have no section of their own.
-// What the large tile shows: an agent finding and reusing a snippet instead of writing it again.
 const transcript: SessionLine[] = [
   { kind: "prompt", text: "Add a confirm dialog to the delete button. Use our usual pattern." },
   { kind: "command", text: "sniptide · search_snippets", detail: '("confirm dialog")' },
@@ -66,7 +63,6 @@ export function Overview() {
       data-cta-location="features"
       className="relative flex scroll-mt-4 flex-col gap-10 overflow-clip section-frame *:relative py-16 text-[#1b1919] md:gap-14 md:py-20 xl:py-30 dark:text-[#f5f5f5]"
     >
-      {/* The Game of Life shows only in dark mode, where this section is pitch black. */}
       <LifeField
         live="#f6a9d3"
         trail="#2a26ec"
@@ -96,7 +92,7 @@ export function Overview() {
                 before they write new code. One sign-in in the browser connects them.
               </p>
             </div>
-            {/* The link names the tile, so the transcript stays out of the accessible name. */}
+
             <span aria-hidden="true" className="flex min-w-0 flex-col">
               <TypedSession lines={transcript} title={["claude", "~/acme/web"]} />
             </span>

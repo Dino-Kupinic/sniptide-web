@@ -20,7 +20,6 @@ export const metadata = pageMetadata({
   description: compareDescription,
 })
 
-// The list of "Sniptide vs X" pages, each with its one-line answer.
 export default function Page() {
   return (
     <BlogShell cta>

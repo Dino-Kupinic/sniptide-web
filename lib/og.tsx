@@ -10,14 +10,9 @@ import type { TemplateVisual } from "@/lib/templates"
 export const ogSize = { width: 1200, height: 630 }
 export const ogContentType = "image/png"
 
-// The logo card from the Paper file (Brand, "OG v3 · Main"): the white logo, large, in the middle of
-// a black field. The page title and description travel in the preview text, so the card carries
-// only the logo.
 const background = "#000000"
 const white = "#ffffff"
 
-// The white mark and wordmark side by side: large on the logo card, small in the corner of the
-// post and template cards.
 const logoSizes = {
   large: { gap: 30, mark: [112, 109], wordmark: [503, 79] },
   small: { gap: 12, mark: [41, 40], wordmark: [184, 29] },
@@ -49,8 +44,6 @@ function OgLogo({ size }: { size: keyof typeof logoSizes }) {
   )
 }
 
-// The 1200 by 630 card for links shared on X, Slack, Discord and the like. It is rendered once at
-// build time.
 export function renderOgImage() {
   return new ImageResponse(
     <div
@@ -69,9 +62,6 @@ export function renderOgImage() {
   )
 }
 
-// The card for a blog post: the logo card's black field and white logo, smaller in the top left,
-// with the post title in Archivo below it, so a shared post says what it is about. Rendered once
-// per post at build time.
 export async function renderPostOgImage({ title }: { title: string }) {
   const heading = await readFile(join(process.cwd(), "assets/fonts/Archivo-500.woff"))
 
@@ -93,7 +83,7 @@ export async function renderPostOgImage({ title }: { title: string }) {
         style={{
           display: "flex",
           fontFamily: "Archivo",
-          // One size for every post: titles up to 70 characters take three lines at most.
+
           fontSize: 76,
           lineHeight: 1.04,
           letterSpacing: -2.5,
@@ -107,7 +97,6 @@ export async function renderPostOgImage({ title }: { title: string }) {
   )
 }
 
-// What a template's share card shows over its code: the tool's logo, or an icon with a name.
 export type TemplateOgVisual = TemplateVisual
 
 async function dataUrl(publicPath: string) {
@@ -115,8 +104,6 @@ async function dataUrl(publicPath: string) {
   return `data:image/svg+xml;base64,${svg.toString("base64")}`
 }
 
-// The dark syntax colors from DESIGN.md, applied by a small line-based guess: share images can't
-// run the highlighter, and a glimpse only needs headings, keys and values to read as code.
 const syntax = {
   foreground: "#f4f4f4",
   keyword: "#8f8cff",
@@ -149,9 +136,6 @@ const raised = "#1a1919"
 const hairline = "#2f2c2c"
 const ash = "#a3a3a3"
 
-// The card for a template, drawn like its card in the directory: the main file's first lines on a
-// raised panel that runs off the right edge, the tool's logo or icon on a white chip over it, and
-// the title on the left. Rendered once per template at build time.
 export async function renderTemplateOgImage({
   title,
   file,
@@ -247,7 +231,7 @@ export async function renderTemplateOgImage({
       <div
         style={{
           position: "absolute",
-          // Centered on the part of the panel inside the card.
+
           left: 620,
           top: 351,
           width: 580,
@@ -306,7 +290,7 @@ export async function renderTemplateOgImage({
           style={{
             display: "flex",
             fontFamily: "Archivo",
-            // One size for every template: titles up to 50 characters take four lines at most.
+
             fontSize: 64,
             lineHeight: 1.06,
             letterSpacing: -2,

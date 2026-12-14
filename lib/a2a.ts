@@ -4,9 +4,6 @@ import { documentation } from "@/lib/agent-docs"
 import { searchDocuments } from "@/lib/public-doc-search"
 import { siteName, siteUrl } from "@/lib/site"
 
-// An Agent2Agent (A2A, protocol 0.3) agent that answers questions about Sniptide with links to
-// the public guides. It runs the same keyword search as the documentation MCP and /ask, so it
-// reads no account data and never generates text with a model.
 const a2aEndpoint = `${siteUrl}/api/a2a`
 
 export const agentCard = {
@@ -49,8 +46,6 @@ function rpcError(id: unknown, code: number, message: string, status = 200) {
   return rpc(id, { error: { code, message } }, status)
 }
 
-// Answers one JSON-RPC 2.0 request. Only message/send is implemented: every answer is immediate,
-// so there are no tasks to get, cancel or stream.
 export function handleA2a(payload: unknown) {
   if (!payload || typeof payload !== "object" || Array.isArray(payload))
     return rpcError(null, -32600, "Send one JSON-RPC 2.0 request object.")

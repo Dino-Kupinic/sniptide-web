@@ -3,9 +3,6 @@ import { siteUrl } from "@/lib/site"
 import { getTemplates, readTemplateFiles } from "@/lib/template-source"
 import { templateIndexEntry, templatesPath } from "@/lib/templates"
 
-// Every template in directory order at /templates.json (rewritten here in next.config.ts). The
-// app's dashboard lists it so new accounts can start from a template, and opens one through
-// /new?template=<name>. Any site may read it.
 export const dynamic = "force-static"
 
 export function GET() {

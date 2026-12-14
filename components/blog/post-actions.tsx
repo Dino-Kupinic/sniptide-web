@@ -16,7 +16,7 @@ import { track } from "@/lib/tracking"
 
 type Props = {
   title: string
-  // The post's address, its Markdown twin (/blog/<slug>.md) and that twin's full address.
+
   url: string
   markdownPath: string
   markdownUrl: string
@@ -24,8 +24,6 @@ type Props = {
 
 type Status = "idle" | "copied" | "failed"
 
-// Copies text after a click and reports the result for a moment. The clipboard item takes a
-// promise, so Safari keeps the click's permission while the Markdown loads.
 function useCopy() {
   const [status, setStatus] = useState<Status>("idle")
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -47,7 +45,6 @@ function useCopy() {
   return { status, copy }
 }
 
-// Reports a reader's action on a post as blog_action { action, slug } (lib/tracking.ts).
 function report(props: Props, action: string) {
   const slug = new URL(props.url).pathname.split("/").filter(Boolean).pop() ?? ""
   track("blog_action", { action, slug })
@@ -74,8 +71,6 @@ function CopiedIcon({ status, icon }: { status: Status; icon: ReactNode }) {
   return status === "copied" ? <CheckIcon aria-hidden="true" className="text-highlight" /> : icon
 }
 
-// The left rail beside a post on wide screens: two labelled groups of actions, sharing and reading
-// the post with an assistant. Each row names what it does.
 export function PostRailActions(props: Props) {
   const share = useCopy()
   const markdown = useCopy()
@@ -215,7 +210,6 @@ const itemClass =
 const popupClass =
   "blog min-w-52 origin-(--transform-origin) rounded-lg border bg-popover p-1 text-foreground shadow-(--float-shadow) transition-[opacity,scale] duration-100 data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none"
 
-// The same actions as two menus under the byline, for screens without the side rails.
 export function PostActionsBar(props: Props) {
   const share = useCopy()
   const markdown = useCopy()
@@ -339,8 +333,6 @@ function LinkedInMark() {
   )
 }
 
-// Monochrome marks from Lobe Icons (MIT, github.com/lobehub/lobe-icons), as in the docs'
-// page actions. They draw in currentColor, so they follow the text colour in light and dark.
 function OpenAiLogo() {
   return (
     <svg

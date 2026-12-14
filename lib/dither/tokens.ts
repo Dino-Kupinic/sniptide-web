@@ -1,11 +1,5 @@
-/** A colour as red, green, blue and alpha, each in [0, 1]. */
 export type Rgba = readonly [number, number, number, number]
 
-/**
- * The named colours of the dithercn palette. `ink` is the theme's own
- * `--dither-ink`; the others are `--dither-color-<name>` from the
- * `dither-tokens` stylesheet, tuned separately for light and dark.
- */
 export const DITHER_COLOR_NAMES = [
   "ink",
   "blue",
@@ -19,10 +13,6 @@ export const DITHER_COLOR_NAMES = [
 
 export type DitherColorName = (typeof DITHER_COLOR_NAMES)[number]
 
-/**
- * Used when a named colour's variable is missing, as in a stylesheet from
- * before the palette existed. Mid lightness, so it reads on black and white.
- */
 const FALLBACKS = {
   blue: "oklch(0.64 0.16 245)",
   green: "oklch(0.68 0.16 152)",
@@ -34,7 +24,6 @@ const FALLBACKS = {
   red: "oklch(0.62 0.21 26)",
 } as const satisfies Record<DitherColorName, string>
 
-/** The CSS variable behind each named colour. */
 const DITHER_COLORS = {
   blue: "--dither-color-blue",
   green: "--dither-color-green",
@@ -46,22 +35,10 @@ const DITHER_COLORS = {
   red: "--dither-color-red",
 } as const satisfies Record<DitherColorName, `--${string}`>
 
-/**
- * A colour the dither components accept: a palette name such as
- * `"green"`, a CSS variable name such as `"--dither-ink"`, or any CSS
- * colour such as `"var(--chart-1)"`, `"oklch(0.7 0.15 272)"` or `"#fff"`.
- * Palette names win over the CSS keywords they share (`"red"` is the
- * dithercn red, not `#f00`).
- */
 export type DitherColor = DitherColorName | (string & {})
 
 const isColorName = (value: string): value is DitherColorName => Object.hasOwn(DITHER_COLORS, value)
 
-/**
- * A CSS colour for any `DitherColor`: `"green"` becomes
- * `"var(--dither-color-green, <fallback>)"`, `"--chart-1"` becomes `"var(--chart-1)"`,
- * and anything else passes through.
- */
 export const cssColor = (value: DitherColor): string => {
   if (isColorName(value)) {
     return `var(${DITHER_COLORS[value]}, ${FALLBACKS[value]})`

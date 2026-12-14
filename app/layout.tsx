@@ -15,8 +15,6 @@ const fontHeading = Archivo({
   variable: "--font-heading",
 })
 
-// Body text matches the app, so the site and the dashboard read the same.
-// The opsz axis gives text above 14px Inter's optical size for it (font-optical-sizing: auto).
 const fontSans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -29,10 +27,6 @@ const fontMono = localFont({
   variable: "--font-mono",
 })
 
-// Every page inherits these. Pages set their own title, description and canonical path in their
-// own metadata, and Next copies a page's title and description into its Open Graph and Twitter
-// tags, so those are left out here (a title set here would replace every page's). The images are app/opengraph-image.tsx and
-// app/twitter-image.tsx, which Next adds to every page's tags.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: siteTitle, template: `%s · ${siteName}` },
@@ -44,13 +38,10 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
   twitter: { card: "summary_large_image", site: "@sniptide" },
-  // Icons and the web manifest are the files in app/ and public/ from RealFaviconGenerator.
+
   appleWebApp: { title: siteName },
 }
 
-// The page follows the visitor's color scheme unless they picked light or dark in the footer. Set
-// the class before first paint so dark visitors never see a light flash, and keep it in sync if
-// the system setting changes.
 const themeScript = `(() => {
   const query = matchMedia("(prefers-color-scheme: dark)")
   const apply = () => {
@@ -67,7 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      // The theme script adds the dark class before React hydrates.
+
       suppressHydrationWarning
       className={cn(
         "antialiased font-sans",

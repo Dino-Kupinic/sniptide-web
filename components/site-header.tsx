@@ -18,14 +18,13 @@ import {
 import { links } from "@/lib/links"
 import { type LatestPost, navLinks, navMenus, resolveNavMenus } from "@/lib/nav"
 
-// The two calls to action share one slim size: 32px including the raised edge.
 const headerButton =
   "raised-button h-[30px] shrink-0 items-center whitespace-nowrap border px-3 text-sm leading-5 font-medium"
 const secondaryButton =
   "border-[#d8d8d8] bg-white text-[#0a0a0a] [--button-depth:#d0d0d0] hover:bg-[#f7f7f7] dark:border-[#333333] dark:bg-[#111111] dark:text-white dark:[--button-depth:#383838] dark:hover:bg-[#1c1c1c]"
 const primaryButton =
   "border-[#2a26ec] bg-[#2a26ec] text-white hover:border-[#3a36ff] hover:bg-[#3a36ff]"
-// Two bars that cross into an X, so the toggle changes state in place.
+
 function MenuToggleIcon({ open }: { open: boolean }) {
   const bar =
     "absolute top-[calc(50%-0.75px)] left-0 h-[1.5px] w-4 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none"
@@ -67,8 +66,7 @@ export function SiteHeader({
   latestPost?: LatestPost | null
 }) {
   const [mobileOpen, setMobileOpen] = useState(false)
-  // Where the open menu starts: the header's bottom edge, which sits lower while the announcement
-  // bar above it is still on screen.
+
   const [menuTop, setMenuTop] = useState<number | null>(null)
   const pathname = usePathname()
   const onLanding = pathname === "/" || pathname === "/home"
@@ -107,8 +105,6 @@ export function SiteHeader({
       if (event.matches) setMobileOpen(false)
     }
 
-    // The menu covers the page below the header, so the page stops scrolling and leaves the
-    // tab order until the menu closes.
     const root = document.documentElement
     setMenuTop(headerRef.current?.getBoundingClientRect().bottom ?? null)
     const previousOverflow = root.style.overflow
@@ -187,7 +183,7 @@ export function SiteHeader({
               headerButton,
               primaryButton,
               "flex gap-1.5",
-              // The open menu repeats this action next to Sign in, so the header copy steps aside.
+
               mobileOpen && "invisible opacity-0 lg:visible lg:opacity-100",
               focusRing,
             )}
@@ -195,7 +191,7 @@ export function SiteHeader({
             Get started
             <ChevronRightIcon className="hidden size-3 md:block" strokeWidth={2.5} />
           </a>
-          {/* A 40px touch target whose icon lines up with the gutter. */}
+
           <button
             ref={toggleRef}
             type="button"

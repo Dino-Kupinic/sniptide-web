@@ -1,11 +1,7 @@
-// The app trusts these only together, after a constant-time check of the secret. A visitor's
-// copies are never forwarded: the address comes from CLIENT_IP_HEADER instead.
 const CLIENT_IP = "x-sniptide-client-ip"
 const PROXY_SECRET = "x-sniptide-proxy-secret"
 const FORWARDED_FOR = "x-forwarded-for"
 
-// Sections next.config.ts redirects to the app. They are not paste slugs, so /sign-in/reveal
-// stays a redirect rather than a burn-after-read response.
 const REDIRECTED_SECTIONS = new Set([
   "sign-in",
   "sign-up",
@@ -19,7 +15,6 @@ const REDIRECTED_SECTIONS = new Set([
   "collections",
 ])
 
-// Link-preview fetchers. A hit from one of these on /<slug>/reveal must be answered here.
 const PREVIEW_BOT = new RegExp(
   [
     "applebot",
@@ -49,8 +44,6 @@ const PREVIEW_BOT = new RegExp(
   "i",
 )
 
-// Indexed so the value is read when the request arrives. A static process.env.NAME lookup can be
-// frozen at `next build`.
 function envValue(name: string) {
   const value = process.env[name]
   return value ? value : undefined
@@ -60,9 +53,6 @@ function configuredIpHeader() {
   return envValue("CLIENT_IP_HEADER")?.trim() || FORWARDED_FOR
 }
 
-// The visitor address to forward, or null when the chosen header is missing. The default header
-// is X-Forwarded-For, and only its last hop is used: that is the address a reverse proxy appends,
-// after any value the client sent. Any other header is taken whole.
 export function visitorAddress(headers: Headers, headerName = configuredIpHeader()) {
   const name = headerName.trim().toLowerCase()
   if (name === CLIENT_IP || name === PROXY_SECRET) return null
@@ -80,7 +70,6 @@ export function visitorAddress(headers: Headers, headerName = configuredIpHeader
   return address || null
 }
 
-// Headers for a request the rewrite will send to the app. Both trusted headers are set, or neither.
 export function headersForUpstream(headers: Headers) {
   const upstream = new Headers(headers)
   upstream.delete(CLIENT_IP)
@@ -102,8 +91,6 @@ export function isPreviewBot(headers: Headers) {
 
 export type RevealBlock = { status: 403 } | { status: 405 }
 
-// Non-null when this site must answer /<slug>/reveal or /@<handle>/<name>/reveal itself. Otherwise the POST is proxied, and
-// that POST is what burns the paste.
 export function revealBlock(
   pathname: string,
   method: string,
@@ -118,8 +105,6 @@ export function revealBlock(
   return null
 }
 
-// A paste link is one segment (/k7Qe2x) or a custom link under its owner's handle
-// (/@dino/notes), so both shapes get the same guard.
 function revealSlug(pathname: string) {
   const match = /^\/((?:@|%40)[^/]+\/[^/]+|[^/]+)\/reveal\/?$/i.exec(pathname)
   const slug = match?.[1]

@@ -11,7 +11,6 @@ import { categories, type Category, featuredPost } from "@/lib/blog"
 
 export type IndexPost = ListPost & { searchText: string }
 
-// Whether a post matches every word of the query, in its title, description, tags or text.
 export function matchesQuery(post: IndexPost, query: string) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
   if (words.length === 0) return true
@@ -24,8 +23,6 @@ function isCategory(value: string | null): value is Category {
   return value !== null && value in categories
 }
 
-// The URL keeps the filters (?category=engineering&q=mcp), so a filtered list can be shared and the
-// back button restores it. replaceState updates the address without a server round trip.
 function writeParams(category: Category | null, query: string) {
   const params = new URLSearchParams()
   if (category) params.set("category", category)
@@ -34,9 +31,6 @@ function writeParams(category: Category | null, query: string) {
   window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname)
 }
 
-// The index: the featured post, then a category filter and a search field above a grid of cards.
-// Only categories that have posts are offered. Without a filter the grid holds every other post;
-// with one it holds every match. The grid grows by a page when the reader nears its end.
 export function BlogIndex({ posts }: { posts: IndexPost[] }) {
   const params = useSearchParams()
   const initialCategory = params.get("category")
@@ -63,8 +57,6 @@ export function BlogIndex({ posts }: { posts: IndexPost[] }) {
   const shown = visible.slice(0, count)
   const hasMore = visible.length > shown.length
 
-  // An observer only reports changes, so it is rebuilt after each page: a sentinel that is still in
-  // view then loads the next page too.
   useEffect(() => {
     const node = sentinel.current
     if (!hasMore || !node) return
@@ -156,7 +148,6 @@ export function BlogIndex({ posts }: { posts: IndexPost[] }) {
           <>
             <PostGrid posts={shown} />
             {hasMore && (
-              // Scrolling near it loads the next page; it is a button so keyboards can do the same.
               <button
                 ref={sentinel}
                 type="button"

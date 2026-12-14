@@ -16,17 +16,15 @@ export type TemplateCardData = Pick<
   TemplateMeta,
   "name" | "title" | "description" | "category" | "department" | "files" | "logo" | "icon" | "mark"
 > & {
-  // The first lines of the first file, highlighted on the server (templatePreview).
   preview: ReactNode
 }
 
-// Logos share one height, so wordmarks of different widths read as peers.
 const logoHeight = 26
 
 function Logo({ logo }: { logo: TemplateLogo }) {
   const artwork = templateLogoArtwork(logo)
   if (!artwork) return null
-  // The artwork is a mask filled with the foreground color, so it follows light and dark mode.
+
   const style: CSSProperties = {
     width: logoHeight * artwork.ratio,
     height: logoHeight,
@@ -38,9 +36,6 @@ function Logo({ logo }: { logo: TemplateLogo }) {
   return <span aria-hidden="true" className="block max-w-full bg-foreground" style={style} />
 }
 
-// A template in the directory and in a page's related list. The cover holds the tool's logo, or an
-// icon and a short name, over a blurred glimpse of the main file, so the card hints at what is inside and the page reveals it.
-// The whole card opens the template's page, and Use template opens the editor directly.
 function TemplateCard({ template }: { template: TemplateCardData }) {
   const [first, ...rest] = template.files
   return (
@@ -99,8 +94,6 @@ function TemplateCard({ template }: { template: TemplateCardData }) {
   )
 }
 
-// The cards in the grid the directory and the related list share: one column on phones, two from
-// md and three from xl, unless a list asks for fewer.
 export function TemplateGrid({
   templates,
   columns = 3,

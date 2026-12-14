@@ -2,8 +2,6 @@ import { siteUrl } from "@/lib/site"
 import { getTemplate, getTemplates, readTemplateFiles } from "@/lib/template-source"
 import { templatePath } from "@/lib/templates"
 
-// One file of a template as plain text at /templates/<name>/raw/<path>, for the Raw link above
-// each file and for curl.
 export const dynamic = "force-static"
 export const dynamicParams = false
 

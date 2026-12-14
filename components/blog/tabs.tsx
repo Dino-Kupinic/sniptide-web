@@ -6,16 +6,10 @@ import { Children, isValidElement, type ReactElement, type ReactNode } from "rea
 
 type TabProps = { value: string; children?: ReactNode }
 
-// One panel of <Tabs>. The parent reads its value for the tab label.
 export function Tab({ children }: TabProps) {
   return <>{children}</>
 }
 
-// Alternatives a reader picks one of, such as the same command for each package manager. The tab
-// row sits on the fill with a hairline below, and the active tab rises onto the page colour with a
-// hairline, as in packages/ui tabs. A code block inside a panel runs edge to edge. Only a block that
-// opens or closes the panel pulls into the padding above or below it, so a block between paragraphs
-// never covers the text next to it, and keeps a hairline on each side that meets text.
 export function Tabs({ children, className }: { children?: ReactNode; className?: string }) {
   const tabs = Children.toArray(children).filter((child): child is ReactElement<TabProps> =>
     isValidElement<TabProps>(child),

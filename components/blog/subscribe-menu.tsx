@@ -11,8 +11,6 @@ import { track } from "@/lib/tracking"
 const row =
   "flex h-8 cursor-default items-center gap-2.5 rounded-md px-3 text-sm leading-5 outline-none select-none data-highlighted:bg-muted"
 
-// The feeds a reader can follow, as a menu: each format opens its feed, and the last row copies the
-// RSS address for pasting into a reader.
 export function SubscribeMenu() {
   const [copied, setCopied] = useState(false)
 

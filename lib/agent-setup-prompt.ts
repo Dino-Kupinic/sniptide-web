@@ -1,10 +1,6 @@
 import { mcpEndpoint } from "./agent-docs"
 import { links } from "./links"
 
-// What "Copy setup prompt" in the hero's agent menu copies: instructions a coding agent can follow
-// to connect itself to Sniptide over MCP. It follows "Connect an agent" on docs.sniptide.com/mcp, so
-// change both together. The agent signs in through OAuth, so the reader never pastes a token into a
-// chat.
 const docsMarkdown = "https://docs.sniptide.com/llms.mdx/mcp"
 
 export const agentSetupPrompt = `Connect yourself to Sniptide, my snippet library, so you can search, read and save my code snippets over MCP.

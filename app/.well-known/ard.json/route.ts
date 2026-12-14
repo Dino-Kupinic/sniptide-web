@@ -2,8 +2,6 @@ import { agentCard } from "@/lib/a2a"
 import { appBase, siteUrl } from "@/lib/site"
 import { agentSkills } from "@/lib/skills"
 
-// Who publishes every entry. The https URI matches the sniptide.com publisher in each urn:air
-// identifier. No attestation or signature is claimed, because none has been issued.
 const trustManifest = {
   identity: siteUrl,
 }

@@ -206,7 +206,6 @@ const tools: PublicTool[] = [
   },
 ]
 
-// A later mount waits for the previous mount's legacy cleanup before reusing tool names.
 const lifetimes = new WeakMap<ModelContext, Promise<void>>()
 
 export function registerPublicTools(documentHost: unknown, navigatorHost: unknown): () => void {
@@ -234,18 +233,14 @@ export function registerPublicTools(documentHost: unknown, navigatorHost: unknow
       try {
         await context.registerTool(tool, { signal: controller.signal })
         registered.push(tool.name)
-      } catch {
-        // Ignore hosts that reject or abort registration during teardown.
-      }
+      } catch {}
     }
     await stopped
     if (legacy && context.unregisterTool) {
       for (const name of registered) {
         try {
           await context.unregisterTool(name)
-        } catch {
-          // A host may already have removed the tool on abort.
-        }
+        } catch {}
       }
     }
   })

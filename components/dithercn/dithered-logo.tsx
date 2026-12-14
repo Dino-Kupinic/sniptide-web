@@ -22,80 +22,54 @@ import type { FillVariant } from "@/lib/dither/style"
 import type { DitherColor, Rgba } from "@/lib/dither/tokens"
 import { cssColor } from "@/lib/dither/tokens"
 
-/**
- * Which part of the file becomes the logo. `"alpha"` suits SVGs and PNGs
- * on a transparent background; `"dark"` suits a dark logo on a light,
- * opaque background.
- */
 export type LogoSource = "alpha" | "dark"
 
-/** One ink for every logo, or each file's own colours. */
 export type LogoTone = "mono" | "original"
 
-/**
- * Motion over the logo. `shimmer` sweeps a diagonal band of solid ink
- * across it; `scan` runs a bright line down it that leaves solid ink
- * behind for a moment.
- */
 export const LOGO_EFFECTS = ["none", "shimmer", "scan"] as const
 export type LogoEffect = (typeof LOGO_EFFECTS)[number]
 
 export type DitheredLogoProps = Omit<ComponentProps<"div">, "children"> & {
-  /** SVG or PNG URL. Cross-origin files need CORS headers. */
   src: string
-  /** The brand name, read out by screen readers. `""` hides it. */
+
   alt: string
-  /** Ink colour when `tone` is `"mono"`. Default `"ink"`. */
+
   color?: DitherColor
-  /** One ink, or the file's own colours. Default `"mono"`. */
+
   tone?: LogoTone
-  /** Which pixels belong to the logo. Default `"alpha"`. */
+
   source?: LogoSource
-  /** Texture inside the letterforms. Default `"gradient"`. */
+
   fill?: FillVariant
-  /**
-   * Keep a solid outline one cell wide, so the shapes stay exact however
-   * open the fill is. Default `true`.
-   */
+
   outline?: boolean
-  /** Gradient fill: how much ink is left at the bottom, 0 to 1. Default 0.3. */
+
   floor?: number
-  /** Threshold pattern for the gradient fill. Default `"bayer4"`. */
+
   matrix?: DitherMatrix
-  /**
-   * Size of one cell in CSS pixels. Default 1, fine enough for small
-   * type. Larger cells give a chunkier, pixel-art mark.
-   */
+
   cell?: number
-  /** Motion over the logo. Off under reduced motion. Default `"none"`. */
+
   effect?: LogoEffect
-  /** Seconds per sweep. Default 6. */
+
   period?: number
-  /** Where in the sweep this logo starts, 0 to 1. Offsets logos in a row. Default 0. */
+
   phase?: number
-  /**
-   * Width over height. Default: the logo's own ratio, once it loads. Set
-   * it to reserve the space up front.
-   */
+
   ratio?: number
-  /**
-   * Load only when the logo nears the viewport. Turn it off inside a
-   * clipped, moving row, where logos only intersect once they slide in.
-   * Default `true`.
-   */
+
   lazy?: boolean
 }
 
-/** The logo on its cell grid, worked out once per size. */
 interface LogoShape {
   readonly grid: DitherGrid
-  /** 1 where a cell is inside the logo. */
+
   readonly inside: Uint8Array
-  /** 1 where an inside cell touches the outside. */
+
   readonly rim: Uint8Array
-  /** The file's colour per cell, for `tone="original"`. */
+
   readonly pixels: ImageData
-  /** First and last rows with any ink. */
+
   readonly top: number
   readonly bottom: number
 }
@@ -114,20 +88,14 @@ const coverageAt = (data: Uint8ClampedArray, index: number, source: LogoSource) 
   return (1 - light) * alpha
 }
 
-// Colour distance, 0 to 3 in summed RGB, that counts as a new part.
 const COLOR_SEAM = 0.3
 
-/** Summed RGB distance between two pixels, 0 to 3. */
 const colorGap = (data: Uint8ClampedArray, a: number, b: number) =>
   (Math.abs((data[a] ?? 0) - (data[b] ?? 0)) +
     Math.abs((data[a + 1] ?? 0) - (data[b + 1] ?? 0)) +
     Math.abs((data[a + 2] ?? 0) - (data[b + 2] ?? 0))) /
   255
 
-/**
- * Threshold the rasterised logo at half coverage, so every edge lands on
- * a cell boundary instead of fraying into dither.
- */
 const shapeOf = (pixels: ImageData, grid: DitherGrid, source: LogoSource): LogoShape => {
   const { columns, rows } = grid
   const inside = new Uint8Array(columns * rows)
@@ -143,8 +111,7 @@ const shapeOf = (pixels: ImageData, grid: DitherGrid, source: LogoSource): LogoS
   }
   const at = (x: number, y: number) =>
     x >= 0 && y >= 0 && x < columns && y < rows ? (inside[y * columns + x] ?? 0) : 0
-  // Inner edges too: where the file changes colour, as between the parts
-  // of a multicolour mark, so the parts stay apart in one ink.
+
   const seam = (x: number, y: number, dx: number, dy: number) =>
     at(x + dx, y + dy) === 1 &&
     colorGap(pixels.data, (y * columns + x) * 4, ((y + dy) * columns + x + dx) * 4) > COLOR_SEAM
@@ -165,7 +132,6 @@ const shapeOf = (pixels: ImageData, grid: DitherGrid, source: LogoSource): LogoS
   return { bottom, grid, inside, pixels, rim, top }
 }
 
-/** Whether a textured fill inks this cell at `density` (0 to 1). */
 const fillInks = (
   fill: FillVariant,
   matrix: DitherMatrix,
@@ -193,15 +159,10 @@ const fillInks = (
   }
 }
 
-// Width of the shimmer band, as a share of the logo.
 const BAND = 0.14
-// Rows of solid ink the scan line leaves behind it, as a share of the logo.
+
 const TRAIL = 0.35
 
-/**
- * How much the effect fills in each cell at `sweep` (0 to 1 through one
- * pass), and whether the cell sits on the scan line itself.
- */
 const effectAt = ({
   effect,
   sweep,
@@ -225,7 +186,6 @@ const effectAt = ({
     return { boost: Math.exp(-(((along - center) / BAND) ** 2)), line: false }
   }
   if (effect === "scan") {
-    // The line travels from above the logo to below it.
     const row = top - height * TRAIL + sweep * height * (1 + TRAIL * 2)
     const behind = row - y
     const line = Math.round(row) === y
@@ -256,7 +216,6 @@ const writeCell = (out: Uint8ClampedArray, offset: number, color: Rgba | readonl
   out[offset + 3] = (color[3] ?? 1) * 255
 }
 
-/** The file's colour at a cell, 0 to 1. */
 const sourceColor = (data: Uint8ClampedArray, offset: number) =>
   [
     (data[offset] ?? 0) / 255,
@@ -314,7 +273,6 @@ const paintLogo = ({
   }
 }
 
-/** The drawing options with their defaults, and the remaining props. */
 const splitLogoProps = ({
   color = "ink",
   tone = "mono",
@@ -345,12 +303,6 @@ const splitLogoProps = ({
   rest,
 })
 
-/**
- * A logo drawn in dithered ink. Edges land on whole cells, so the shapes
- * stay sharp while the inside takes a dither texture, with an optional
- * shimmer or scan line. Size it with a height in `className`; the width
- * follows the logo's own ratio.
- */
 export const DitheredLogo = (allProps: DitheredLogoProps) => {
   const { options, rest } = splitLogoProps(allProps)
   const { color, tone, source, fill, outline, floor, matrix, cell } = options
@@ -410,7 +362,7 @@ export const DitheredLogo = (allProps: DitheredLogoProps) => {
   const loop = useFrameLoop((time) => paint(time), {
     enabled: effect !== "none" && shape !== null,
     fps: 30,
-    // The still frame under reduced motion has no band or line in view.
+
     stillTime: -phase * period,
     target: rootRef,
   })
@@ -444,8 +396,7 @@ export const DitheredLogo = (allProps: DitheredLogoProps) => {
         src={src}
         alt=""
         aria-hidden
-        // The loading fallback is a one-ink silhouette, like the dithered
-        // result, so no logo shows up faint or in artwork colors meanwhile.
+
         className={cn(
           "size-full object-contain",
           tone === "original" ? "dark:invert" : "brightness-0 dark:invert",

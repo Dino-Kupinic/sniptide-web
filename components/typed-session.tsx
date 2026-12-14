@@ -3,24 +3,15 @@
 import { cn } from "@sniptide/ui/lib/utils"
 import * as React from "react"
 
-// A terminal that plays a session on a loop: commands type out, their output follows, and the
-// session clears and starts over. Every line keeps its place while hidden, so the block never
-// changes height. It runs only while on screen, and under reduced motion it shows the finished
-// session. It renders spans only, so it can sit inside a link, and screen readers get the whole
-// session at once.
-
 export type SessionLine =
-  // What the person asked the agent.
   | { kind: "prompt"; text: string }
-  // A command or tool call. `detail` follows in the muted color, such as a tool's arguments.
   | { kind: "command"; text: string; detail?: string }
   | { kind: "output"; text: string; tone?: "success" }
-  // The agent's closing line.
   | { kind: "reply"; text: string }
 
-const typeSpeed = 28 // ms per character of a command
-const outputDelay = 550 // ms between a command finishing and its output
-const lineGap = 380 // ms before the next line starts
+const typeSpeed = 28
+const outputDelay = 550
+const lineGap = 380
 
 function useTimeline(lines: SessionLine[], hold: number) {
   return React.useMemo(() => {
@@ -45,9 +36,9 @@ export function TypedSession({
   bodyClassName,
 }: {
   lines: SessionLine[]
-  // The window bar: the tool on the left and the working directory on the right.
+
   title?: [string, string]
-  // `agent` marks commands with a dot and output with ⎿, `shell` uses $ and plain output.
+
   variant?: "agent" | "shell"
   hold?: number
   className?: string

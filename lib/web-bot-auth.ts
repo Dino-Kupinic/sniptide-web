@@ -1,8 +1,5 @@
 import { z } from "zod"
 
-// RFC 9421 Web Bot Auth key directory (draft-meunier-http-message-signatures-directory).
-// Only public Ed25519 JWKs are accepted; any object carrying a private key parameter (`d`) is
-// rejected so a misconfigured secret can never be exposed.
 const publicEd25519JwkSchema = z
   .object({
     kty: z.literal("OKP"),

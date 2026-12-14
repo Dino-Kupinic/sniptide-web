@@ -48,7 +48,7 @@ const graph = subpageGraph({
 
 const { environment, selfhost, hosted } = benchmark
 
-// Numbers from the report, such as "1,028", as numbers, so the summary can rank the tools.
+
 const value = (text: string) => Number(text.replaceAll(",", ""))
 
 function rank(table: BenchmarkTableData, key: string, lowerIsBetter = true) {
@@ -74,7 +74,7 @@ const ordinals = [
   "tenth",
 ]
 const counts = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
-// A place in words, such as "second", or "last" for the bottom place.
+
 const ordinal = ({ place, of }: { place: number; of: number }) =>
   place === of ? "last" : ordinals[place - 1]
 
@@ -121,7 +121,7 @@ const sniptide = (table: BenchmarkTableData, key: string) => benchmarkCell(table
 const cell = benchmarkCell
 const ms = (n: number) => n.toLocaleString("en-US")
 
-// The hosted service that came first on a row, when it isn't Sniptide, and by how much.
+
 function leadOver(key: string) {
   const first = hosted.tools
     .map((tool) => ({ tool, score: value(cell(hosted, key, tool.id)) }))
@@ -132,7 +132,7 @@ function leadOver(key: string) {
 }
 const codeLead = leadOver("share-page-code-visible")
 const paintLead = leadOver("share-page-lcp")
-// Share of the whole stack's cold start that the database server takes, in percent.
+
 const databaseShare = db
   ? Math.round(
       (db.databaseStartMs / value(sniptide(selfhost, "cold-start-to-first-response-whole-stack"))) *
@@ -140,7 +140,7 @@ const databaseShare = db
     )
   : null
 
-// Sniptide's feature count against the runner-up's, from the comparison pages' data.
+
 const features = featureCount("sniptide")
 const runnerUp = competitorData.products
   .filter((item) => item.id !== "sniptide")
@@ -151,8 +151,8 @@ const rerunSteps = `git clone https://github.com/Dino-Kupinic/sniptide-web
 cd sniptide-web/benchmarks/pastebins
 ./bench.sh`
 
-// The benchmark's results with the method and its limits, so a reader can judge the numbers and
-// rerun them. Every figure comes from benchmarks/pastebins/results/summary.json (lib/benchmarks.ts).
+
+
 export default function Page() {
   return (
     <BlogShell cta>

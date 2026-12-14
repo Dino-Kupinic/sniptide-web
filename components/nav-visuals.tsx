@@ -7,10 +7,6 @@ import { GitHubMark } from "@/components/github-mark"
 import { LifeField } from "@/components/life-field"
 import type { NavFeature } from "@/lib/nav"
 
-// The pictures at the top of each menu's featured card. Each one shows the real thing: the
-// templates page address, the CLI output from the recipes section, and the repository with its
-// stars.
-
 function TemplatesVisual() {
   return (
     <div className="absolute inset-0 flex items-center justify-center gap-3 px-5">
@@ -24,7 +20,6 @@ function TemplatesVisual() {
   )
 }
 
-// The same session the recipes section types out, as it reads when it has finished.
 const session = [
   { prompt: true, text: "sniptide pull collection:components" },
   { tone: "success", text: "Wrote 6 files in ~/acme/shop." },

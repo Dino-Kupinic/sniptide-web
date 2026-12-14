@@ -20,8 +20,6 @@ function isDepartment(value: string | null): value is TemplateDepartment {
   return value !== null && value in templateDepartments
 }
 
-// The URL keeps the filters (?department=product&q=docker), so a filtered list can be shared and
-// the back button restores it, as on the blog index.
 function writeParams(department: TemplateDepartment | null, query: string) {
   const params = new URLSearchParams()
   if (department) params.set("department", department)
@@ -30,8 +28,6 @@ function writeParams(department: TemplateDepartment | null, query: string) {
   window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname)
 }
 
-// The directory: a department filter and a search field that stay above a grid of template cards.
-// Every department is offered, with how many templates it holds.
 export function TemplateIndex({ templates }: { templates: IndexTemplate[] }) {
   const params = useSearchParams()
   const initial = params.get("department")
@@ -68,9 +64,6 @@ export function TemplateIndex({ templates }: { templates: IndexTemplate[] }) {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        {/* Six departments don't fit beside the search field below lg, so the tabs scroll sideways
-            there and bleed into the page gutter to let the last tab scroll fully into view. Phones
-            also drop the counts. */}
         <div className="-mx-5 flex min-w-0 overflow-x-auto px-5 [scrollbar-width:none] md:-mx-10 md:px-10 lg:mx-0 lg:overflow-visible lg:px-0">
           <RadioGroup
             aria-label="Department"

@@ -33,8 +33,6 @@ function ExternalMark() {
 
 const hairline = "border-[#e8e8e8] dark:border-[#262626]"
 
-// One row of a desktop menu: a 36px tile with the icon, the name and one line on what it does.
-// The tile fills with blue while the row is hovered or focused.
 function MenuRow({ item }: { item: NavItem }) {
   const Icon = item.icon
   return (
@@ -64,7 +62,6 @@ function MenuRow({ item }: { item: NavItem }) {
   )
 }
 
-// The last column: a picture of the real thing, then the link's name, a sentence and its action.
 function FeatureCard({ feature, stars }: { feature: NavFeature; stars: string | null }) {
   return (
     <NavigationMenu.Link
@@ -101,7 +98,6 @@ function FeatureCard({ feature, stars }: { feature: NavFeature; stars: string | 
   )
 }
 
-// The line under the columns: one identifier to copy, such as the install command.
 function MenuStrip({ strip }: { strip: NavStrip }) {
   if (strip.kind === "link") {
     return (
@@ -150,9 +146,6 @@ function MenuStrip({ strip }: { strip: NavStrip }) {
   )
 }
 
-// A full-width panel under the header, laid out on hairline columns inside the 1440px frame: one
-// column per group with its name on top, the featured card on the right and the copy strip
-// under the groups.
 function MenuPanel({ menu, stars }: { menu: NavMenu; stars: string | null }) {
   return (
     <div className="mx-auto max-w-[1440px] px-10">
@@ -162,8 +155,6 @@ function MenuPanel({ menu, stars }: { menu: NavMenu; stars: string | null }) {
           hairline,
         )}
       >
-        {/* The first group fills the left column. Later groups stack in the middle column, each
-            under a hairline, as Compare sits below Brand and releases in Resources. */}
         {[menu.groups.slice(0, 1), menu.groups.slice(1)].map((column, index) => (
           <div
             key={column[0]?.label ?? index}
@@ -202,11 +193,9 @@ function MenuPanel({ menu, stars }: { menu: NavMenu; stars: string | null }) {
   )
 }
 
-// The new panel slides in from the side of the trigger it belongs to while the popup resizes.
 const content =
   "transition-[opacity,translate] duration-(--duration) ease-(--easing) data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:data-[activation-direction=left]:-translate-x-6 data-starting-style:data-[activation-direction=right]:translate-x-6 data-ending-style:data-[activation-direction=left]:translate-x-6 data-ending-style:data-[activation-direction=right]:-translate-x-6 motion-reduce:transition-none"
 
-// The menus open as one panel the width of the header, attached to its bottom edge.
 export function DesktopNav({
   anchor,
   stars,
@@ -249,8 +238,6 @@ export function DesktopNav({
       </NavigationMenu.List>
 
       <NavigationMenu.Portal>
-        {/* The popup renders outside the header, so it carries the header's tracking location.
-            Its ::before covers the header below the triggers so the pointer can cross it. */}
         <NavigationMenu.Positioner
           anchor={anchor}
           data-cta-location="header"
@@ -276,10 +263,9 @@ export function DesktopNav({
   )
 }
 
-// Mobile menu rows: 48px touch targets on a hairline, the label in ink.
 export const menuRow =
   "flex h-12 items-center gap-3 border-b border-[#e8e8e8] text-base leading-6 font-medium text-[#0a0a0a] transition-colors active:text-[#6b6b6b] dark:border-[#222222] dark:text-white dark:active:text-[#a3a3a3]"
-// Rows and actions rise 4px into place one after another as the menu opens.
+
 export const menuItem =
   "translate-y-1 opacity-0 transition-[opacity,translate] duration-200 ease-out group-data-open:translate-y-0 group-data-open:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none"
 
@@ -305,7 +291,6 @@ function MobileRow({ item }: { item: NavItem }) {
   )
 }
 
-// The same menus as the desktop header, as sections that fold open one at a time.
 export function MobileNavMenus({ open, menus }: { open: boolean; menus: NavMenu[] }) {
   return (
     <Accordion.Root>

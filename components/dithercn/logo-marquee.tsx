@@ -11,43 +11,37 @@ import { ditherRamp } from "@/lib/dither/style"
 
 export interface MarqueeLogo {
   src: string
-  /** The brand name, read out by screen readers. */
+
   alt: string
-  /** Width over height. Set it to reserve space before the logo loads. */
+
   ratio?: number
-  /** Override the common height for compact product marks. */
+
   height?: number
-  /** Source mask, for artwork with light details inside a colored mark. */
+
   source?: DitheredLogoProps["source"]
-  /** Preserve a product mark's own colors when needed. */
+
   tone?: DitheredLogoProps["tone"]
-  /** Makes the logo a link. */
+
   href?: string
-  /** This logo's ink, overriding `color`. */
+
   color?: DitheredLogoProps["color"]
 }
 
-/** How the ends of the row meet the page. */
 export type MarqueeFade = "soft" | "dither" | "none"
 
 interface MarqueeLayout {
-  /** A single row that scrolls sideways. */
   variant?: "marquee"
-  /** Scroll speed in CSS pixels per second. Default 32. */
+
   speed?: number
-  /** Which way the row moves. Default `"left"`. */
+
   direction?: "left" | "right"
-  /**
-   * How the ends fade out: a smooth mask, a dithered one, or a hard edge.
-   * Both masks work on any background. Default `"soft"`.
-   */
+
   fade?: MarqueeFade
-  /** Width of each end's fade in CSS pixels. Default 96. */
+
   fadeWidth?: number
 }
 
 interface WallLayout {
-  /** A still grid of logos with hairline dividers. */
   variant: "wall"
   speed?: never
   direction?: never
@@ -63,32 +57,25 @@ export type LogoMarqueeProps = Omit<ComponentProps<"div">, "children"> &
     DitheredLogoProps,
     "color" | "tone" | "fill" | "outline" | "floor" | "matrix" | "cell" | "effect" | "period"
   > & {
-    /** The logos, in order. */
     logos: readonly MarqueeLogo[]
-    /** Names the list for screen readers. Default `"Logos"`. */
+
     label?: string
-    /** Logo height in CSS pixels. Default 28. */
+
     logoHeight?: number
-    /** Space between logos in the row, in CSS pixels. Default 64. */
+
     gap?: number
   }
 
-// Enough to fill a very wide screen with a short row of logos.
 const MAX_COPIES = 8
-// Seconds for the row to coast to a stop or back up to speed.
+
 const EASE_SECONDS = 0.45
-// Cell of the dithered fade, in CSS pixels.
+
 const FADE_CELL = 3
-// Row width, in CSS pixels, below which the still row switches to its phone
-// layout. The moving row's `@max-[639px]` classes must use the same limit.
+
 const COMPACT_WIDTH = 640
-// Logo size in the phone layout, relative to `logoHeight`.
+
 const COMPACT_SCALE = 0.75
 
-/**
- * A mask for both ends of the row: transparent at the edges, opaque
- * between. `dither` steps through Bayer levels instead of a smooth ramp.
- */
 const fadeMask = (fade: MarqueeFade, width: number): CSSProperties => {
   if (fade === "none") {
     return {}
@@ -106,7 +93,7 @@ const fadeMask = (fade: MarqueeFade, width: number): CSSProperties => {
       size: `${ramp.width * FADE_CELL}px ${ramp.height * FADE_CELL}px`,
     }
   }
-  // Dense towards the middle: the left tile is densest on its right.
+
   const left = tile("right")
   const right = tile("left")
   const span = Number.parseFloat(left.size)
@@ -126,11 +113,6 @@ const fadeMask = (fade: MarqueeFade, width: number): CSSProperties => {
   }
 }
 
-/**
- * Height and, when the logo has a ratio, an explicit width. Safari sizes a
- * flex item with `aspect-ratio` from the artwork's own width instead, which
- * stretches a logo and the gap around it.
- */
 const logoSize = (
   logo: MarqueeLogo,
   height: number,
@@ -149,7 +131,6 @@ const logoSize = (
   return { height: tall, width: logo.ratio ? tall * logo.ratio : undefined }
 }
 
-/** One logo, wrapped in a link when it has one. */
 const LogoItem = ({
   logo,
   height,
@@ -161,9 +142,9 @@ const LogoItem = ({
 }: {
   logo: MarqueeLogo
   height: number
-  /** Applied to a logo's own `height`, so overrides shrink with the row. */
+
   scale?: number
-  /** Size by the `--logo-scale` CSS variable, which the row sets per width. */
+
   fluid?: boolean
   hidden: boolean
   phase: number
@@ -201,7 +182,6 @@ const LogoItem = ({
   )
 }
 
-/** Measures one copy of the row and the visible width. */
 const useRowSize = (
   moving: boolean,
   rootRef: RefObject<HTMLElement | null>,
@@ -215,7 +195,6 @@ const useRowSize = (
       return
     }
     const measure = () => {
-      // Ignore floating-point noise from the translating row.
       const next = {
         group: moving && group ? Math.round(group.getBoundingClientRect().width * 64) / 64 : 0,
         root: Math.round(root.getBoundingClientRect().width * 64) / 64,
@@ -235,11 +214,6 @@ const useRowSize = (
   return size
 }
 
-/**
- * Runs the row as a looping Web Animation and eases its playback rate
- * towards 0 while held and back to 1 when let go, so it coasts instead of
- * stopping dead.
- */
 const useCoasting = ({
   trackRef,
   distance,
@@ -389,11 +363,6 @@ const Wall = ({
   </div>
 )
 
-/**
- * A row or wall of logos in one consistent dithered treatment. The row
- * loops seamlessly, coasts to a stop on hover and focus, pauses offscreen,
- * and holds still as a centred, wrapping row under reduced motion.
- */
 export const LogoMarquee = (props: LogoMarqueeProps) => {
   const {
     logos,
@@ -433,8 +402,7 @@ export const LogoMarquee = (props: LogoMarqueeProps) => {
   const layout: MarqueeLayout = props.variant === "wall" ? {} : props
   const moving = !(isWall || reducedMotion)
   const size = useRowSize(moving, rootRef, groupRef)
-  // Phone widths: smaller logos and tighter gaps keep about three logos in
-  // view, and the fade stays wide enough to soften a logo cut by the edge.
+
   const compact = size.root > 0 && size.root < COMPACT_WIDTH
   const rowGap = compact ? gap / 2 : gap
   const rowHeight = compact ? Math.round(logoHeight * COMPACT_SCALE) : logoHeight
@@ -510,9 +478,7 @@ export const LogoMarquee = (props: LogoMarqueeProps) => {
       }}
       onFocus={(event) => {
         onFocus?.(event)
-        // A tap focuses the link on some touch browsers. Holding the row
-        // for that would leave it stopped after the new tab opens, so only
-        // keyboard focus, which shows a ring, holds it.
+
         if (event.target.matches(":focus-visible")) {
           setFocused(true)
         }
@@ -524,11 +490,7 @@ export const LogoMarquee = (props: LogoMarqueeProps) => {
         }
       }}
     >
-      {/* Inline-size containment: the row's width must never feed back
-          into the box that decides how many copies it needs. */}
       <div
-        // Container queries size the row in CSS, so the phone layout applies
-        // on first paint instead of after hydration measures the row.
         className="overflow-hidden py-2 [--logo-scale:1] [--row-gap:var(--row-gap-wide)] [contain:inline-size] [transform:translateZ(0)] @max-[639px]:[--logo-scale:0.75] @max-[639px]:[--row-gap:var(--row-gap-narrow)]"
         style={
           {

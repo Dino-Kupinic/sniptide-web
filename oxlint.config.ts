@@ -7,6 +7,13 @@ export default defineConfig({
   globals: {
     Bun: "readonly",
   },
+  jsPlugins: [
+    ...(cloudflare.jsPlugins ?? []),
+    {
+      name: "local",
+      specifier: "./scripts/oxlint-no-comments.mjs",
+    },
+  ],
   ignorePatterns: [
     ...(cloudflare.ignorePatterns ?? []),
     ".next/**",
@@ -17,15 +24,15 @@ export default defineConfig({
   ],
   options: {
     ...cloudflare.options,
-    // Type-checking runs separately after `next typegen` via `bun run typecheck`.
     typeCheck: false,
   },
   rules: {
-    // Codebase conventions differ from @nkzw/oxlint-config stylistic defaults.
     "@nkzw/no-instanceof": "off",
     curly: "off",
     "import/consistent-type-specifier-style": "off",
     "import/no-namespace": "off",
+    "local/no-comments": "error",
+    "no-empty": ["error", { allowEmptyCatch: true }],
     "quality/no-array-filter-map": "off",
     "quality/no-conditional-empty-object-spread": "off",
     "quality/no-unsafe-dictionary-type": "off",
@@ -40,7 +47,6 @@ export default defineConfig({
   },
   overrides: [
     {
-      // Allow async event handlers on JSX attributes (errors are handled inside each handler).
       files: ["**/*.tsx"],
       rules: {
         "typescript/no-misused-promises": ["error", { checksVoidReturn: { attributes: false } }],
@@ -53,7 +59,6 @@ export default defineConfig({
       },
     },
     {
-      // Smoke-test script asserting arbitrary JSON payloads from discovery endpoints.
       files: ["scripts/check-agent-discovery.ts"],
       rules: {
         "typescript/no-unsafe-argument": "off",
@@ -63,7 +68,6 @@ export default defineConfig({
       },
     },
     {
-      // Match @cloudflare/oxlint-config test relaxations for mock calls in Bun tests.
       files: ["**/*.test.{ts,tsx}"],
       rules: {
         "typescript/no-unsafe-call": "off",
