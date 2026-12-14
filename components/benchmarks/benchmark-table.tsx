@@ -1,25 +1,25 @@
 import type { BenchmarkTable as Table } from "@/lib/benchmarks"
 
-
 export function figure(cell: string) {
   const text = cell.replaceAll(",", "").replace(/\s*%$/, "")
   return /^\d+(\.\d+)?$/.test(text) ? Number(text) : null
 }
 
-
-
-function winners(label: string, cells: string[]) {
+function places(label: string, cells: string[]) {
   const figures = cells.map(figure)
-  const known = figures.filter((value): value is number => value !== null)
-  if (known.length < 2 || known.every((value) => value === known[0])) return new Set<number>()
-  const best = /per second/i.test(label) ? Math.max(...known) : Math.min(...known)
-  return new Set(figures.flatMap((value, index) => (value === best ? [index] : [])))
+  const distinct = [...new Set(figures.filter((value): value is number => value !== null))]
+  if (distinct.length < 2) return new Map<number, number>()
+  distinct.sort((a, b) => (/per second/i.test(label) ? b - a : a - b))
+  const podium = distinct.slice(0, Math.min(3, distinct.length - 1))
+  return new Map(
+    figures.flatMap((value, index) => {
+      const place = value === null ? -1 : podium.indexOf(value)
+      return place < 0 ? [] : [[index, place + 1] as const]
+    }),
+  )
 }
 
-
-
-
-
+const placeNames = ["best", "second best", "third best"]
 
 export function BenchmarkTable({
   table,
@@ -28,8 +28,6 @@ export function BenchmarkTable({
 }: {
   table: Table
   caption: string
-  
-  
   wide?: boolean
 }) {
   return (
@@ -53,22 +51,25 @@ export function BenchmarkTable({
           </thead>
           <tbody>
             {table.rows.map((row) => {
-              const best = winners(row.label, row.cells)
+              const placed = places(row.label, row.cells)
               return (
                 <tr key={row.key}>
                   <th scope="row">
                     <div className="blog-cell">{row.label}</div>
                   </th>
-                  {row.cells.map((cell, index) => (
-                    <td
-                      key={table.tools[index]?.id ?? index}
-                      className={best.has(index) ? "benchmark-win" : undefined}
-                    >
-                      <div className="blog-cell">
-                        {best.has(index) ? <strong>{cell}</strong> : cell}
-                      </div>
-                    </td>
-                  ))}
+                  {row.cells.map((cell, index) => {
+                    const place = placed.get(index)
+                    return (
+                      <td key={table.tools[index]?.id ?? index} data-place={place}>
+                        <div className="blog-cell">
+                          {place === 1 ? <strong>{cell}</strong> : cell}
+                          {place ? (
+                            <span className="sr-only">, {placeNames[place - 1]}</span>
+                          ) : null}
+                        </div>
+                      </td>
+                    )
+                  })}
                 </tr>
               )
             })}

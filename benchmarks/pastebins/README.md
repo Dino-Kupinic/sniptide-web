@@ -95,6 +95,10 @@ Every tool runs with its defaults, with three exceptions that apply the same ide
   and its PostgreSQL apart as well as together. The whole-stack figures are what a self-hoster runs.
 - Sniptide and Opengist need an account to create a paste and the others do not, so their create
   path does more work, such as checking the session or token.
+- Sniptide keeps a public share page and raw read in memory for five seconds after it serves them,
+  already compressed, and answers repeat requests from there. The load test reads one paste, so
+  almost every request under load is served from that cache, as it would be for a link many people
+  open at once. A paste nobody opened in the last five seconds is rendered again.
 - GitHub-hosted runners share hardware with other jobs. Three rounds and medians reduce, but do not
   remove, that noise, so treat differences under about 10% as ties. Throughput can differ by a
   factor of two between runs on different runners, so compare tools within one run, never across
@@ -134,6 +138,9 @@ dependencies and the browser, runs both parts and writes `results/RESULTS.md`:
 
 The script puts the tools on the first half of the CPUs and the load generator on the other half.
 Pass `--quick` for a short check, or `--only sniptide,microbin` to measure some of the tools.
+Set `SNIPTIDE_IMAGE` to measure another Sniptide image than
+`ghcr.io/dino-kupinic/sniptide:latest`, such as one built from an unreleased commit. The workflow
+takes the same image as its `sniptide_image` input.
 
 To run it on the same kind of machine as the published results, fork the repository and start the
 Benchmark workflow from the Actions tab. It runs `.github/workflows/benchmark.yml` on a standard

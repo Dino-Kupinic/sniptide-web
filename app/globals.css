@@ -550,10 +550,32 @@ p {
   max-width: 15rem;
 }
 
-/* A row's best figure sits on a faint tint of the link blue, which is Tide Blue in light mode and
-   Tide Light in dark mode, so the bold figure stands out in both. */
-.blog-prose .benchmark-table td.benchmark-win {
-  background-color: color-mix(in oklab, var(--link) 10%, var(--background));
+/* A row's three best figures sit on a tint of the link blue, which is Tide Blue in light mode and
+   Tide Light in dark mode. The tint fades from the best figure, which is also bold, to the third,
+   and text keeps its contrast on all three. */
+.blog-prose .benchmark-table td[data-place="1"] {
+  background-color: color-mix(in oklab, var(--link) 18%, transparent);
+}
+
+.blog-prose .benchmark-table td[data-place="2"] {
+  background-color: color-mix(in oklab, var(--link) 9%, transparent);
+}
+
+.blog-prose .benchmark-table td[data-place="3"] {
+  background-color: color-mix(in oklab, var(--link) 4%, transparent);
+}
+
+/* A dark canvas needs a stronger tint for the same steps to read apart. */
+.dark .blog-prose .benchmark-table td[data-place="1"] {
+  background-color: color-mix(in oklab, var(--link) 30%, transparent);
+}
+
+.dark .blog-prose .benchmark-table td[data-place="2"] {
+  background-color: color-mix(in oklab, var(--link) 17%, transparent);
+}
+
+.dark .blog-prose .benchmark-table td[data-place="3"] {
+  background-color: color-mix(in oklab, var(--link) 8%, transparent);
 }
 
 @media (width >= 64rem) {
