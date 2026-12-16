@@ -40,23 +40,20 @@ function MenuRow({ item }: { item: NavItem }) {
       href={item.href}
       closeOnClick
       {...linkAttributes(item)}
-      className="group/row flex items-center gap-3 rounded-md p-2 outline-none transition-colors hover:bg-[#f4f4f4] focus-visible:bg-[#f4f4f4] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#2a26ec] dark:hover:bg-[#1c1c1c] dark:focus-visible:bg-[#1c1c1c] dark:focus-visible:outline-[#8f8cff]"
+      className="group/row flex items-center gap-4 rounded-md p-2.5 outline-none transition-colors hover:bg-[#f4f4f4] focus-visible:bg-[#f4f4f4] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#2a26ec] dark:hover:bg-[#1c1c1c] dark:focus-visible:bg-[#1c1c1c] dark:focus-visible:outline-[#8f8cff]"
     >
       <span
         className={cn(
-          "flex size-9 shrink-0 items-center justify-center rounded-md border bg-white transition-colors duration-150 group-hover/row:border-[#2a26ec] group-hover/row:bg-[#2a26ec] group-hover/row:text-white group-focus-visible/row:border-[#2a26ec] group-focus-visible/row:bg-[#2a26ec] group-focus-visible/row:text-white dark:bg-[#121111]",
+          "flex size-10 shrink-0 items-center justify-center rounded-md border bg-white transition-colors duration-150 group-hover/row:border-[#2a26ec] group-hover/row:bg-[#2a26ec] group-hover/row:text-white group-focus-visible/row:border-[#2a26ec] group-focus-visible/row:bg-[#2a26ec] group-focus-visible/row:text-white dark:bg-[#121111]",
           hairline,
           muted,
         )}
       >
         <Icon className="size-4" />
       </span>
-      <span className="flex min-w-0 flex-col">
-        <span className="flex items-center gap-1 text-sm leading-5 font-medium text-[#0a0a0a] dark:text-white">
-          {item.label}
-          {item.external && <ExternalMark />}
-        </span>
-        <span className={cn("text-[13px] leading-[18px]", muted)}>{item.description}</span>
+      <span className="flex min-w-0 items-center gap-1 font-heading text-xl leading-7 font-medium tracking-[-0.02em] text-[#0a0a0a] dark:text-white">
+        {item.label}
+        {item.external && <ExternalMark />}
       </span>
     </NavigationMenu.Link>
   )
@@ -75,7 +72,7 @@ function FeatureCard({ feature, stars }: { feature: NavFeature; stars: string | 
     >
       <FeatureVisual visual={feature.visual} stars={stars} />
       <span className="flex flex-1 flex-col gap-1 p-5">
-        <span className="text-sm leading-5 font-medium text-[#0a0a0a] dark:text-white">
+        <span className="font-heading text-xl leading-7 font-medium tracking-[-0.02em] text-[#0a0a0a] dark:text-white">
           {feature.label}
         </span>
         <span className={cn("text-[13px] leading-[18px]", muted)}>{feature.description}</span>
@@ -151,7 +148,7 @@ function MenuPanel({ menu, stars }: { menu: NavMenu; stars: string | null }) {
     <div className="mx-auto max-w-[1440px] px-10">
       <div
         className={cn(
-          "grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,24rem)] grid-rows-[1fr_auto] border-x",
+          "mx-auto grid max-w-248 bg-white dark:bg-[#0a0a0a] grid-cols-[minmax(0,20rem)_minmax(0,20rem)_minmax(0,22rem)] grid-rows-[1fr_auto] border-x",
           hairline,
         )}
       >
@@ -194,7 +191,7 @@ function MenuPanel({ menu, stars }: { menu: NavMenu; stars: string | null }) {
 }
 
 const content =
-  "transition-[opacity,translate] duration-(--duration) ease-(--easing) data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:data-[activation-direction=left]:-translate-x-6 data-starting-style:data-[activation-direction=right]:translate-x-6 data-ending-style:data-[activation-direction=left]:translate-x-6 data-ending-style:data-[activation-direction=right]:-translate-x-6 motion-reduce:transition-none"
+  "w-full transition-[opacity,translate] duration-(--duration) ease-(--easing) data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:data-[activation-direction=left]:-translate-x-4 data-starting-style:data-[activation-direction=right]:translate-x-4 data-ending-style:data-[activation-direction=left]:translate-x-4 data-ending-style:data-[activation-direction=right]:-translate-x-4 data-ending-style:duration-150 data-ending-style:ease-out motion-reduce:transition-none"
 
 export function DesktopNav({
   anchor,
@@ -254,7 +251,7 @@ export function DesktopNav({
             } as CSSProperties
           }
         >
-          <NavigationMenu.Popup className="relative h-(--popup-height) w-full origin-top overflow-hidden border-y border-[#e8e8e8] bg-white text-[#0a0a0a] shadow-(--float-shadow) outline-none transition-[opacity,height] duration-(--duration) ease-(--easing) data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-out motion-reduce:transition-none dark:border-[#222222] dark:bg-[#0a0a0a] dark:text-white">
+          <NavigationMenu.Popup className="relative h-(--popup-height) w-full origin-top overflow-hidden border-y border-[#e8e8e8] bg-white bg-[repeating-linear-gradient(135deg,#ebebeb_0_1px,transparent_1px_10px)] text-[#0a0a0a] shadow-(--float-shadow) outline-none transition-[opacity,height] duration-(--duration) ease-(--easing) data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-out motion-reduce:transition-none dark:border-[#222222] dark:bg-[#0a0a0a] dark:bg-[repeating-linear-gradient(135deg,#1c1c1c_0_1px,transparent_1px_10px)] dark:text-white">
             <NavigationMenu.Viewport className="relative size-full overflow-hidden" />
           </NavigationMenu.Popup>
         </NavigationMenu.Positioner>
@@ -280,7 +277,7 @@ function MobileRow({ item }: { item: NavItem }) {
       href={item.href}
       {...linkAttributes(item)}
       className={cn(
-        "flex h-11 items-center gap-3 text-sm leading-5 text-[#0a0a0a] transition-colors active:text-[#6b6b6b] dark:text-white dark:active:text-[#a3a3a3]",
+        "flex h-11 items-center gap-3 font-heading text-lg leading-6 font-medium tracking-[-0.01em] text-[#0a0a0a] transition-colors active:text-[#6b6b6b] dark:text-white dark:active:text-[#a3a3a3]",
         focusRing,
       )}
     >
