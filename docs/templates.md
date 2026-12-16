@@ -54,7 +54,7 @@ deploy, with no further step.
    files:
      - CLAUDE.md                    # paths under files/, in display order
    related: [agents-md, claude-code-skill]
-   post: claude-code-skills         # optional blog post slug
+   post: env-file                   # optional blog post slug
    ```
 
 3. Write the explanation: what each section does and when to change it, then one or two variants.
