@@ -145,46 +145,48 @@ function MenuStrip({ strip }: { strip: NavStrip }) {
 
 function MenuPanel({ menu, stars }: { menu: NavMenu; stars: string | null }) {
   return (
-    <div className="mx-auto max-w-[1440px] px-10">
-      <div
-        className={cn(
-          "mx-auto grid max-w-248 grid-cols-[minmax(0,20rem)_minmax(0,20rem)_minmax(0,22rem)] grid-rows-[1fr_auto] border-x",
-          hairline,
-        )}
-      >
-        {[menu.groups.slice(0, 1), menu.groups.slice(1)].map((column, index) => (
-          <div
-            key={column[0]?.label ?? index}
-            className={cn("row-start-1 flex min-w-0 flex-col", index > 0 && "border-l", hairline)}
-          >
-            {column.map((group, position) => (
-              <section
-                key={group.label}
-                className={cn("flex min-w-0 flex-col", position > 0 && "border-t", hairline)}
-              >
-                <p
-                  className={cn(
-                    "flex h-11 items-center border-b px-4 text-[13px] leading-[18px] font-medium text-[#0a0a0a] dark:text-white",
-                    hairline,
-                  )}
+    <div className="bg-[repeating-linear-gradient(135deg,#ebebeb_0_1px,transparent_1px_10px)] dark:bg-[repeating-linear-gradient(135deg,#1c1c1c_0_1px,transparent_1px_10px)]">
+      <div className="mx-auto max-w-[1440px] px-10">
+        <div
+          className={cn(
+            "mx-auto grid max-w-248 bg-white dark:bg-[#0a0a0a] grid-cols-[minmax(0,20rem)_minmax(0,20rem)_minmax(0,22rem)] grid-rows-[1fr_auto] border-x",
+            hairline,
+          )}
+        >
+          {[menu.groups.slice(0, 1), menu.groups.slice(1)].map((column, index) => (
+            <div
+              key={column[0]?.label ?? index}
+              className={cn("row-start-1 flex min-w-0 flex-col", index > 0 && "border-l", hairline)}
+            >
+              {column.map((group, position) => (
+                <section
+                  key={group.label}
+                  className={cn("flex min-w-0 flex-col", position > 0 && "border-t", hairline)}
                 >
-                  {group.label}
-                </p>
-                <ul className="flex flex-col gap-0.5 p-2 pb-4">
-                  {group.items.map((item) => (
-                    <li key={item.label}>
-                      <MenuRow item={item} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+                  <p
+                    className={cn(
+                      "flex h-11 items-center border-b px-4 text-[13px] leading-[18px] font-medium text-[#0a0a0a] dark:text-white",
+                      hairline,
+                    )}
+                  >
+                    {group.label}
+                  </p>
+                  <ul className="flex flex-col gap-0.5 p-2 pb-4">
+                    {group.items.map((item) => (
+                      <li key={item.label}>
+                        <MenuRow item={item} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          ))}
+          <div className={cn("col-start-3 row-span-2 row-start-1 min-w-0 border-l p-3", hairline)}>
+            <FeatureCard feature={menu.feature} stars={stars} />
           </div>
-        ))}
-        <div className={cn("col-start-3 row-span-2 row-start-1 min-w-0 border-l p-3", hairline)}>
-          <FeatureCard feature={menu.feature} stars={stars} />
+          <MenuStrip strip={menu.strip} />
         </div>
-        <MenuStrip strip={menu.strip} />
       </div>
     </div>
   )
