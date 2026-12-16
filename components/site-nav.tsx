@@ -148,7 +148,7 @@ function MenuPanel({ menu, stars }: { menu: NavMenu; stars: string | null }) {
     <div className="mx-auto max-w-[1440px] px-10">
       <div
         className={cn(
-          "grid max-w-248 grid-cols-[minmax(0,20rem)_minmax(0,20rem)_minmax(0,22rem)] grid-rows-[1fr_auto] border-x",
+          "mx-auto grid max-w-248 grid-cols-[minmax(0,20rem)_minmax(0,20rem)_minmax(0,22rem)] grid-rows-[1fr_auto] border-x",
           hairline,
         )}
       >
