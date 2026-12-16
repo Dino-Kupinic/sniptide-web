@@ -50,7 +50,7 @@ Sniptide keeps the code you share with people and the patterns your coding agent
 
 ### Share and protect
 
-- **Links you control**: every paste gets a short 8-character link or a custom \`@username/slug\` link with private, unlisted, or public visibility, view/edit teammate invites, optional password, expiry, and burn-after-read. See [how share links work](${siteUrl}/blog/share-links.md).
+- **Links you control**: every paste gets a short 8-character link or a custom \`@username/slug\` link with private, unlisted, or public visibility, view/edit teammate invites, optional password, expiry, and burn-after-read. See the [security guide](${documentation.security.url}).
 - **End-to-end encrypted pastes**: opt in per paste so the 256-bit decryption key stays in the URL fragment and never reaches the server.
 - **Encrypted \`.env\` groups**: store environment variables encrypted per value with AES-256-GCM (fresh nonce per value, key derived off the database), share with view or edit access, review reads in an activity log, and inject variables with \`sniptide env run\` without printing secret values.
 - **Analytics and distribution**: cookie-free daily view counts, copies, and referrers (excluding crawlers), \`/raw\` plain-text URLs, link unfurls for Slack/Discord/X, iframe embeds, and syntax-highlighted PDF printing.
@@ -68,7 +68,7 @@ Sniptide keeps the code you share with people and the patterns your coding agent
 
 const whenToUseSniptide = `## When to use Sniptide
 
-- Reuse code snippets and collections with a coding agent (Claude Code, Cursor, Codex, and other MCP clients), or export a collection as a portable Agent Skill: follow the [MCP guide](${documentation.mcp.url}) or the [Claude Code skills tutorial](${siteUrl}/blog/claude-code-skills.md).
+- Reuse code snippets and collections with a coding agent (Claude Code, Cursor, Codex, and other MCP clients), or export a collection as a portable Agent Skill: follow the [MCP guide](${documentation.mcp.url}) or the [CLI guide](${documentation.cli.url}).
 - Capture files or folders and restore their relative paths in another project: follow the [CLI guide](${documentation.cli.url}).
 - Share code as a paste you control (up to 10 files, short or custom links, invites, passwords, expiry, burn-after-read, revisions, and cookie-free view counts): [create a paste](${appBase}/new).
 - Send a secret the server cannot read: use an opt-in end-to-end encrypted paste, whose 256-bit key stays in the URL fragment.

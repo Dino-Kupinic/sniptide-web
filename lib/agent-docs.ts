@@ -15,6 +15,7 @@ export const documentation = {
   apiTokens: { title: "API tokens", url: "https://docs.sniptide.com/api-tokens" },
   cli: { title: "CLI", url: "https://docs.sniptide.com/cli" },
   selfHosting: { title: "Self-hosting", url: "https://docs.sniptide.com/self-hosting" },
+  security: { title: "Security", url: "https://docs.sniptide.com/security" },
 } as const
 
 export const mcpEndpoint = `${appBase}/api/mcp`

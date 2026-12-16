@@ -53,16 +53,20 @@ const nextConfig: NextConfig = {
       { source: "/docs/mcp", destination: documentation.mcp.url, permanent: true },
       { source: "/docs/auth", destination: documentation.oauth.url, permanent: true },
 
-      {
-        source: "/blog/add-mcp-server-cursor",
-        destination: "/blog/add-mcp-server-claude-code#the-same-server-in-cursor",
+      ...["add-mcp-server-claude-code", "add-mcp-server-cursor"].flatMap((slug) => [
+        { source: `/blog/${slug}`, destination: documentation.mcp.url, permanent: true },
+        { source: `/blog/${slug}.md`, destination: documentation.mcp.url, permanent: true },
+      ]),
+      ...["", ".md"].map((suffix) => ({
+        source: `/blog/claude-code-skills${suffix}`,
+        destination: "/templates/claude-code-skill",
         permanent: true,
-      },
-      {
-        source: "/blog/add-mcp-server-cursor.md",
-        destination: "/blog/add-mcp-server-claude-code.md",
+      })),
+      ...["", ".md"].map((suffix) => ({
+        source: `/blog/share-links${suffix}`,
+        destination: documentation.security.url,
         permanent: true,
-      },
+      })),
 
       {
         source: "/blog/docker-compose-env-file",
