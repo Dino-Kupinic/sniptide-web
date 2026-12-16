@@ -40,23 +40,20 @@ function MenuRow({ item }: { item: NavItem }) {
       href={item.href}
       closeOnClick
       {...linkAttributes(item)}
-      className="group/row flex items-center gap-3 rounded-md p-2 outline-none transition-colors hover:bg-[#f4f4f4] focus-visible:bg-[#f4f4f4] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#2a26ec] dark:hover:bg-[#1c1c1c] dark:focus-visible:bg-[#1c1c1c] dark:focus-visible:outline-[#8f8cff]"
+      className="group/row flex items-center gap-4 rounded-md p-2.5 outline-none transition-colors hover:bg-[#f4f4f4] focus-visible:bg-[#f4f4f4] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#2a26ec] dark:hover:bg-[#1c1c1c] dark:focus-visible:bg-[#1c1c1c] dark:focus-visible:outline-[#8f8cff]"
     >
       <span
         className={cn(
-          "flex size-9 shrink-0 items-center justify-center rounded-md border bg-white transition-colors duration-150 group-hover/row:border-[#2a26ec] group-hover/row:bg-[#2a26ec] group-hover/row:text-white group-focus-visible/row:border-[#2a26ec] group-focus-visible/row:bg-[#2a26ec] group-focus-visible/row:text-white dark:bg-[#121111]",
+          "flex size-10 shrink-0 items-center justify-center rounded-md border bg-white transition-colors duration-150 group-hover/row:border-[#2a26ec] group-hover/row:bg-[#2a26ec] group-hover/row:text-white group-focus-visible/row:border-[#2a26ec] group-focus-visible/row:bg-[#2a26ec] group-focus-visible/row:text-white dark:bg-[#121111]",
           hairline,
           muted,
         )}
       >
         <Icon className="size-4" />
       </span>
-      <span className="flex min-w-0 flex-col">
-        <span className="flex items-center gap-1 text-sm leading-5 font-medium text-[#0a0a0a] dark:text-white">
-          {item.label}
-          {item.external && <ExternalMark />}
-        </span>
-        <span className={cn("text-[13px] leading-[18px]", muted)}>{item.description}</span>
+      <span className="flex min-w-0 items-center gap-1 font-heading text-xl leading-7 font-medium tracking-[-0.02em] text-[#0a0a0a] dark:text-white">
+        {item.label}
+        {item.external && <ExternalMark />}
       </span>
     </NavigationMenu.Link>
   )
@@ -75,7 +72,7 @@ function FeatureCard({ feature, stars }: { feature: NavFeature; stars: string | 
     >
       <FeatureVisual visual={feature.visual} stars={stars} />
       <span className="flex flex-1 flex-col gap-1 p-5">
-        <span className="text-sm leading-5 font-medium text-[#0a0a0a] dark:text-white">
+        <span className="font-heading text-xl leading-7 font-medium tracking-[-0.02em] text-[#0a0a0a] dark:text-white">
           {feature.label}
         </span>
         <span className={cn("text-[13px] leading-[18px]", muted)}>{feature.description}</span>
@@ -280,7 +277,7 @@ function MobileRow({ item }: { item: NavItem }) {
       href={item.href}
       {...linkAttributes(item)}
       className={cn(
-        "flex h-11 items-center gap-3 text-sm leading-5 text-[#0a0a0a] transition-colors active:text-[#6b6b6b] dark:text-white dark:active:text-[#a3a3a3]",
+        "flex h-11 items-center gap-3 font-heading text-lg leading-6 font-medium tracking-[-0.01em] text-[#0a0a0a] transition-colors active:text-[#6b6b6b] dark:text-white dark:active:text-[#a3a3a3]",
         focusRing,
       )}
     >

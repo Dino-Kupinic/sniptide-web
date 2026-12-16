@@ -35,7 +35,6 @@ import { templatesPath } from "./templates"
 
 export type NavItem = {
   label: string
-  description: string
   href: string
   icon: ComponentType<{ className?: string }>
 
@@ -47,6 +46,7 @@ export type NavItem = {
 export type NavGroup = { label: string; items: NavItem[] }
 
 export type NavFeature = NavItem & {
+  description: string
   action: string
   visual: "templates" | "terminal" | "github"
 }
@@ -66,25 +66,21 @@ export const navMenus: NavMenu[] = [
         items: [
           {
             label: "Snippet library",
-            description: "Keep the code you reuse where agents can find it.",
             href: "#features",
             icon: LibraryBigIcon,
           },
           {
             label: "Folder sync",
-            description: "Save a folder once and pull it anywhere.",
             href: "#recipes",
             icon: FolderSyncIcon,
           },
           {
             label: "Revisions",
-            description: "Every edit is kept, so you can compare and go back.",
             href: docsPages.revisions,
             icon: HistoryIcon,
           },
           {
-            label: "Gist import",
-            description: "Bring your GitHub gists over in one step.",
+            label: "Import",
             href: docsPages.importGist,
             icon: DownloadIcon,
           },
@@ -95,25 +91,21 @@ export const navMenus: NavMenu[] = [
         items: [
           {
             label: "Sharing",
-            description: "Send any paste as a link with a password or expiry.",
             href: "#sharing",
             icon: Link2Icon,
           },
           {
             label: "Env sync",
-            description: "Share .env files without printing the keys.",
             href: "#secrets",
             icon: KeyRoundIcon,
           },
           {
             label: "Analytics",
-            description: "See how often each paste is opened.",
             href: docsPages.analytics,
             icon: ChartColumnIcon,
           },
           {
             label: "Live demo",
-            description: "Try the app as a guest, with no account to create.",
             href: links.demo,
             nofollow: true,
             icon: MonitorPlayIcon,
@@ -144,25 +136,21 @@ export const navMenus: NavMenu[] = [
         items: [
           {
             label: "MCP server",
-            description: "Let agents search, read and save snippets.",
             href: documentation.mcp.url,
             icon: PlugIcon,
           },
           {
             label: "CLI",
-            description: "Push and pull pastes from your terminal.",
             href: documentation.cli.url,
             icon: SquareTerminalIcon,
           },
           {
             label: "Extensions",
-            description: "Save and insert snippets from VS Code, Chrome and Raycast.",
             href: "#extensions",
             icon: BlocksIcon,
           },
           {
             label: "OAuth sign-in",
-            description: "Connect an agent without pasting a token.",
             href: documentation.oauth.url,
             icon: ShieldCheckIcon,
           },
@@ -173,19 +161,16 @@ export const navMenus: NavMenu[] = [
         items: [
           {
             label: "REST API",
-            description: "Read and write pastes over HTTP.",
             href: links.apiDocs,
             icon: BracesIcon,
           },
           {
             label: "SDKs",
-            description: "Call Sniptide from your own code.",
             href: docsPages.sdks,
             icon: PackageIcon,
           },
           {
             label: "Self-hosting",
-            description: "Run it on your own server with Docker.",
             href: links.selfHost,
             icon: ServerIcon,
           },
@@ -210,31 +195,26 @@ export const navMenus: NavMenu[] = [
         items: [
           {
             label: "Vision",
-            description: "Why Sniptide exists and where it is going.",
             href: "/vision",
             icon: TelescopeIcon,
           },
           {
             label: "Pricing",
-            description: "Sniptide Cloud and self-hosting are both free.",
             href: "/pricing",
             icon: WalletIcon,
           },
           {
             label: "Blog",
-            description: "Product news and notes on building Sniptide.",
             href: "/blog",
             icon: NewspaperIcon,
           },
           {
             label: "Templates",
-            description: "Copy agent files and config, from CLAUDE.md to Compose.",
             href: templatesPath,
             icon: LayoutTemplateIcon,
           },
           {
             label: "Contact",
-            description: "Reach us with a question or a bug.",
             href: "/contact",
             icon: MailIcon,
           },
@@ -245,13 +225,11 @@ export const navMenus: NavMenu[] = [
         items: [
           {
             label: "Brand guidelines",
-            description: "The logo, colors and type, and how to use them.",
             href: "/brand",
             icon: PaletteIcon,
           },
           {
             label: "Changelog",
-            description: "See what changed in each version.",
             href: "/changelog",
             icon: TagIcon,
           },
@@ -262,13 +240,11 @@ export const navMenus: NavMenu[] = [
         items: [
           {
             label: "Compare Sniptide",
-            description: "When another tool fits better, with a source for every fact.",
             href: "/compare",
             icon: ScaleIcon,
           },
           {
             label: "Benchmarks",
-            description: "Speed and footprint, measured the same way for every tool.",
             href: "/benchmarks",
             icon: GaugeIcon,
           },
