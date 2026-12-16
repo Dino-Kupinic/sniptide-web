@@ -83,7 +83,7 @@ export function FeatureVisual({
   return (
     <div
       aria-hidden="true"
-      className="relative h-40 overflow-hidden border-b border-[#e8e8e8] bg-[#fafafa] dark:border-[#262626] dark:bg-[#0c0b0b]"
+      className="relative h-24 overflow-hidden border-b border-[#e8e8e8] bg-[#fafafa] dark:border-[#262626] dark:bg-[#0c0b0b]"
     >
       {visual === "templates" && <TemplatesVisual />}
       {visual === "terminal" && <TerminalVisual />}

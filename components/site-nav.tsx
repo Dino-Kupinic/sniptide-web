@@ -71,12 +71,12 @@ function FeatureCard({ feature, stars }: { feature: NavFeature; stars: string | 
       )}
     >
       <FeatureVisual visual={feature.visual} stars={stars} />
-      <span className="flex flex-1 flex-col gap-1 p-5">
+      <span className="flex flex-1 flex-col gap-1 p-4">
         <span className="font-heading text-xl leading-7 font-medium tracking-[-0.02em] text-[#0a0a0a] dark:text-white">
           {feature.label}
         </span>
         <span className={cn("text-[13px] leading-[18px]", muted)}>{feature.description}</span>
-        <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm leading-5 font-medium text-[#2a26ec] dark:text-[#8f8cff]">
+        <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm leading-5 font-medium text-[#2a26ec] dark:text-[#8f8cff]">
           {feature.action}
           {feature.external ? (
             <>
@@ -170,7 +170,7 @@ function MenuPanel({ menu, stars }: { menu: NavMenu; stars: string | null }) {
                 >
                   {group.label}
                 </p>
-                <ul className="flex flex-col gap-0.5 p-2 pb-4">
+                <ul className="grid grid-cols-2 gap-0.5 p-2">
                   {group.items.map((item) => (
                     <li key={item.label}>
                       <MenuRow item={item} />
