@@ -145,55 +145,53 @@ function MenuStrip({ strip }: { strip: NavStrip }) {
 
 function MenuPanel({ menu, stars }: { menu: NavMenu; stars: string | null }) {
   return (
-    <div className="bg-[repeating-linear-gradient(135deg,#ebebeb_0_1px,transparent_1px_10px)] dark:bg-[repeating-linear-gradient(135deg,#1c1c1c_0_1px,transparent_1px_10px)]">
-      <div className="mx-auto max-w-[1440px] px-10">
-        <div
-          className={cn(
-            "mx-auto grid max-w-248 bg-white dark:bg-[#0a0a0a] grid-cols-[minmax(0,20rem)_minmax(0,20rem)_minmax(0,22rem)] grid-rows-[1fr_auto] border-x",
-            hairline,
-          )}
-        >
-          {[menu.groups.slice(0, 1), menu.groups.slice(1)].map((column, index) => (
-            <div
-              key={column[0]?.label ?? index}
-              className={cn("row-start-1 flex min-w-0 flex-col", index > 0 && "border-l", hairline)}
-            >
-              {column.map((group, position) => (
-                <section
-                  key={group.label}
-                  className={cn("flex min-w-0 flex-col", position > 0 && "border-t", hairline)}
+    <div className="mx-auto max-w-[1440px] px-10">
+      <div
+        className={cn(
+          "mx-auto grid max-w-248 bg-white dark:bg-[#0a0a0a] grid-cols-[minmax(0,20rem)_minmax(0,20rem)_minmax(0,22rem)] grid-rows-[1fr_auto] border-x",
+          hairline,
+        )}
+      >
+        {[menu.groups.slice(0, 1), menu.groups.slice(1)].map((column, index) => (
+          <div
+            key={column[0]?.label ?? index}
+            className={cn("row-start-1 flex min-w-0 flex-col", index > 0 && "border-l", hairline)}
+          >
+            {column.map((group, position) => (
+              <section
+                key={group.label}
+                className={cn("flex min-w-0 flex-col", position > 0 && "border-t", hairline)}
+              >
+                <p
+                  className={cn(
+                    "flex h-11 items-center border-b px-4 text-[13px] leading-[18px] font-medium text-[#0a0a0a] dark:text-white",
+                    hairline,
+                  )}
                 >
-                  <p
-                    className={cn(
-                      "flex h-11 items-center border-b px-4 text-[13px] leading-[18px] font-medium text-[#0a0a0a] dark:text-white",
-                      hairline,
-                    )}
-                  >
-                    {group.label}
-                  </p>
-                  <ul className="flex flex-col gap-0.5 p-2 pb-4">
-                    {group.items.map((item) => (
-                      <li key={item.label}>
-                        <MenuRow item={item} />
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-          ))}
-          <div className={cn("col-start-3 row-span-2 row-start-1 min-w-0 border-l p-3", hairline)}>
-            <FeatureCard feature={menu.feature} stars={stars} />
+                  {group.label}
+                </p>
+                <ul className="flex flex-col gap-0.5 p-2 pb-4">
+                  {group.items.map((item) => (
+                    <li key={item.label}>
+                      <MenuRow item={item} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </div>
-          <MenuStrip strip={menu.strip} />
+        ))}
+        <div className={cn("col-start-3 row-span-2 row-start-1 min-w-0 border-l p-3", hairline)}>
+          <FeatureCard feature={menu.feature} stars={stars} />
         </div>
+        <MenuStrip strip={menu.strip} />
       </div>
     </div>
   )
 }
 
 const content =
-  "transition-[opacity,translate] duration-(--duration) ease-(--easing) data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:data-[activation-direction=left]:-translate-x-6 data-starting-style:data-[activation-direction=right]:translate-x-6 data-ending-style:data-[activation-direction=left]:translate-x-6 data-ending-style:data-[activation-direction=right]:-translate-x-6 motion-reduce:transition-none"
+  "w-full transition-[opacity,translate] duration-(--duration) ease-(--easing) data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:data-[activation-direction=left]:-translate-x-4 data-starting-style:data-[activation-direction=right]:translate-x-4 data-ending-style:data-[activation-direction=left]:translate-x-4 data-ending-style:data-[activation-direction=right]:-translate-x-4 data-ending-style:duration-150 data-ending-style:ease-out motion-reduce:transition-none"
 
 export function DesktopNav({
   anchor,
@@ -253,7 +251,7 @@ export function DesktopNav({
             } as CSSProperties
           }
         >
-          <NavigationMenu.Popup className="relative h-(--popup-height) w-full origin-top overflow-hidden border-y border-[#e8e8e8] bg-white text-[#0a0a0a] shadow-(--float-shadow) outline-none transition-[opacity,height] duration-(--duration) ease-(--easing) data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-out motion-reduce:transition-none dark:border-[#222222] dark:bg-[#0a0a0a] dark:text-white">
+          <NavigationMenu.Popup className="relative h-(--popup-height) w-full origin-top overflow-hidden border-y border-[#e8e8e8] bg-white bg-[repeating-linear-gradient(135deg,#ebebeb_0_1px,transparent_1px_10px)] text-[#0a0a0a] shadow-(--float-shadow) outline-none transition-[opacity,height] duration-(--duration) ease-(--easing) data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-out motion-reduce:transition-none dark:border-[#222222] dark:bg-[#0a0a0a] dark:bg-[repeating-linear-gradient(135deg,#1c1c1c_0_1px,transparent_1px_10px)] dark:text-white">
             <NavigationMenu.Viewport className="relative size-full overflow-hidden" />
           </NavigationMenu.Popup>
         </NavigationMenu.Positioner>
