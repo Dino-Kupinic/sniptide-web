@@ -1,6 +1,7 @@
 import posthog from "posthog-js"
 
 import { isAnalyticsExcluded } from "@/lib/analytics-preference"
+import { isChunkLoadEvent, isReloadingForChunk } from "@/lib/chunk-reload"
 import {
   consentCookieDomain,
   consentLabel,
@@ -13,6 +14,7 @@ import { isSectionSeen, newMilestones, outboundHost, scrollPercent } from "@/lib
 import {
   countryPath,
   deploymentEnvironment,
+  isIgnoredException,
   isProductionHost,
   posthogHost,
   posthogKey,
@@ -74,7 +76,8 @@ function init() {
     disable_session_recording: !consent?.replay,
     disable_surveys: true,
     before_send: (event) => {
-      if (!event || isAnalyticsExcluded()) return null
+      if (!event || isAnalyticsExcluded() || isIgnoredException(event)) return null
+      if (isReloadingForChunk() && isChunkLoadEvent(event)) return null
       event.properties.surface = "marketing"
       event.properties.consent = consentLabel(consent)
       event.properties.environment = environment

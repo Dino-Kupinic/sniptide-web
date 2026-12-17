@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 
 import { readDitherCell } from "@/lib/dither/color"
 import { useInView } from "@/lib/dither/motion"
+import { observeResize } from "@/lib/resize-observer"
 export interface DitherGrid {
   readonly columns: number
   readonly rows: number
@@ -125,9 +126,7 @@ export const useDitherGrid = (
       setGrid((current) => (sameGrid(current, next) ? current : next))
     }
     measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
-    return () => observer.disconnect()
+    return observeResize(el, measure)
   }, [ref, cell, minColumns])
 
   return grid

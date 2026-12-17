@@ -11,6 +11,7 @@ import {
 } from "@/components/extension-replicas"
 import { SectionHeading } from "@/components/section-heading"
 import { docsPages } from "@/lib/links"
+import { observeResize } from "@/lib/resize-observer"
 
 const tools: { replica: ComponentType; title: string; text: string; href: string }[] = [
   {
@@ -49,10 +50,11 @@ function useTrack() {
   const update = useCallback(() => {
     const track = ref.current
     if (!track) return
-    setEdges({
-      start: track.scrollLeft <= 1,
-      end: track.scrollLeft + track.clientWidth >= track.scrollWidth - 1,
-    })
+    const start = track.scrollLeft <= 1
+    const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1
+    setEdges((current) =>
+      current.start === start && current.end === end ? current : { start, end },
+    )
   }, [])
 
   useEffect(() => {
@@ -60,11 +62,10 @@ function useTrack() {
     if (!track) return
     update()
     track.addEventListener("scroll", update, { passive: true })
-    const observer = new ResizeObserver(update)
-    observer.observe(track)
+    const stopResize = observeResize(track, update)
     return () => {
       track.removeEventListener("scroll", update)
-      observer.disconnect()
+      stopResize()
     }
   }, [update])
 
