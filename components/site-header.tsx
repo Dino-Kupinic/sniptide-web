@@ -169,7 +169,7 @@ export function SiteHeader({
           </a>
           <span
             aria-hidden="true"
-            className="mx-1 hidden h-5 border-r border-[#e8e8e8] lg:block dark:border-[#2f2c2c]"
+            className="mx-1 hidden h-5 border-e border-[#e8e8e8] lg:block dark:border-[#2f2c2c]"
           />
           <a
             href={links.signIn}
@@ -199,7 +199,7 @@ export function SiteHeader({
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(!mobileOpen)}
             className={cn(
-              "-mr-3 flex size-10 items-center justify-center rounded-lg transition-colors hover:bg-[#f4f4f4] lg:hidden dark:hover:bg-[#1c1c1c]",
+              "-me-3 flex size-10 items-center justify-center rounded-lg transition-colors hover:bg-[#f4f4f4] lg:hidden dark:hover:bg-[#1c1c1c]",
               focusRing,
             )}
           >
@@ -252,7 +252,7 @@ export function SiteHeader({
               >
                 <GitHubMark className="size-4" />
                 <span>GitHub</span>
-                <span className="ml-auto text-sm leading-5 font-medium text-[#6b6b6b] tabular-nums dark:text-[#a3a3a3]">
+                <span className="ms-auto text-sm leading-5 font-medium text-[#6b6b6b] tabular-nums dark:text-[#a3a3a3]">
                   <StarCount formattedStars={formattedStars} />
                 </span>
               </a>

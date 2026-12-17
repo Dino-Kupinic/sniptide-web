@@ -25,7 +25,7 @@ export function Cta({ stars }: { stars: number | null }) {
       </h2>
 
       <div className="grid border-t border-[#e8e8e8] md:grid-cols-2 dark:border-[#262626]">
-        <div className="flex flex-col gap-5 py-8 md:border-r md:border-[#e8e8e8] md:py-10 md:pr-12 dark:md:border-[#262626]">
+        <div className="flex flex-col gap-5 py-8 md:border-e md:border-[#e8e8e8] md:py-10 md:pe-12 dark:md:border-[#262626]">
           <div className="flex flex-col gap-2">
             <h3 className="text-xl leading-7 font-semibold">Use sniptide.com</h3>
             <p className="max-w-120 text-base leading-6.5 text-[#6b6b6b] dark:text-[#a3a3a3]">
@@ -47,9 +47,11 @@ export function Cta({ stars }: { stars: number | null }) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 border-t border-[#e8e8e8] py-8 md:border-t-0 md:py-10 md:pl-12 dark:border-[#262626]">
+        <div className="flex flex-col gap-5 border-t border-[#e8e8e8] py-8 md:border-t-0 md:py-10 md:ps-12 dark:border-[#262626]">
           <div className="flex flex-col gap-2">
-            <h3 className="text-xl leading-7 font-semibold">Run it on your own server</h3>
+            <h3 className="text-xl leading-7 font-semibold text-balance">
+              Run it on your own server
+            </h3>
             <p className="max-w-120 text-base leading-6.5 text-[#6b6b6b] dark:text-[#a3a3a3]">
               One image and a database give you the app, the API and the MCP endpoint. Sniptide is
               open source under AGPL-3.0.

@@ -1,5 +1,6 @@
 "use client"
 
+import { cn } from "@sniptide/ui/lib/utils"
 import { ArrowUpRightIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 
@@ -52,10 +53,13 @@ export function StatusBadge() {
             href={report.url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${pill} transition-colors hover:bg-[#f4f4f4] focus-visible:ring-2 focus-visible:ring-[#2a26ec]/40 focus-visible:outline-none dark:hover:bg-[#1a1919] dark:focus-visible:ring-[#8f8cff]/40`}
+            className={cn(
+              pill,
+              "transition-colors hover:bg-[#f4f4f4] focus-visible:ring-2 focus-visible:ring-[#2a26ec]/40 focus-visible:outline-none dark:hover:bg-[#1a1919] dark:focus-visible:ring-[#8f8cff]/40",
+            )}
           >
             {content}
-            <ArrowUpRightIcon aria-hidden="true" className="-mr-0.5 size-3.5 opacity-60" />
+            <ArrowUpRightIcon aria-hidden="true" className="-me-0.5 size-3.5 opacity-60" />
             <span className="sr-only">(status page, opens in a new tab)</span>
           </a>
         ) : (

@@ -166,7 +166,7 @@ export function Step({ className, children, ...props }: HTMLAttributes<HTMLLIEle
     <li
       {...props}
       className={cn(
-        "relative [counter-increment:step] before:absolute before:top-0 before:-left-[2.6875rem] before:flex before:size-7 before:items-center before:justify-center before:rounded-md before:border before:bg-background before:font-mono before:text-[0.8125rem] before:text-foreground before:tabular-nums before:content-[counter(step)]",
+        "relative [counter-increment:step] before:absolute before:top-0 before:-inset-s-[2.6875rem] before:flex before:size-7 before:items-center before:justify-center before:rounded-md before:border before:bg-background before:font-mono before:text-[0.8125rem] before:text-foreground before:tabular-nums before:content-[counter(step)]",
         "text-[0.9375rem] leading-6 [&>:first-child]:mt-0 [&>*+*]:mt-2 [&_a]:font-medium [&_a]:underline [&_a]:decoration-link/45 [&_a]:underline-offset-4 [&_:not(pre)>code]:rounded-md [&_:not(pre)>code]:bg-muted [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.8125em] [&>[data-code-block]]:mt-3 [&>h3]:font-heading [&>h3]:text-lg [&>h3]:leading-7 [&>h3]:font-medium [&>h3]:tracking-[-0.02em]",
         className,
       )}

@@ -198,7 +198,7 @@ export function ZoomImage({ src, darkSrc, alt, width, height, className }: ZoomI
             >
               <RotateCcwIcon className="size-4" />
             </button>
-            <Dialog.Close aria-label="Close" className={cn(tool, "ml-2")}>
+            <Dialog.Close aria-label="Close" className={cn(tool, "ms-2")}>
               <XIcon className="size-4" />
             </Dialog.Close>
           </div>

@@ -1,6 +1,7 @@
 "use client"
 
 import { Menu } from "@base-ui/react/menu"
+import { cn } from "@sniptide/ui/lib/utils"
 import { ArrowRightIcon, CheckIcon, ChevronDownIcon, CopyIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 
@@ -36,13 +37,16 @@ export function AgentSetupMenu() {
 
   return (
     <Menu.Root modal={false}>
-      <Menu.Trigger className="raised-button group active:transform-none active:shadow-[0_2px_0_0_var(--button-depth)] flex h-12 items-center justify-center gap-3 bg-[#f2f2f2] [--button-depth:#d0d0d0] dark:[--button-depth:#383838] pr-4.5 pl-4 text-base leading-5 font-semibold text-[#0a0a0a] hover:bg-[#e8e8e8] data-popup-open:bg-[#e8e8e8] dark:bg-[#1c1c1c] dark:text-white dark:hover:bg-[#262626] dark:data-popup-open:bg-[#262626]">
+      <Menu.Trigger className="raised-button group active:transform-none active:shadow-[0_2px_0_0_var(--button-depth)] flex h-12 items-center justify-center gap-3 bg-[#f2f2f2] [--button-depth:#d0d0d0] dark:[--button-depth:#383838] pe-4.5 ps-4 text-base leading-5 font-semibold text-[#0a0a0a] hover:bg-[#e8e8e8] data-popup-open:bg-[#e8e8e8] dark:bg-[#1c1c1c] dark:text-white dark:hover:bg-[#262626] dark:data-popup-open:bg-[#262626]">
         <span className="flex items-center">
           {agents.map((agent, index) => (
             <AgentMark
               key={agent.id}
               agent={agent.id}
-              className={`size-6 ring-2 ring-[#f2f2f2] transition-[box-shadow] group-hover:ring-[#e8e8e8] group-data-popup-open:ring-[#e8e8e8] dark:ring-[#1c1c1c] dark:group-hover:ring-[#262626] dark:group-data-popup-open:ring-[#262626] ${index > 0 ? "-ml-1" : ""}`}
+              className={cn(
+                "size-6 ring-2 ring-[#f2f2f2] transition-[box-shadow] group-hover:ring-[#e8e8e8] group-data-popup-open:ring-[#e8e8e8] dark:ring-[#1c1c1c] dark:group-hover:ring-[#262626] dark:group-data-popup-open:ring-[#262626]",
+                index > 0 && "-ms-1",
+              )}
             />
           ))}
         </span>

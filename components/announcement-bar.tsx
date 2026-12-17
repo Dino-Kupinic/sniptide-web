@@ -24,7 +24,7 @@ export function AnnouncementBar({ announcement }: { announcement: Announcement }
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 backdrop-blur-[1px]" />
       <a
         href={href}
-        className="group mx-auto flex min-h-8 max-w-[1440px] items-center justify-center gap-3 py-1.5 pr-12 pl-5 text-center text-sm leading-5 font-medium outline-none focus-visible:underline md:px-14"
+        className="group mx-auto flex min-h-8 max-w-[1440px] items-center justify-center gap-3 py-1.5 pe-12 ps-5 text-center text-sm leading-5 font-medium outline-none focus-visible:underline md:px-14"
       >
         <span className="min-w-0 text-pretty">{title}</span>
         <span aria-hidden className="hidden h-3.5 w-px shrink-0 bg-white/40 sm:block" />

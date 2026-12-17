@@ -121,7 +121,7 @@ function MenuStrip({ strip }: { strip: NavStrip }) {
             {strip.note}
           </span>
         )}
-        <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-sm leading-5 font-medium text-[#2a26ec] dark:text-[#8f8cff]">
+        <span className="ms-auto inline-flex shrink-0 items-center gap-1 text-sm leading-5 font-medium text-[#2a26ec] dark:text-[#8f8cff]">
           Read
           <ArrowRightIcon
             aria-hidden="true"
@@ -155,7 +155,7 @@ function MenuPanel({ menu, stars }: { menu: NavMenu; stars: string | null }) {
         {[menu.groups.slice(0, 1), menu.groups.slice(1)].map((column, index) => (
           <div
             key={column[0]?.label ?? index}
-            className={cn("row-start-1 flex min-w-0 flex-col", index > 0 && "border-l", hairline)}
+            className={cn("row-start-1 flex min-w-0 flex-col", index > 0 && "border-s", hairline)}
           >
             {column.map((group, position) => (
               <section
@@ -181,7 +181,7 @@ function MenuPanel({ menu, stars }: { menu: NavMenu; stars: string | null }) {
             ))}
           </div>
         ))}
-        <div className={cn("col-start-3 row-span-2 row-start-1 min-w-0 border-l p-3", hairline)}>
+        <div className={cn("col-start-3 row-span-2 row-start-1 min-w-0 border-s p-3", hairline)}>
           <FeatureCard feature={menu.feature} stars={stars} />
         </div>
         <MenuStrip strip={menu.strip} />
@@ -203,7 +203,7 @@ export function DesktopNav({
   menus: NavMenu[]
 }) {
   return (
-    <NavigationMenu.Root aria-label="Main navigation" className="-ml-3 hidden lg:block">
+    <NavigationMenu.Root aria-label="Main navigation" className="-ms-3 hidden lg:block">
       <NavigationMenu.List className="flex items-center gap-1 whitespace-nowrap">
         {menus.map((menu) => (
           <NavigationMenu.Item key={menu.label}>
@@ -295,7 +295,7 @@ export function MobileNavMenus({ open, menus }: { open: boolean; menus: NavMenu[
         <Accordion.Item key={menu.label} className={menuItem} style={staggerStyle(open, index)}>
           <Accordion.Header render={<div />}>
             <Accordion.Trigger
-              className={cn(menuRow, "group/trigger w-full justify-between text-left", focusRing)}
+              className={cn(menuRow, "group/trigger w-full justify-between text-start", focusRing)}
             >
               {menu.label}
               <ChevronDownIcon

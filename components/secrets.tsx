@@ -31,9 +31,9 @@ export function Secrets() {
     <section
       id="secrets"
       data-cta-location="secrets"
-      className="relative flex scroll-mt-4 flex-col gap-10 overflow-clip bg-[#0a0a0a] section-frame *:relative py-16 text-white [--button-focus:#8f8cff] md:gap-14 md:py-20 xl:py-30"
+      className="relative flex scroll-mt-4 flex-col gap-10 overflow-clip bg-[#0a0a0a] section-frame [&>:not([data-life-field])]:relative py-16 text-white [--button-focus:#8f8cff] md:gap-14 md:py-20 xl:py-30"
     >
-      <LifeField live="#f6a9d3" trail="#2a26ec" density={0.06} className="!absolute opacity-25" />
+      <LifeField live="#f6a9d3" trail="#2a26ec" density={0.06} className="opacity-25" />
       <SectionHeading
         claim="Your .env files stay in sync."
         reason="Agents use the keys and never print them."
@@ -47,7 +47,7 @@ export function Secrets() {
           crop
           className="border-[#262626] lg:w-[66%]"
         />
-        <div className="lg:absolute lg:right-0 lg:bottom-0 lg:w-[46%]">
+        <div className="lg:absolute lg:inset-e-0 lg:bottom-0 lg:w-[46%]">
           <EnvTerminal />
         </div>
       </figure>

@@ -90,7 +90,7 @@ export function TemplateIndex({ templates }: { templates: IndexTemplate[] }) {
         <div className="relative lg:w-72 lg:shrink-0">
           <SearchIcon
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute top-1/2 inset-s-3 size-4 -translate-y-1/2 text-muted-foreground"
           />
           <input
             type="search"
@@ -105,7 +105,7 @@ export function TemplateIndex({ templates }: { templates: IndexTemplate[] }) {
               type="button"
               onClick={() => search("")}
               aria-label="Clear search"
-              className="absolute top-1/2 right-1.5 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-link"
+              className="absolute top-1/2 inset-e-1.5 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-link"
             >
               <XIcon className="size-4" />
             </button>

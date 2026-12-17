@@ -66,7 +66,7 @@ export function Recipes() {
               </li>
             ))}
           </ol>
-          <p className="border-t border-[#e8e8e8] pt-6 pl-10 dark:border-[#262626] text-base leading-6.5 text-[#6b6b6b] dark:text-[#a3a3a3]">
+          <p className="border-t border-[#e8e8e8] pt-6 ps-10 dark:border-[#262626] text-base leading-6.5 text-[#6b6b6b] dark:text-[#a3a3a3]">
             <code className="font-mono text-[15px] text-[#1b1919] dark:text-[#f5f5f5]">
               sniptide skill components
             </code>{" "}
@@ -78,7 +78,7 @@ export function Recipes() {
               Read the CLI guide
             </a>
           </p>
-          <p className="pl-10 text-base leading-6.5 text-[#6b6b6b] dark:text-[#a3a3a3]">
+          <p className="ps-10 text-base leading-6.5 text-[#6b6b6b] dark:text-[#a3a3a3]">
             For a new project, start from one of the{" "}
             <a
               href="/templates"

@@ -1,5 +1,6 @@
 "use client"
 
+import { cn } from "@sniptide/ui/lib/utils"
 import { ChevronRightIcon } from "lucide-react"
 import { type ReactNode, useEffect, useRef, useState } from "react"
 
@@ -33,7 +34,10 @@ function VersionLink({ entry, muted }: { entry: ChangelogEntry; muted?: boolean 
   return (
     <a
       href={`#${releaseAnchor(entry.version)}`}
-      className={`font-mono text-sm leading-5 tabular-nums hover:text-link ${muted ? "text-muted-foreground" : "text-foreground"}`}
+      className={cn(
+        "font-mono text-sm leading-5 tabular-nums hover:text-link",
+        muted ? "text-muted-foreground" : "text-foreground",
+      )}
     >
       v{entry.version}
     </a>
@@ -62,7 +66,7 @@ function ReleaseLinks({ entry }: { entry: ChangelogEntry }) {
 function Release({ entry }: { entry: RenderedEntry }) {
   const id = releaseAnchor(entry.version)
   return (
-    <li id={id} className={`${row} scroll-mt-24 border-t py-8 md:py-12`}>
+    <li id={id} className={cn(row, "scroll-mt-24 border-t py-8 md:py-12")}>
       <div className="flex flex-wrap items-baseline gap-x-3 self-start md:sticky md:top-24 md:flex-col md:gap-1">
         <VersionLink entry={entry} />
         <time dateTime={entry.date} className="text-sm leading-5 text-muted-foreground">
@@ -85,7 +89,7 @@ function MaintenanceRow({ entry, nested }: { entry: RenderedEntry; nested?: bool
   return (
     <div
       id={releaseAnchor(entry.version)}
-      className={`${row} scroll-mt-24 ${nested ? "py-3" : "border-t py-5"}`}
+      className={cn(row, "scroll-mt-24", nested ? "py-3" : "border-t py-5")}
     >
       <div className="flex flex-wrap items-baseline gap-x-3 md:flex-col md:gap-1">
         <VersionLink entry={entry} muted />
@@ -101,7 +105,7 @@ function MaintenanceRow({ entry, nested }: { entry: RenderedEntry; nested?: bool
           <a
             key={number}
             href={`https://github.com/${releasesRepo}/pull/${number}`}
-            className="ml-2 font-mono text-[13px] whitespace-nowrap hover:text-link"
+            className="ms-2 font-mono text-[13px] whitespace-nowrap hover:text-link"
           >
             #{number}
           </a>
@@ -126,7 +130,10 @@ function MaintenanceGroup({
     <li className="border-t">
       <details open={open} onToggle={(event) => onToggle(event.currentTarget.open)}>
         <summary
-          className={`${row} group cursor-pointer list-none py-5 [&::-webkit-details-marker]:hidden`}
+          className={cn(
+            row,
+            "group cursor-pointer list-none py-5 [&::-webkit-details-marker]:hidden",
+          )}
         >
           <span className="flex flex-wrap items-baseline gap-x-3 md:flex-col md:gap-1">
             <span className="font-mono text-sm leading-5 text-muted-foreground tabular-nums">
@@ -139,7 +146,10 @@ function MaintenanceGroup({
           <span className="flex items-center gap-1.5 text-[15px] leading-6 text-muted-foreground group-hover:text-foreground">
             <ChevronRightIcon
               aria-hidden
-              className={`size-4 transition-transform duration-150 motion-reduce:transition-none ${open ? "rotate-90" : ""}`}
+              className={cn(
+                "size-4 transition-transform duration-150 motion-reduce:transition-none",
+                open && "rotate-90",
+              )}
             />
             {entries.length} maintenance releases
           </span>
@@ -234,7 +244,7 @@ export function ChangelogList({ units }: { units: RenderedUnit[] }) {
           ref={sentinel}
           type="button"
           onClick={() => setCount((value) => value + pageSize)}
-          className={`self-center text-sm leading-5 ${textLink}`}
+          className={cn("self-center text-sm leading-5", textLink)}
         >
           Show older releases
         </button>

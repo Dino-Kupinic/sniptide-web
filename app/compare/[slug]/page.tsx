@@ -81,7 +81,9 @@ export default async function Page({ params }: Props) {
             data is public in <a href={competitorDataPath}>competitors.json</a>.
           </p>
 
-          <h2 id="who-each-tool-is-for">Who each tool is for</h2>
+          <h2 id="who-each-tool-is-for" className="text-balance">
+            Who each tool is for
+          </h2>
           <p>{page.forThem}</p>
           <p>{page.forSniptide}</p>
 

@@ -11,7 +11,7 @@ export function AgentDocPage({ document }: { document: AgentDocument }) {
       </a>
       <header className="border-b border-[#e8e8e8] px-5 py-4 md:px-10 dark:border-[#222222]">
         <Link href="/home" aria-label="Sniptide home" className="inline-flex items-center gap-2">
-          <LogoMark className="h-6 w-6 text-[#2a26ec] dark:text-white" />
+          <LogoMark className="size-6 text-[#2a26ec] dark:text-white" />
           <Wordmark className="h-5 w-28" />
         </Link>
         <nav aria-label="Documentation" className="mt-5 flex flex-wrap gap-5 text-sm">
@@ -47,7 +47,7 @@ export function AgentDocPage({ document }: { document: AgentDocument }) {
               <p key={paragraph}>{paragraph}</p>
             ))}
             {section.items && (
-              <ul className="list-disc space-y-3 pl-5">
+              <ul className="list-disc space-y-3 ps-5">
                 {section.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

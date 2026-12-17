@@ -1,3 +1,4 @@
+import { cn } from "@sniptide/ui/lib/utils"
 import { BanIcon, ChartColumnIcon, CheckIcon, CookieIcon } from "lucide-react"
 import type { ReactNode } from "react"
 
@@ -198,7 +199,7 @@ export default function Page() {
                 </div>
                 <a
                   href={plan.action.href}
-                  className={`${plan.action.className} mt-auto self-start`}
+                  className={cn(plan.action.className, "mt-auto self-start")}
                 >
                   {plan.action.label}
                 </a>
@@ -210,18 +211,18 @@ export default function Page() {
         <section aria-labelledby="compare" className="mt-16 md:mt-20">
           <h2
             id="compare"
-            className="font-heading text-2xl leading-8 font-medium tracking-[-0.02em]"
+            className="font-heading text-2xl leading-8 font-medium tracking-[-0.02em] text-balance"
           >
             What each one includes
           </h2>
           <div className="mt-6">
-            <table className="w-full table-fixed border-collapse text-left text-[0.9375rem] leading-6">
+            <table className="w-full table-fixed border-collapse text-start text-[0.9375rem] leading-6">
               <thead>
                 <tr className="border-b">
-                  <th scope="col" className="w-[40%] py-3 pr-4 font-medium max-sm:w-[36%]">
+                  <th scope="col" className="w-[40%] py-3 pe-4 font-medium max-sm:w-[36%]">
                     <span className="sr-only">Feature</span>
                   </th>
-                  <th scope="col" className="py-3 pr-4 font-medium">
+                  <th scope="col" className="py-3 pe-4 font-medium">
                     Sniptide Cloud
                   </th>
                   <th scope="col" className="py-3 font-medium">
@@ -232,10 +233,10 @@ export default function Page() {
               <tbody>
                 {rows.map((row) => (
                   <tr key={row.label} className="border-b">
-                    <th scope="row" className="py-3 pr-4 font-normal text-muted-foreground">
+                    <th scope="row" className="py-3 pe-4 font-normal text-muted-foreground">
                       {row.label}
                     </th>
-                    <td className="py-3 pr-4">
+                    <td className="py-3 pe-4">
                       <Value cell={row.cloud} />
                     </td>
                     <td className="py-3">

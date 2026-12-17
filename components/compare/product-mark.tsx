@@ -1,3 +1,4 @@
+import { cn } from "@sniptide/ui/lib/utils"
 import Image from "next/image"
 
 import { LogoMark } from "@/components/brand"
@@ -70,7 +71,7 @@ function ProductMark({ id, name }: { id: string; name?: string }) {
           alt=""
           width={32}
           height={32}
-          className={`size-7 md:size-8 ${file.className ?? ""}`}
+          className={cn("size-7 md:size-8", file.className)}
           unoptimized
         />
       </span>

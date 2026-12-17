@@ -219,7 +219,9 @@ export default function Page() {
             gap to them is that difference.
           </p>
 
-          <h2 id="self-hosted">Self-hosted on one machine</h2>
+          <h2 id="self-hosted" className="text-balance">
+            Self-hosted on one machine
+          </h2>
           <p>
             The five tools that can be self-hosted ran one at a time on the same {environment.cpu}{" "}
             runner, each limited to two CPUs and 2 GiB of memory, with the load generator on the
@@ -235,7 +237,9 @@ export default function Page() {
             table={footprintTable}
             caption={`${db?.name ?? "The database"} takes ${databaseShare ?? "part"} percent of Sniptide's cold start, and the app alone is still the largest of the five.`}
           />
-          <h2 id="where-sniptide-is-faster">Where Sniptide is faster</h2>
+          <h2 id="where-sniptide-is-faster" className="text-balance">
+            Where Sniptide is faster
+          </h2>
           <ul>
             <li>
               Against GitHub Gist, its hosted share page showed its code in{" "}
@@ -270,7 +274,9 @@ export default function Page() {
             </li>
           </ul>
 
-          <h2 id="what-the-features-cost">What the features cost</h2>
+          <h2 id="what-the-features-cost" className="text-balance">
+            What the features cost
+          </h2>
           <p>
             Sniptide has {features} of the {featureTotal} features on the{" "}
             <a href={comparePath}>comparison pages</a>, and the next tool, {runnerUp?.name}, has{" "}
@@ -299,7 +305,9 @@ export default function Page() {
             For the smallest box that turns text into a link, MicroBin or PrivateBin fits better.
           </p>
 
-          <h2 id="method">How it was measured</h2>
+          <h2 id="method" className="text-balance">
+            How it was measured
+          </h2>
           <ul>
             <li>
               Every tool stores the same 1.7 KB TypeScript file, created through its own API or form

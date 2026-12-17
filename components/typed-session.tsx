@@ -133,7 +133,7 @@ export function TypedSession({
                   <span className="text-white">{typed.slice(0, line.text.length)}</span>
                   <span className="text-[#a3a3a3]">{typed.slice(line.text.length)}</span>
                   {caret && (
-                    <span className="ml-px inline-block h-3.5 w-1.5 translate-y-0.5 bg-white" />
+                    <span className="ms-px inline-block h-3.5 w-1.5 translate-y-0.5 bg-white" />
                   )}
                 </>
               )}

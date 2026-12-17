@@ -34,7 +34,7 @@ export default function Privacy() {
         protection officer.
       </p>
 
-      <h2>What we process and why</h2>
+      <h2 className="text-balance">What we process and why</h2>
       <p>
         We process only the data below, and we do not sell it, share it for advertising or build
         profiles from it. Automated screening can hide a public or unlisted paste until a person
@@ -55,7 +55,7 @@ export default function Privacy() {
         sniptide.com.
       </p>
 
-      <h3>Analytics on the website</h3>
+      <h3 className="text-balance">Analytics on the website</h3>
       <p>
         We measure visits and clicks on the website with PostHog. Each event carries the page
         address, the referrer, your browser and device type, your approximate location, the section
@@ -91,7 +91,7 @@ export default function Privacy() {
         session recordings for 30 days and analytics events for up to one year.
       </p>
 
-      <h3>Analytics and error reports in the app</h3>
+      <h3 className="text-balance">Analytics and error reports in the app</h3>
       <p>
         The app sends selected events, such as signing up, signing in or creating a paste, to the
         same PostHog project. When you allow analytics, the app can read the website&apos;s visitor
@@ -180,7 +180,7 @@ export default function Privacy() {
         encryption. Their names are stored as you wrote them.
       </p>
 
-      <h3>People who open a paste</h3>
+      <h3 className="text-balance">People who open a paste</h3>
       <p>
         When someone opens a paste, copies its code or reads one of its files as plain text, we
         count it for the paste&apos;s owner. The record holds a hash of the visitor&apos;s IP
@@ -194,7 +194,7 @@ export default function Privacy() {
         GDPR).
       </p>
 
-      <h3>Extensions, the command line tool and AI agents</h3>
+      <h3 className="text-balance">Extensions, the command line tool and AI agents</h3>
       <p>
         The browser extension, the VS Code extension and agents that support it connect with OAuth.
         We then store the client&apos;s name and the addresses it registered, a hash of each access
@@ -223,7 +223,7 @@ export default function Privacy() {
         token or the MCP server.
       </p>
 
-      <h3>Help and bug reports</h3>
+      <h3 className="text-balance">Help and bug reports</h3>
       <p>
         When you send a bug report or feedback from the app, we receive your description, any
         screenshot you attach, the page address without its query, your browser, the app version and
@@ -264,7 +264,9 @@ export default function Privacy() {
         6(1)(f) GDPR).
       </p>
 
-      <h2 id="cookies">Cookies and browser storage</h2>
+      <h2 id="cookies" className="text-balance">
+        Cookies and browser storage
+      </h2>
       <p>The website saves your cookie choice and uses analytics cookies if you allow them.</p>
       <ul>
         <li>
@@ -297,7 +299,7 @@ export default function Privacy() {
         TKG 2021).
       </p>
 
-      <h2>Who receives your data</h2>
+      <h2 className="text-balance">Who receives your data</h2>
       <ul>
         <li>
           {hosting.provider} hosts the servers and the database in {hosting.country}.
@@ -330,7 +332,7 @@ export default function Privacy() {
         on the European Commission&apos;s standard contractual clauses.
       </p>
 
-      <h2>How long we keep data</h2>
+      <h2 className="text-balance">How long we keep data</h2>
       <p>
         We keep your account data until you delete your account. Pastes follow their own expiry and
         your deletions. Logs, sessions, analytics records, reports and counters are kept for the

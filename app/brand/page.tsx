@@ -1,3 +1,5 @@
+import { cn } from "@sniptide/ui/lib/utils"
+
 import { LegalPage } from "@/components/legal-page"
 import { operator } from "@/lib/legal"
 import { pageMetadata } from "@/lib/metadata"
@@ -49,11 +51,11 @@ export default function Page() {
       </p>
 
       <h2>Logo</h2>
-      <ul className="!list-none !gap-4 !pl-0">
+      <ul data-unstyled className="flex flex-col gap-4">
         {logos.map((logo) => (
           <li key={logo.file} className="flex flex-col gap-2">
             <div
-              className={`flex h-32 items-center justify-center rounded-lg px-8 ${logo.surface}`}
+              className={cn("flex h-32 items-center justify-center rounded-lg px-8", logo.surface)}
             >
               <img
                 src={logo.file}
@@ -79,7 +81,7 @@ export default function Page() {
       </ul>
 
       <h2>Colors</h2>
-      <ul className="!list-none !gap-3 !pl-0">
+      <ul data-unstyled className="flex flex-col gap-3">
         {colors.map((color) => (
           <li key={color.hex} className="flex items-center gap-4">
             <span

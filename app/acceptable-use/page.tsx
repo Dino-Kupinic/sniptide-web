@@ -60,7 +60,7 @@ export default function AcceptableUse() {
         and none of this extends to child sexual exploitation material, which is never allowed.
       </p>
 
-      <h2>How we enforce this policy</h2>
+      <h2 className="text-balance">How we enforce this policy</h2>
       <p>
         We do not scan pastes. We act when someone reports a paste or when we notice a problem
         ourselves, and a person reviews every case. We cannot read an encrypted paste unless the

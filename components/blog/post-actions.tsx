@@ -1,6 +1,7 @@
 "use client"
 
 import { Menu } from "@base-ui/react/menu"
+import { cn } from "@sniptide/ui/lib/utils"
 import {
   ArrowUpRightIcon,
   CheckIcon,
@@ -147,7 +148,7 @@ export function PostRailActions(props: Props) {
 }
 
 const rowClass =
-  "flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-sm leading-5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link [&_svg]:size-4 [&_svg]:shrink-0"
+  "flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-sm leading-5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0"
 
 function RailRow({
   icon,
@@ -168,7 +169,7 @@ function RailRow({
         <a
           href={href}
           onClick={onClick}
-          className={`${rowClass} group`}
+          className={cn(rowClass, "group")}
           {...(sameTab ? {} : { target: "_blank", rel: "noopener noreferrer" })}
         >
           {icon}
@@ -176,7 +177,7 @@ function RailRow({
           {!sameTab && (
             <ArrowUpRightIcon
               aria-hidden="true"
-              className="ml-auto size-3.5! opacity-0 transition-opacity group-hover:opacity-100"
+              className="ms-auto size-3.5 opacity-0 transition-opacity group-hover:opacity-100"
             />
           )}
         </a>
@@ -204,7 +205,7 @@ function Announce({ statuses }: { statuses: Status[] }) {
 }
 
 const triggerClass =
-  "inline-flex h-10 items-center gap-1.5 rounded-lg border bg-background px-3 text-sm leading-5 font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link data-popup-open:bg-muted md:h-8 [&_svg]:size-4 [&_svg]:text-muted-foreground"
+  "inline-flex h-10 items-center gap-1.5 rounded-lg border bg-background px-3 text-sm leading-5 font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link data-popup-open:bg-muted md:h-8 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-foreground"
 const itemClass =
   "flex h-10 cursor-default items-center gap-2.5 rounded-md px-3 md:h-8 text-sm leading-5 outline-none select-none data-highlighted:bg-muted [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground"
 const popupClass =
@@ -220,7 +221,7 @@ export function PostActionsBar(props: Props) {
         <Menu.Trigger className={triggerClass}>
           <Share2Icon aria-hidden="true" />
           Share
-          <ChevronDownIcon aria-hidden="true" className="size-3.5!" />
+          <ChevronDownIcon aria-hidden="true" className="size-3.5" />
         </Menu.Trigger>
         <Menu.Portal>
           <Menu.Positioner sideOffset={6} align="start" className="z-40 outline-none">
@@ -264,7 +265,7 @@ export function PostActionsBar(props: Props) {
         <Menu.Trigger className={triggerClass}>
           <CopyIcon aria-hidden="true" />
           Read with AI
-          <ChevronDownIcon aria-hidden="true" className="size-3.5!" />
+          <ChevronDownIcon aria-hidden="true" className="size-3.5" />
         </Menu.Trigger>
         <Menu.Portal>
           <Menu.Positioner sideOffset={6} align="start" className="z-40 outline-none">
