@@ -14,7 +14,7 @@ export function Comparison({
 }) {
   return (
     <figure
-      className="blog-comparison lg:-mr-12 lg:-ml-16"
+      className="blog-comparison lg:-me-12 lg:-ms-16"
       data-highlight={highlight ? highlight + 1 : undefined}
     >
       {children}
@@ -67,7 +67,7 @@ export function ComparisonCell({ children }: { children: ReactNode }) {
 }
 
 export function FeatureGrid({ children }: { children: ReactNode }) {
-  return <div className="blog-feature-grid lg:-mr-12 lg:-ml-16">{children}</div>
+  return <div className="blog-feature-grid lg:-me-12 lg:-ms-16">{children}</div>
 }
 
 export function InlineCta({

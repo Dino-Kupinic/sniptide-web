@@ -1,3 +1,4 @@
+import { cn } from "@sniptide/ui/lib/utils"
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -36,26 +37,29 @@ export function VSCodeReplica() {
     ["Keyset pagination", GlobeIcon],
   ]
   return (
-    <div aria-hidden="true" className={`${window} inset-x-6 top-8 bottom-0 flex rounded-b-none`}>
+    <div aria-hidden="true" className={cn(window, "inset-x-6 top-8 bottom-0 flex rounded-b-none")}>
       <div
-        className={`hidden w-44 shrink-0 flex-col border-r ${line} bg-[#fafafa] sm:flex dark:bg-[#0c0b0b]`}
+        className={cn(
+          "hidden w-44 shrink-0 flex-col border-e bg-[#fafafa] sm:flex dark:bg-[#0c0b0b]",
+          line,
+        )}
       >
-        <span className={`px-3 pt-3 pb-2 text-[11px] font-medium ${muted}`}>Snippets</span>
+        <span className={cn("px-3 pt-3 pb-2 text-[11px] font-medium", muted)}>Snippets</span>
         <span className="px-3 pb-1 text-xs font-medium">Recent</span>
         {recent.map(([title, Icon]) => (
           <span key={title} className="flex items-center gap-1.5 px-3 py-1 text-xs">
-            <Icon className={`size-3 shrink-0 ${muted}`} strokeWidth={2} />
+            <Icon className={cn("size-3 shrink-0", muted)} strokeWidth={2} />
             <span className="truncate">{title}</span>
           </span>
         ))}
         <span className="px-3 pt-3 pb-1 text-xs font-medium">Collections</span>
         <span className="flex items-center gap-1.5 px-3 py-1 text-xs">
-          <FolderIcon className={`size-3 ${muted}`} strokeWidth={2} />
+          <FolderIcon className={cn("size-3", muted)} strokeWidth={2} />
           Components
         </span>
       </div>
       <div className="relative flex min-w-0 grow flex-col">
-        <span className={`flex h-8 items-center border-b ${line} px-3 font-mono text-[11px]`}>
+        <span className={cn("flex h-8 items-center border-b px-3 font-mono text-[11px]", line)}>
           delete-button.tsx
         </span>
         <div className="flex flex-col gap-0.5 px-4 py-3 font-mono text-[11px] leading-5 whitespace-nowrap">
@@ -64,17 +68,17 @@ export function VSCodeReplica() {
             <span className={fn}>DeleteButton</span>
             () {"{"}
           </span>
-          <span className="pl-4">
+          <span className="ps-4">
             <span className={keyword}>return</span> (
           </span>
-          <span className="pl-8">{"<ConfirmDialog"}</span>
-          <span className="pl-12">
+          <span className="ps-8">{"<ConfirmDialog"}</span>
+          <span className="ps-12">
             title=<span className={string}>"Delete this paste?"</span>
           </span>
-          <span className="pl-8">{"/>"}</span>
+          <span className="ps-8">{"/>"}</span>
         </div>
-        <div className={`${window} top-10 right-4 left-4 text-xs`}>
-          <span className={`flex h-8 items-center gap-2 border-b ${line} px-3`}>
+        <div className={cn(window, "inset-x-4 top-10 text-xs")}>
+          <span className={cn("flex h-8 items-center gap-2 border-b px-3", line)}>
             <span className={muted}>&gt;</span> Sniptide: Insert Snippet
           </span>
           <span className="flex h-7 items-center justify-between bg-[#2a26ec]/10 px-3 dark:bg-[#8f8cff]/15">
@@ -95,42 +99,48 @@ export function ChromeReplica() {
   return (
     <div
       aria-hidden="true"
-      className={`${window} inset-x-6 top-8 bottom-0 flex flex-col rounded-b-none`}
+      className={cn(window, "inset-x-6 top-8 bottom-0 flex flex-col rounded-b-none")}
     >
-      <span className={`flex h-9 items-center gap-3 border-b ${line} px-3`}>
+      <span className={cn("flex h-9 items-center gap-3 border-b px-3", line)}>
         <Dots />
         <span
-          className={`flex h-5.5 grow items-center rounded-md bg-[#f4f4f4] px-2.5 text-[11px] dark:bg-[#242222] ${muted}`}
+          className={cn(
+            "flex h-5.5 grow items-center rounded-md bg-[#f4f4f4] px-2.5 text-[11px] dark:bg-[#242222]",
+            muted,
+          )}
         >
           docs.example.dev/guides/retries
         </span>
       </span>
       <div className="flex flex-col gap-2 px-6 py-5">
         <span className="font-heading text-base font-bold">Retry failed requests</span>
-        <span className={`h-2 w-4/5 rounded-sm bg-[#f4f4f4] dark:bg-[#242222]`} />
-        <span className={`h-2 w-3/5 rounded-sm bg-[#f4f4f4] dark:bg-[#242222]`} />
+        <span className="h-2 w-4/5 rounded-sm bg-[#f4f4f4] dark:bg-[#242222]" />
+        <span className="h-2 w-3/5 rounded-sm bg-[#f4f4f4] dark:bg-[#242222]" />
         <div className="mt-2 overflow-hidden rounded-md bg-[#f4f4f4] p-3 font-mono text-[11px] leading-5 whitespace-nowrap dark:bg-[#1a1919]">
           <span className="bg-[#2a26ec]/20 dark:bg-[#8f8cff]/30">
             <span className={keyword}>for</span> (<span className={keyword}>let</span> i = 0; i &lt;
             5; i++) {"{"}
           </span>
           <br />
-          <span className="bg-[#2a26ec]/20 pl-4 dark:bg-[#8f8cff]/30">
+          <span className="bg-[#2a26ec]/20 ps-4 dark:bg-[#8f8cff]/30">
             <span className={keyword}>await</span> <span className={fn}>sleep</span>(2 ** i * 100)
           </span>
           <br />
           <span className="bg-[#2a26ec]/20 dark:bg-[#8f8cff]/30">{"}"}</span>
         </div>
         <div
-          className={`${window} right-4 bottom-4 flex w-56 items-center gap-2.5 py-2.5 pr-2.5 pl-3.5 text-[13px]`}
+          className={cn(
+            window,
+            "inset-e-4 bottom-4 flex w-56 items-center gap-2.5 py-2.5 pe-2.5 ps-3.5 text-[13px]",
+          )}
         >
           <CheckIcon
             className="size-4 shrink-0 text-[#e353ac] dark:text-[#f6a9d3]"
             strokeWidth={2.5}
           />
           <span className="grow">Link copied</span>
-          <span className={`text-xs font-medium ${blue}`}>Open</span>
-          <span className={`text-xs font-medium ${blue}`}>Undo</span>
+          <span className={cn("text-xs font-medium", blue)}>Open</span>
+          <span className={cn("text-xs font-medium", blue)}>Undo</span>
         </div>
       </div>
     </div>
@@ -140,25 +150,32 @@ export function ChromeReplica() {
 export function RaycastReplica() {
   const rows = ["Confirm dialog", "Toaster", "Retry with backoff", "Keyset pagination"]
   return (
-    <div aria-hidden="true" className={`${window} inset-x-6 top-8 bottom-8 flex flex-col`}>
-      <span className={`flex h-11 shrink-0 items-center gap-2.5 border-b ${line} px-4 text-sm`}>
-        <SearchIcon className={`size-4 ${muted}`} strokeWidth={2} />
+    <div aria-hidden="true" className={cn(window, "inset-x-6 top-8 bottom-8 flex flex-col")}>
+      <span className={cn("flex h-11 shrink-0 items-center gap-2.5 border-b px-4 text-sm", line)}>
+        <SearchIcon className={cn("size-4", muted)} strokeWidth={2} />
         <span className="grow">confirm</span>
         <span
-          className={`flex h-6 items-center gap-1 rounded-md border ${line} px-2 text-[11px] ${muted}`}
+          className={cn(
+            "flex h-6 items-center gap-1 rounded-md border px-2 text-[11px]",
+            line,
+            muted,
+          )}
         >
           All collections
           <ChevronDownIcon className="size-3" strokeWidth={2} />
         </span>
       </span>
       <div className="flex min-h-0 grow">
-        <div className={`flex w-[45%] shrink-0 flex-col gap-0.5 border-r ${line} p-1.5`}>
+        <div className={cn("flex w-[45%] shrink-0 flex-col gap-0.5 border-e p-1.5", line)}>
           {rows.map((row, i) => (
             <span
               key={row}
-              className={`flex h-7 items-center gap-2 rounded-md px-2 text-xs ${i === 0 ? "bg-[#f4f4f4] dark:bg-[#242222]" : ""}`}
+              className={cn(
+                "flex h-7 items-center gap-2 rounded-md px-2 text-xs",
+                i === 0 && "bg-[#f4f4f4] dark:bg-[#242222]",
+              )}
             >
-              <FileCodeIcon className={`size-3.5 shrink-0 ${muted}`} strokeWidth={2} />
+              <FileCodeIcon className={cn("size-3.5 shrink-0", muted)} strokeWidth={2} />
               <span className="truncate">{row}</span>
             </span>
           ))}
@@ -173,11 +190,15 @@ export function RaycastReplica() {
         </div>
       </div>
       <span
-        className={`flex h-8 shrink-0 items-center justify-end gap-2 border-t ${line} px-3 text-[11px] ${muted}`}
+        className={cn(
+          "flex h-8 shrink-0 items-center justify-end gap-2 border-t px-3 text-[11px]",
+          line,
+          muted,
+        )}
       >
         <span className="text-[#1b1919] dark:text-[#f4f4f4]">Paste Code</span>
-        <span className={`rounded-sm border ${line} px-1`}>↵</span>
-        <span className="pl-2">Copy Code</span>
+        <span className={cn("rounded-sm border px-1", line)}>↵</span>
+        <span className="ps-2">Copy Code</span>
       </span>
     </div>
   )

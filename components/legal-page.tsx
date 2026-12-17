@@ -6,7 +6,7 @@ const prose = [
   "mt-10 flex flex-col gap-4 text-base leading-6.5",
   "[&_h2]:mt-6 [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:leading-8 [&_h2]:font-medium [&_h2]:tracking-[-0.02em]",
   "[&_h3]:mt-2 [&_h3]:font-medium",
-  "[&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5",
+  "[&_ul:not([data-unstyled])]:flex [&_ul:not([data-unstyled])]:list-disc [&_ul:not([data-unstyled])]:flex-col [&_ul:not([data-unstyled])]:gap-2 [&_ul:not([data-unstyled])]:ps-5",
   "[&_a]:text-[#2a26ec] [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:no-underline dark:[&_a]:text-[#8f8cff]",
   "[&_code]:font-mono [&_code]:text-[0.9em]",
 ].join(" ")
@@ -27,7 +27,7 @@ export function LegalPage({
     <div className="flex min-h-dvh flex-col text-[#1b1919] dark:text-[#f5f5f5]">
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-[#2a26ec] focus:px-3 focus:py-2 focus:text-sm focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:inset-s-2 focus:bg-[#2a26ec] focus:px-3 focus:py-2 focus:text-sm focus:text-white"
       >
         Skip to content
       </a>

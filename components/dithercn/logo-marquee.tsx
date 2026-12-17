@@ -344,11 +344,11 @@ const Wall = ({
   rest: ComponentProps<"div">
 }) => (
   <div {...rest} ref={rootRef} className={cn("@container w-full", className)}>
-    <ul aria-label={label} className="grid grid-cols-2 border-t border-l @2xl:grid-cols-4">
+    <ul aria-label={label} className="grid grid-cols-2 border-t border-s @2xl:grid-cols-4">
       {logos.map((logo, index) => (
         <li
           key={logo.src}
-          className="flex min-w-0 items-center justify-center border-r border-b px-4 py-9 sm:px-6"
+          className="flex min-w-0 items-center justify-center border-e border-b px-4 py-9 sm:px-6"
         >
           <LogoItem
             logo={logo}

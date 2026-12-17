@@ -10,7 +10,7 @@ export function ProductBand() {
   return (
     <section
       data-cta-location="product"
-      className="flex flex-col items-center gap-6 overflow-clip bg-[#2a26ec] pt-10 pl-5 md:gap-9 md:px-10 md:pt-16"
+      className="flex flex-col items-center gap-6 overflow-clip bg-[#2a26ec] pt-10 ps-5 md:gap-9 md:px-10 md:pt-16"
     >
       <a
         href={links.signUp}
@@ -20,7 +20,7 @@ export function ProductBand() {
         <ChevronRightIcon className="size-2.5" strokeWidth={3} />
       </a>
 
-      <div className="relative h-85 w-full self-start overflow-clip rounded-t-lg border-t border-l border-[#e8e8e8] bg-white dark:border-[#0a0a0a] dark:bg-[#0a0a0a] md:aspect-[1360/640] md:h-auto md:w-full md:max-w-340 md:self-center md:border-r">
+      <div className="relative h-85 w-full self-start overflow-clip rounded-t-lg border-t border-s border-[#e8e8e8] bg-white dark:border-[#0a0a0a] dark:bg-[#0a0a0a] md:aspect-[1360/640] md:h-auto md:w-full md:max-w-340 md:self-center md:border-e">
         <Image
           src={demoPreviewLight}
           alt={alt}

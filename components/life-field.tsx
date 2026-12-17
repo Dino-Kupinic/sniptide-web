@@ -183,7 +183,11 @@ export function LifeField({
   }, [liveColor, trailColor, density, cellSize, generationsPerSecond])
 
   return (
-    <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0", className)}>
+    <div
+      aria-hidden="true"
+      data-life-field
+      className={cn("pointer-events-none absolute inset-0", className)}
+    >
       <canvas ref={ref} className="size-full" />
     </div>
   )

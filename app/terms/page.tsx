@@ -45,7 +45,7 @@ export default function Terms() {
         data that the law requires you to protect in a particular way.
       </p>
 
-      <h2>Tokens, extensions and agents</h2>
+      <h2 className="text-balance">Tokens, extensions and agents</h2>
       <p>
         You can connect the extensions, the command line tool and AI agents to your account with
         OAuth or a personal API token. Keep tokens private and give an agent only the scopes it
@@ -54,7 +54,7 @@ export default function Terms() {
         someone else has it.
       </p>
 
-      <h2>What you must not do</h2>
+      <h2 className="text-balance">What you must not do</h2>
       <p>
         The <a href="/acceptable-use">acceptable use policy</a> lists the content you may not
         publish and the context in which we allow sensitive content. In short, you must not:
@@ -106,7 +106,7 @@ export default function Terms() {
         accounts of people who repeatedly infringe copyright.
       </p>
 
-      <h2>Availability and changes to the service</h2>
+      <h2 className="text-balance">Availability and changes to the service</h2>
       <p>
         The service is free of charge and we run it with care, but we do not promise it will always
         be available or that nothing will be lost. Keep your own copy of anything you cannot do
@@ -129,7 +129,7 @@ export default function Terms() {
         was foreseeable. Rights that mandatory consumer law gives you stay as they are.
       </p>
 
-      <h2>Changes to these terms</h2>
+      <h2 className="text-balance">Changes to these terms</h2>
       <p>
         We publish a changed version on this page and announce material changes in the app at least
         30 days before they apply. If you do not agree with a change, you can delete your account

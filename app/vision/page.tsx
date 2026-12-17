@@ -16,7 +16,7 @@ export default function Page() {
         software you use every day.
       </p>
 
-      <h2>Pastebins stopped getting better</h2>
+      <h2 className="text-balance">Pastebins stopped getting better</h2>
       <p>
         I love software that is modern, fast and carefully made. Pastebins are some of the most used
         tools on the internet, and most of them still look like they were built decades ago. They
@@ -25,7 +25,7 @@ export default function Page() {
         started building one. It has no ads, on sniptide.com or on your own server.
       </p>
 
-      <h2>A modern pastebin that goes where you work</h2>
+      <h2 className="text-balance">A modern pastebin that goes where you work</h2>
       <p>
         Sniptide is a pastebin first. You paste, you get a link, and the page looks good when
         someone opens it. Around that core it adds what sharing needs today: pastes that expire, ask
@@ -38,7 +38,7 @@ export default function Page() {
         shortcut away.
       </p>
 
-      <h2>A place for the things that get lost</h2>
+      <h2 className="text-balance">A place for the things that get lost</h2>
       <p>
         Useful code and notes end up in Apple Notes, a Discord channel or a chat thread, and a week
         later nobody can find them. Sniptide gives them a home: snippets you can search, collections
@@ -50,7 +50,7 @@ export default function Page() {
         snippet you saved once keeps paying off in every project after it.
       </p>
 
-      <h2>Self-hosting takes one command</h2>
+      <h2 className="text-balance">Self-hosting takes one command</h2>
       <p>
         I dislike setups that take an afternoon and a wiki page. Sniptide installs on your own
         server with <code>curl -fsSL https://sniptide.com/install.sh | sh</code>, and the hosted
@@ -58,14 +58,14 @@ export default function Page() {
         is a first-class way to use it, and it will stay that way.
       </p>
 
-      <h2>Open source and bootstrapped</h2>
+      <h2 className="text-balance">Open source and bootstrapped</h2>
       <p>
         Sniptide is open source under the AGPL-3.0 license, and it will stay open source. It is also
         bootstrapped. There is no venture capital behind it and I have no plans to raise any, so
         Sniptide answers to the people who use it.
       </p>
 
-      <h2>Where Sniptide is going</h2>
+      <h2 className="text-balance">Where Sniptide is going</h2>
       <p>
         The direction stays the same as Sniptide grows: a pastebin that is a pleasure to use,
         available in every tool you write code in, simple to run yourself and open for anyone to

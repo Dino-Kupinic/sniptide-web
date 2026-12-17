@@ -1,3 +1,5 @@
+import { cn } from "@sniptide/ui/lib/utils"
+
 import { figure } from "@/components/benchmarks/benchmark-table"
 import { type BenchmarkTable, benchmarkCell } from "@/lib/benchmarks"
 
@@ -48,13 +50,20 @@ export function BenchmarkChart({ table, row, title, caption }: Props) {
                 {value !== null && max > 0 ? (
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-y-0 left-0 rounded-r-sm ${tool.id === "sniptide" ? "bg-highlight" : "bg-link"}`}
+                    className={cn(
+                      "absolute inset-y-0 inset-s-0 rounded-e-sm",
+                      tool.id === "sniptide" ? "bg-highlight" : "bg-link",
+                    )}
                     style={{ width: `max(2px, ${(value / max) * 100}%)` }}
                   />
                 ) : null}
               </span>
               <span
-                className={`text-end tabular-nums ${value === null ? "text-muted-foreground" : "text-foreground"} ${value === best ? "font-semibold" : ""}`}
+                className={cn(
+                  "text-end tabular-nums",
+                  value === null ? "text-muted-foreground" : "text-foreground",
+                  value === best && "font-semibold",
+                )}
               >
                 {cell}
               </span>

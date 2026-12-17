@@ -1,3 +1,4 @@
+import { cn } from "@sniptide/ui/lib/utils"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
 import { type PostMeta, postPath } from "@/lib/blog"
@@ -20,7 +21,10 @@ function AdjacentLink({ post, direction }: { post: PostMeta; direction: "older" 
   return (
     <a
       href={postPath(post.slug)}
-      className={`flex flex-col gap-1 rounded-lg border p-4 transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link ${newer ? "sm:col-start-2 sm:items-end sm:text-right" : ""}`}
+      className={cn(
+        "flex flex-col gap-1 rounded-lg border p-4 transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link",
+        newer && "sm:col-start-2 sm:items-end sm:text-end",
+      )}
     >
       <span className="inline-flex items-center gap-1 text-sm leading-5 text-muted-foreground">
         {!newer && <ArrowLeftIcon aria-hidden="true" className="size-3.5" />}

@@ -56,13 +56,13 @@ export default function Impressum() {
           ))}
       </dl>
 
-      <h2>Basic direction of the website</h2>
+      <h2 className="text-balance">Basic direction of the website</h2>
       <p>
         The website informs visitors about the Sniptide pastebin service and its open-source
         software, and links to the service itself.
       </p>
 
-      <h2>Contact point under the Digital Services Act</h2>
+      <h2 className="text-balance">Contact point under the Digital Services Act</h2>
       <p>
         Authorities of the EU member states, the European Commission and users of the service can
         reach us about the Digital Services Act at the email address above. To report a paste,

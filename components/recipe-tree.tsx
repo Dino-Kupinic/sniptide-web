@@ -1,3 +1,4 @@
+import { cn } from "@sniptide/ui/lib/utils"
 import { FileIcon, FolderIcon } from "lucide-react"
 
 const steps = [
@@ -51,10 +52,10 @@ export function RecipeTree() {
               key={step.path}
               className="grid grid-cols-[20px_minmax(0,1fr)] gap-x-3 px-4 py-2.5 text-sm leading-5"
             >
-              <span className={`font-mono text-[13px] tabular-nums ${added}`}>{i + 1}</span>
+              <span className={cn("font-mono text-[13px] tabular-nums", added)}>{i + 1}</span>
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="font-medium">{step.title}</span>
-                <span className={`truncate font-mono text-[13px] ${muted}`}>{step.path}</span>
+                <span className={cn("truncate font-mono text-[13px]", muted)}>{step.path}</span>
               </span>
             </li>
           ))}
@@ -73,7 +74,10 @@ export function RecipeTree() {
               <li
                 key={`${entry.depth}-${entry.name}`}
                 style={{ paddingLeft: `${16 + entry.depth * 16}px` }}
-                className={`flex items-center gap-2 pr-4 ${entry.added ? added : entry.folder ? "" : muted}`}
+                className={cn(
+                  "flex items-center gap-2 pe-4",
+                  entry.added ? added : entry.folder ? "" : muted,
+                )}
               >
                 <Icon aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={1.75} />
                 <span className="truncate">{entry.name}</span>

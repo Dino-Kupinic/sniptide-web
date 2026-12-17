@@ -1,4 +1,5 @@
 import { Badge } from "@sniptide/ui/components/badge"
+import { cn } from "@sniptide/ui/lib/utils"
 import { ArrowLeftIcon } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
@@ -120,7 +121,7 @@ export default async function Page({ params }: Props) {
                 </Badge>
               </a>
               {post.draft && <span className="text-highlight">Draft</span>}
-              <span className="ml-auto text-right">
+              <span className="ms-auto text-end">
                 {post.updated && post.updated !== post.date ? (
                   <span className="whitespace-nowrap">
                     Updated <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>
@@ -191,7 +192,7 @@ export default async function Page({ params }: Props) {
 
 function BackLink() {
   return (
-    <a href={blogPath} className={`${secondaryButton} self-start`}>
+    <a href={blogPath} className={cn(secondaryButton, "self-start")}>
       <ArrowLeftIcon aria-hidden="true" className="size-4" />
       All posts
     </a>

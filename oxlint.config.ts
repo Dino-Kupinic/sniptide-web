@@ -1,14 +1,23 @@
 import cloudflare from "@cloudflare/oxlint-config"
-import { defineConfig } from "oxlint"
+import outtrueRecommended from "outtrue/configs/recommended.json" with { type: "json" }
+import { defineConfig, type OxlintConfig } from "oxlint"
+
+const outtrue = outtrueRecommended as OxlintConfig
 
 export default defineConfig({
-  extends: [cloudflare],
+  extends: [cloudflare, outtrue],
   env: cloudflare.env,
   globals: {
     Bun: "readonly",
   },
+  settings: {
+    outtrue: {
+      alias: { "@/": "" },
+    },
+  },
   jsPlugins: [
     ...(cloudflare.jsPlugins ?? []),
+    ...(outtrue.jsPlugins ?? []),
     {
       name: "local",
       specifier: "./scripts/oxlint-no-comments.mjs",
@@ -33,6 +42,9 @@ export default defineConfig({
     "import/no-namespace": "off",
     "local/no-comments": "error",
     "no-empty": ["error", { allowEmptyCatch: true }],
+    "outtrue/no-raw-values": "off",
+    "outtrue/smart-punctuation": "off",
+    "outtrue/text-contrast": ["warn", { level: "AA" }],
     "quality/no-array-filter-map": "off",
     "quality/no-conditional-empty-object-spread": "off",
     "quality/no-unsafe-dictionary-type": "off",

@@ -137,7 +137,7 @@ function ShareGraphic() {
             )}
           >
             {level.active && (
-              <CheckIcon className="absolute top-2 right-2 size-3.5" strokeWidth={2.5} />
+              <CheckIcon className="absolute top-2 inset-e-2 size-3.5" strokeWidth={2.5} />
             )}
             <level.icon className="size-4" strokeWidth={2} />
             <span className="text-sm leading-5 font-medium">{level.name}</span>
@@ -188,8 +188,8 @@ function ProtectGraphic() {
   return (
     <div className="flex flex-col gap-9">
       <div className="relative grid grid-cols-4">
-        <span className="absolute top-5.5 left-[12.5%] h-px w-[50%] bg-[#2a26ec] dark:bg-[#f6a9d3]" />
-        <span className="absolute top-5.5 left-[62.5%] w-[25%] border-t border-dashed border-[#b0b0b0] dark:border-[#4a4747]" />
+        <span className="absolute top-5.5 inset-s-[12.5%] h-px w-[50%] bg-[#2a26ec] dark:bg-[#f6a9d3]" />
+        <span className="absolute top-5.5 inset-s-[62.5%] w-[25%] border-t border-dashed border-[#b0b0b0] dark:border-[#4a4747]" />
         {steps.map((step, i) => (
           <div key={step.label} className="relative flex flex-col items-center gap-2 text-center">
             <span
@@ -219,7 +219,7 @@ function ProtectGraphic() {
         </span>
 
         <div className="relative grid h-6 grid-cols-5 items-center rounded-md bg-[#ececec] dark:bg-[#242222]">
-          <span className="absolute inset-y-0 left-0 w-1/2 rounded-l-md bg-[#2a26ec]" />
+          <span className="absolute inset-y-0 inset-s-0 w-1/2 rounded-s-md bg-[#2a26ec]" />
           {stops.map((stop, i) => (
             <span
               key={stop}
@@ -229,7 +229,7 @@ function ProtectGraphic() {
               )}
             />
           ))}
-          <span className="absolute top-0 left-[calc(50%-16px)] h-6 w-8 rounded-md border border-[#e8e8e8] bg-white shadow-[0_1px_2px_rgb(0_0_0/0.12)] dark:border-[#3a3a3a] dark:bg-[#f5f5f5]" />
+          <span className="absolute top-0 inset-s-[calc(50%-16px)] h-6 w-8 rounded-md border border-[#e8e8e8] bg-white shadow-[0_1px_2px_rgb(0_0_0/0.12)] dark:border-[#3a3a3a] dark:bg-[#f5f5f5]" />
         </div>
         <span className={cn("grid grid-cols-5 text-center font-mono text-xs", muted)}>
           {stops.map((stop) => (
@@ -342,7 +342,7 @@ function TrackGraphic() {
       <ol
         className={cn("relative flex flex-col rounded-lg border bg-white dark:bg-[#121111]", line)}
       >
-        <span className={cn("absolute top-5 bottom-5 left-[19px] border-l", line)} />
+        <span className={cn("absolute top-5 bottom-5 inset-s-[19px] border-s", line)} />
         {revisions.map((revision) => (
           <li key={revision.name} className="relative flex items-center gap-3 px-3.5 py-2.5">
             <span
@@ -398,7 +398,7 @@ function ConnectGraphic() {
           ))}
         </div>
         <Wires
-          className="h-full w-full"
+          className="size-full"
           paths={inputs.map((_, i) => ({
             d: `M0,${at(i, inputs.length)} C50,${at(i, inputs.length)} 50,50 100,50`,
             live: true,
@@ -413,7 +413,7 @@ function ConnectGraphic() {
           </span>
         </div>
         <Wires
-          className="h-full w-full"
+          className="size-full"
           paths={outputs.map((_, i) => ({
             d: `M0,50 C50,50 50,${at(i, outputs.length)} 100,${at(i, outputs.length)}`,
             live: true,
@@ -718,7 +718,7 @@ export function Sharing() {
                     <li
                       key={feature.title}
                       className={cn(
-                        "flex flex-col gap-1 border-b bg-white/35 p-4 last:border-b-0 sm:gap-1.5 sm:p-5 sm:odd:border-r sm:[&:nth-last-child(-n+2)]:border-b-0 lg:justify-center dark:bg-black/15",
+                        "flex flex-col gap-1 border-b bg-white/35 p-4 last:border-b-0 sm:gap-1.5 sm:p-5 sm:odd:border-e sm:[&:nth-last-child(-n+2)]:border-b-0 lg:justify-center dark:bg-black/15",
                         line,
                       )}
                     >

@@ -42,7 +42,7 @@ const tiles = [
   },
 ]
 
-const cellClass = "min-w-0 border-r border-b border-[#e8e8e8] dark:border-[#262626]"
+const cellClass = "min-w-0 border-e border-b border-[#e8e8e8] dark:border-[#262626]"
 const tileClass =
   "group relative flex h-full flex-col gap-2 p-6 hover:bg-[#fafafa] md:p-8 dark:hover:bg-[#0f0f0f]"
 
@@ -61,20 +61,20 @@ export function Overview() {
     <section
       id="features"
       data-cta-location="features"
-      className="relative flex scroll-mt-4 flex-col gap-10 overflow-clip section-frame *:relative py-16 text-[#1b1919] md:gap-14 md:py-20 xl:py-30 dark:text-[#f5f5f5]"
+      className="relative flex scroll-mt-4 flex-col gap-10 overflow-clip section-frame [&>:not([data-life-field])]:relative py-16 text-[#1b1919] md:gap-14 md:py-20 xl:py-30 dark:text-[#f5f5f5]"
     >
       <LifeField
         live="#f6a9d3"
         trail="#2a26ec"
         density={0.06}
-        className="!absolute hidden opacity-20 dark:block"
+        className="hidden opacity-20 dark:block"
       />
       <SectionHeading
         claim="Keep your best code in one library."
         reason="Agents, the CLI and your team all pull from it."
       />
 
-      <ul className="grid border-t border-l border-[#e8e8e8] md:grid-cols-2 lg:grid-cols-4 dark:border-[#262626]">
+      <ul className="grid border-t border-s border-[#e8e8e8] md:grid-cols-2 lg:grid-cols-4 dark:border-[#262626]">
         <li className={cn(cellClass, "md:col-span-2 lg:row-span-2")}>
           <a
             href={documentation.mcp.url}
@@ -83,8 +83,8 @@ export function Overview() {
               "justify-between gap-10 bg-[#fafafa] dark:bg-[#0f0f0f] dark:hover:bg-[#151515]",
             )}
           >
-            <div className="flex flex-col gap-3 pr-8">
-              <h3 className="font-heading text-[28px] leading-8.5 font-medium tracking-[-0.025em] md:text-4xl md:leading-11">
+            <div className="flex flex-col gap-3 pe-8">
+              <h3 className="font-heading text-[28px] leading-8.5 font-medium tracking-[-0.025em] text-balance md:text-4xl md:leading-11">
                 Agents reuse your snippets over MCP
               </h3>
               <p className="max-w-120 text-base leading-6.5 text-[#6b6b6b] dark:text-[#a3a3a3]">
@@ -102,7 +102,7 @@ export function Overview() {
         {tiles.map((tile) => (
           <li key={tile.href} className={cellClass}>
             <a href={tile.href} className={tileClass}>
-              <h3 className="pr-8 text-base leading-5.5 font-semibold">{tile.title}</h3>
+              <h3 className="pe-8 text-base leading-5.5 font-semibold">{tile.title}</h3>
               <span className="grow text-base leading-6 text-[#6b6b6b] dark:text-[#a3a3a3]">
                 {tile.text}
               </span>

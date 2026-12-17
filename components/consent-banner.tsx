@@ -95,7 +95,7 @@ export function ConsentBanner() {
           aria-label="Cookie consent"
           className={cn(
             "fixed inset-x-4 bottom-4 z-40 flex flex-col gap-3.5 rounded-lg p-4 shadow-(--float-shadow)",
-            "sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-104",
+            "sm:inset-x-auto sm:bottom-6 sm:inset-s-6 sm:w-104",
             "motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 motion-safe:duration-200",
             surface,
           )}
@@ -119,7 +119,7 @@ export function ConsentBanner() {
             <button
               type="button"
               onClick={() => choose(fullConsent, "accept_all", "banner")}
-              className={cn(primary, "w-full sm:ml-auto sm:w-auto")}
+              className={cn(primary, "w-full sm:ms-auto sm:w-auto")}
             >
               Accept all
             </button>
@@ -176,7 +176,7 @@ export function ConsentBanner() {
                 <button
                   type="button"
                   onClick={() => choose(fullConsent, "accept_all", settingsSource.current)}
-                  className={cn(primary, "w-full sm:ml-auto sm:w-auto")}
+                  className={cn(primary, "w-full sm:ms-auto sm:w-auto")}
                 >
                   Accept all
                 </button>

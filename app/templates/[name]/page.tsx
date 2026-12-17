@@ -190,7 +190,9 @@ export default async function Page({ params }: Props) {
           </section>
 
           <section aria-labelledby={agentHeadingId} className="blog-prose mt-12">
-            <h2 id={agentHeadingId}>Save with your agent</h2>
+            <h2 id={agentHeadingId} className="text-balance">
+              Save with your agent
+            </h2>
             <p>
               Run this command to add Sniptide to Claude Code in the current project. Open{" "}
               <code>/mcp</code> in Claude Code and sign in to Sniptide. Once the server shows as

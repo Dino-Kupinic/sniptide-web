@@ -44,7 +44,7 @@ export function CodeBlock({
       className="not-prose group relative overflow-hidden rounded-lg border bg-card text-foreground"
     >
       {title ? (
-        <figcaption className="flex h-9 items-center justify-between gap-3 border-b pr-1.5 pl-4 font-mono text-xs text-muted-foreground">
+        <figcaption className="flex h-9 items-center justify-between gap-3 border-b pe-1.5 ps-4 font-mono text-xs text-muted-foreground">
           <span className="truncate">{title}</span>
           <span className="flex shrink-0 items-center gap-1">
             {actions}
@@ -52,7 +52,7 @@ export function CodeBlock({
           </span>
         </figcaption>
       ) : (
-        <div className="absolute top-1.5 right-1.5 opacity-100 transition-opacity md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100">
+        <div className="absolute top-1.5 inset-e-1.5 opacity-100 transition-opacity md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100">
           {button}
         </div>
       )}

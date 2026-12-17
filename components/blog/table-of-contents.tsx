@@ -1,5 +1,6 @@
 "use client"
 
+import { cn } from "@sniptide/ui/lib/utils"
 import { ChevronDownIcon } from "lucide-react"
 import { type ReactNode, useEffect, useMemo, useState } from "react"
 
@@ -41,7 +42,7 @@ function useActiveHeading(ids: string[]) {
 
 function TocList({ items, active }: { items: TocItem[]; active?: string }) {
   return (
-    <ol className="flex flex-col border-l">
+    <ol className="flex flex-col border-s">
       {items.map((item) => {
         const id = item.url.slice(1)
         const current = id === active
@@ -50,13 +51,13 @@ function TocList({ items, active }: { items: TocItem[]; active?: string }) {
             <a
               href={item.url}
               aria-current={current ? "location" : undefined}
-              className={`-ml-px block border-l py-1.5 text-sm leading-5 text-pretty transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link ${
-                item.depth > 2 ? "pl-7" : "pl-4"
-              } ${
+              className={cn(
+                "-ms-px block border-s py-1.5 text-sm leading-5 text-pretty transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link",
+                item.depth > 2 ? "ps-7" : "ps-4",
                 current
                   ? "border-link font-medium text-foreground"
-                  : "border-transparent text-muted-foreground hover:text-foreground"
-              }`}
+                  : "border-transparent text-muted-foreground hover:text-foreground",
+              )}
             >
               {item.title}
             </a>

@@ -1,3 +1,4 @@
+import { cn } from "@sniptide/ui/lib/utils"
 import { SquarePenIcon } from "lucide-react"
 import type { CSSProperties, ReactNode } from "react"
 
@@ -82,7 +83,7 @@ function TemplateCard({ template }: { template: TemplateCardData }) {
           </span>
           <a
             href={templateEditorUrl(template.name)}
-            className={`${primaryButton} relative z-10 shrink-0`}
+            className={cn(primaryButton, "relative z-10 shrink-0")}
             aria-label={`Use the ${template.title}`}
           >
             <SquarePenIcon aria-hidden="true" className="size-4" />
@@ -102,7 +103,7 @@ export function TemplateGrid({
   columns?: 2 | 3
 }) {
   return (
-    <ul className={`grid gap-4 md:grid-cols-2 ${columns === 3 ? "xl:grid-cols-3" : ""}`}>
+    <ul className={cn("grid gap-4 md:grid-cols-2", columns === 3 && "xl:grid-cols-3")}>
       {templates.map((template) => (
         <TemplateCard key={template.name} template={template} />
       ))}

@@ -1,4 +1,5 @@
 import { Badge } from "@sniptide/ui/components/badge"
+import { cn } from "@sniptide/ui/lib/utils"
 import Image from "next/image"
 
 import {
@@ -53,7 +54,7 @@ function Picture({
         sizes={sizes}
         priority={priority}
         unoptimized={unoptimized}
-        className={`${className} ${darkSrc ? "dark:hidden" : ""}`}
+        className={cn(className, darkSrc && "dark:hidden")}
       />
       {darkSrc && (
         <Image
@@ -62,7 +63,7 @@ function Picture({
           fill
           sizes={sizes}
           priority={priority}
-          className={`${className} hidden dark:block`}
+          className={cn(className, "hidden dark:block")}
         />
       )}
     </>
@@ -80,7 +81,7 @@ export function FeaturedPost({ post }: { post: ListPost }) {
             <h2 className="font-heading text-[26px] leading-[32px] font-medium tracking-[-0.025em] text-balance md:text-[32px] md:leading-[38px]">
               <a
                 href={postPath(post.slug)}
-                className={`${coverLink} group-hover:text-link focus-visible:text-link`}
+                className={cn(coverLink, "group-hover:text-link focus-visible:text-link")}
               >
                 {post.title}
               </a>
@@ -103,7 +104,7 @@ export function FeaturedPost({ post }: { post: ListPost }) {
           </p>
         </div>
 
-        <div className="relative aspect-[16/10] min-w-0 overflow-hidden border-t bg-background lg:aspect-auto lg:min-h-[26rem] lg:border-t-0 lg:border-l">
+        <div className="relative aspect-[16/10] min-w-0 overflow-hidden border-t bg-background lg:aspect-auto lg:min-h-[26rem] lg:border-t-0 lg:border-s">
           <Picture
             src={post.cover ?? postImage(post)}
             darkSrc={post.cover ? post.coverDark : undefined}
@@ -133,7 +134,7 @@ function PostCard({ post }: { post: ListPost }) {
         <h3 className="font-heading text-xl leading-7 font-medium tracking-[-0.02em] text-balance">
           <a
             href={postPath(post.slug)}
-            className={`${coverLink} group-hover:text-link focus-visible:text-link`}
+            className={cn(coverLink, "group-hover:text-link focus-visible:text-link")}
           >
             {post.title}
           </a>
