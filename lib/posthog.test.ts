@@ -2,7 +2,13 @@ import { describe, expect, test } from "bun:test"
 
 import { GET as countryRoute } from "@/app/%5Fsite/country/route"
 
-import { deploymentEnvironment, isProductionHost, visitorCountry, withCountry } from "./posthog"
+import {
+  deploymentEnvironment,
+  isIgnoredException,
+  isProductionHost,
+  visitorCountry,
+  withCountry,
+} from "./posthog"
 
 describe("deployment environment", () => {
   test("labels the live site as production", () => {
@@ -71,5 +77,60 @@ describe("visitor country", () => {
     const unknown: Record<string, unknown> = { $cookieless_mode: true }
     withCountry(unknown, null)
     expect(unknown.$geoip_country_code).toBeUndefined()
+  })
+})
+
+describe("ignored client exceptions", () => {
+  test("drops Outlook Safe Links non-error promise rejections", () => {
+    expect(
+      isIgnoredException({
+        event: "$exception",
+        properties: {
+          $exception_list: [
+            {
+              type: "UnhandledRejection",
+              value:
+                "Non-Error promise rejection captured with value: Object Not Found Matching Id:9, MethodName:update, ParamCount:4",
+            },
+          ],
+        },
+      }),
+    ).toBe(true)
+  })
+
+  test("drops benign ResizeObserver loop notifications", () => {
+    for (const value of [
+      "ResizeObserver loop completed with undelivered notifications.",
+      "ResizeObserver loop completed with undelivered notifications",
+      "ResizeObserver loop limit exceeded",
+    ]) {
+      expect(
+        isIgnoredException({
+          event: "$exception",
+          properties: { $exception_list: [{ type: "Error", value }] },
+        }),
+      ).toBe(true)
+    }
+  })
+
+  test("keeps real exceptions and non-exception events", () => {
+    expect(
+      isIgnoredException({
+        event: "$exception",
+        properties: {
+          $exception_list: [{ type: "TypeError", value: "Cannot read properties of null" }],
+        },
+      }),
+    ).toBe(false)
+    expect(
+      isIgnoredException({
+        event: "$pageview",
+        properties: {
+          $exception_list: [
+            { value: "ResizeObserver loop completed with undelivered notifications." },
+          ],
+        },
+      }),
+    ).toBe(false)
   })
 })

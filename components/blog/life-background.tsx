@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react"
 
+import { observeResize } from "@/lib/resize-observer"
+
 const cell = 8
 const gap = 1
 const tickMs = 360
@@ -40,8 +42,13 @@ export function LifeBackground({ className }: { className?: string }) {
       if (!canvas || !context) return
       const { width, height } = canvas.getBoundingClientRect()
       const ratio = window.devicePixelRatio || 1
-      canvas.width = Math.round(width * ratio)
-      canvas.height = Math.round(height * ratio)
+      const pixelWidth = Math.round(width * ratio)
+      const pixelHeight = Math.round(height * ratio)
+      if (canvas.width === pixelWidth && canvas.height === pixelHeight && columns > 0 && rows > 0) {
+        return
+      }
+      canvas.width = pixelWidth
+      canvas.height = pixelHeight
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
       const nextColumns = Math.ceil(width / cell)
       const nextRows = Math.ceil(height / cell)
@@ -124,8 +131,7 @@ export function LifeBackground({ className }: { className?: string }) {
     for (let i = 0; i < 12; i++) step()
     draw()
 
-    const resizeObserver = new ResizeObserver(resize)
-    resizeObserver.observe(canvas)
+    const stopResize = observeResize(canvas, resize)
     const visibility = new IntersectionObserver((entries) => {
       onScreen = entries.some((entry) => entry.isIntersecting)
       start()
@@ -142,7 +148,7 @@ export function LifeBackground({ className }: { className?: string }) {
 
     return () => {
       stop()
-      resizeObserver.disconnect()
+      stopResize()
       visibility.disconnect()
       theme.disconnect()
       document.removeEventListener("visibilitychange", start)

@@ -3,6 +3,8 @@
 import { cn } from "@sniptide/ui/lib/utils"
 import * as React from "react"
 
+import { observeResize } from "@/lib/resize-observer"
+
 const defaultCellSize = 8
 const defaultGenerationsPerSecond = 4
 const decay = 0.55
@@ -107,8 +109,13 @@ export function LifeField({
       if (!canvas || !host || !context) return
       const { width, height } = host.getBoundingClientRect()
       const ratio = window.devicePixelRatio || 1
-      canvas.width = Math.round(width * ratio)
-      canvas.height = Math.round(height * ratio)
+      const pixelWidth = Math.round(width * ratio)
+      const pixelHeight = Math.round(height * ratio)
+      if (canvas.width === pixelWidth && canvas.height === pixelHeight && columns > 0 && rows > 0) {
+        return
+      }
+      canvas.width = pixelWidth
+      canvas.height = pixelHeight
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
       live = liveColor
       trail = trailColor
@@ -142,8 +149,7 @@ export function LifeField({
     }
 
     resize()
-    const observer = new ResizeObserver(resize)
-    observer.observe(host)
+    const stopResize = observeResize(host, resize)
     window.addEventListener("pointermove", onPointerMove)
 
     let visible = true
@@ -176,7 +182,7 @@ export function LifeField({
 
     return () => {
       cancelAnimationFrame(frame)
-      observer.disconnect()
+      stopResize()
       visibility.disconnect()
       window.removeEventListener("pointermove", onPointerMove)
     }

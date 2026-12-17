@@ -8,6 +8,7 @@ import type { DitheredLogoProps } from "@/components/dithercn/dithered-logo"
 import { DitheredLogo } from "@/components/dithercn/dithered-logo"
 import { useInView, usePrefersReducedMotion } from "@/lib/dither/motion"
 import { ditherRamp } from "@/lib/dither/style"
+import { observeResize } from "@/lib/resize-observer"
 
 export interface MarqueeLogo {
   src: string
@@ -204,12 +205,7 @@ const useRowSize = (
       )
     }
     measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(root)
-    if (moving && group) {
-      observer.observe(group)
-    }
-    return () => observer.disconnect()
+    return observeResize(moving ? [root, group] : root, measure)
   }, [moving, rootRef, groupRef])
   return size
 }

@@ -39,3 +39,24 @@ export function withCountry(properties: Record<string, unknown>, country: string
     if (name && name !== country) properties.$geoip_country_name = name
   } catch {}
 }
+
+const ignoredExceptionMessages = [
+  /Object Not Found Matching Id:\d+, MethodName:\w+, ParamCount:\d+/,
+  /^ResizeObserver loop (?:completed with undelivered notifications|limit exceeded)\.?$/,
+]
+
+export function isIgnoredException(event: {
+  event?: string
+  properties?: Record<string, unknown>
+}) {
+  if (event.event !== "$exception") return false
+  const list = event.properties?.$exception_list
+  if (!Array.isArray(list)) return false
+  return list.some((entry) => {
+    if (!entry || typeof entry !== "object" || !("value" in entry)) return false
+    const { value } = entry as { value?: unknown }
+    return (
+      typeof value === "string" && ignoredExceptionMessages.some((pattern) => pattern.test(value))
+    )
+  })
+}

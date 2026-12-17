@@ -4,6 +4,7 @@ import { cn } from "@sniptide/ui/lib/utils"
 import { useEffect, useRef } from "react"
 
 import { drawGrain, drawHorizon } from "@/lib/motion"
+import { observeResize } from "@/lib/resize-observer"
 
 type Kind = "horizon" | "grain"
 
@@ -57,10 +58,20 @@ export function PixelCanvas({ kind, className }: { kind: Kind; className?: strin
       if (!canvas || !ctx) return
       const rect = canvas.getBoundingClientRect()
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const pixelWidth = Math.max(1, Math.round(rect.width * dpr))
+      const pixelHeight = Math.max(1, Math.round(rect.height * dpr))
+      if (
+        canvas.width === pixelWidth &&
+        canvas.height === pixelHeight &&
+        width === rect.width &&
+        height === rect.height
+      ) {
+        return
+      }
       width = rect.width
       height = rect.height
-      canvas.width = Math.max(1, Math.round(width * dpr))
-      canvas.height = Math.max(1, Math.round(height * dpr))
+      canvas.width = pixelWidth
+      canvas.height = pixelHeight
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       render(performance.now())
     }
@@ -70,8 +81,7 @@ export function PixelCanvas({ kind, className }: { kind: Kind; className?: strin
       frame = requestAnimationFrame(loop)
     }
 
-    const resizeObserver = new ResizeObserver(resize)
-    resizeObserver.observe(canvas)
+    const stopResize = observeResize(canvas, resize)
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry?.isIntersecting ?? true
     })
@@ -85,7 +95,7 @@ export function PixelCanvas({ kind, className }: { kind: Kind; className?: strin
 
     return () => {
       cancelAnimationFrame(frame)
-      resizeObserver.disconnect()
+      stopResize()
       visibility.disconnect()
       theme.disconnect()
     }
