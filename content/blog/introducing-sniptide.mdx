@@ -2,7 +2,7 @@
 title: Introducing Sniptide, the pastebin for your agents
 description: Sniptide saves code as pastes you share with a link you control, and lets coding agents search, read and reuse them over MCP.
 date: 2026-11-07
-updated: 2026-11-14
+updated: 2026-12-31
 author: dino
 category: product
 tags: [launch, pastes, mcp, collections, self-hosting]
@@ -87,6 +87,8 @@ Add the MCP server to Claude Code, then type `/mcp`, choose `sniptide` and pick 
 claude mcp add --transport http sniptide https://app.sniptide.com/api/mcp
 ```
 
+To share the connection with everyone who works in a repository, add `--scope project`, which writes it to a `.mcp.json` file you commit. The [mcp.json template](/templates/mcp-json) shows that file with a token-protected and a local server next to it.
+
 </Step>
 <Step>
 
@@ -117,7 +119,7 @@ sniptide skill snippets
   </Folder>
 </Files>
 
-`SKILL.md` describes each paste, and the agent reads only the files it needs. A skill is a local copy, so run the command again with `--force` after the collection changes.
+`SKILL.md` describes each paste, and the agent reads only the files it needs. A skill is a local copy, so run the command again with `--force` after the collection changes. To write a skill by hand instead, the [Claude Code skill template](/templates/claude-code-skill) covers the frontmatter and why a skill sometimes doesn't load.
 
 ## How agents reach your pastes
 
@@ -127,7 +129,7 @@ An agent only reaches your own pastes, and revoking a token or a connection cuts
 
 ## Where it runs
 
-Use Sniptide on [sniptide.com](https://sniptide.com), or [run the same app on your own server](/#self-host). Self-hosting takes one command on a Linux server with Docker and the Compose plugin, and the [self-hosting guide](https://docs.sniptide.com/self-hosting) covers the rest.
+Use Sniptide on [sniptide.com](https://sniptide.com), or [run the same app on your own server](/#self-host). Self-hosting takes one command on a Linux server with Docker and the Compose plugin, and the [self-hosting guide](https://docs.sniptide.com/self-hosting) covers the rest. The [pastebin benchmark](/blog/pastebin-benchmark) measures what that install uses on a two-CPU server: 212 MiB of memory at idle with its PostgreSQL database, and 3.3 seconds to its first response from a cold start.
 
 <Figure
   src="/blog/introducing-sniptide/self-host-v3.webp"
@@ -142,7 +144,7 @@ Use Sniptide on [sniptide.com](https://sniptide.com), or [run the same app on yo
 curl -fsSL https://sniptide.com/install.sh | sh
 ```
 
-A few limits are worth knowing before you start. Every paste needs an account, and a paste holds code and text only, so images and other files stay out. A paste you mark as end-to-end encrypted is read in the web app only and stays out of the CLI and the MCP server, because the server can't read it.
+A few limits are worth knowing before you start. Every paste needs an account, and a paste holds code and text only, so images and other files stay out. End-to-end encryption is optional and set per paste. An encrypted paste is read in the web app only and stays out of the CLI and the MCP server, because the server can't read it.
 
 ## Why I built Sniptide
 
@@ -156,6 +158,6 @@ Sharing code quickly is the start. Beyond that, we want Sniptide to become a reg
 
 Every project rebuilds the same pieces: auth, the database setup, your design patterns. Pull them out once, save them as building blocks in a collection, and your agent can snap them into the next product instead of starting over. Doing that through GitHub today means publishing packages and maintaining versioned registries just to share a few files. In Sniptide it's a paste.
 
-Extensions are planned too, so sharing a link with real content behind it gets even quicker. The [vision](/vision) has the longer version.
+Sharing a link should also take fewer steps from wherever you already are. Extensions for [Chrome](https://docs.sniptide.com/browser-extension), [VS Code and Cursor](https://docs.sniptide.com/vscode-extension) and [Raycast](https://docs.sniptide.com/raycast-extension) now save a selection as a paste and copy its link, and putting them in their stores comes next. The [vision](/vision) has the longer version.
 
 [Try Sniptide](https://app.sniptide.com/sign-up) with the snippet you share most often, then [connect your agent](https://docs.sniptide.com/mcp) and ask it to list your collections.
