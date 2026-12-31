@@ -2,53 +2,71 @@
 title: SECURITY.md template
 query: security.md template, security.md example
 description: A SECURITY.md template with supported versions, private vulnerability reporting, response times, scope and safe harbor for a GitHub repository.
-answer: SECURITY.md tells people how to report a vulnerability privately instead of in a public issue, and what happens after they do. Copy the example below to the root or .github folder, replace the versions, contact and response times with yours, and turn on private vulnerability reporting in the repository settings.
+answer: SECURITY.md tells people how to report a vulnerability privately and what happens after they do. Copy the example below to the root or .github folder, put in your own versions, contact and response times, and enable private vulnerability reporting on GitHub.
 category: project
 department: engineering
 icon: lock
 mark: "SECURITY.md"
-updated: 2026-11-30
+updated: 2026-12-31
+indexed: true
 files:
   - SECURITY.md
 related: [contributing-md, github-issue-templates, dependabot-yml, codeowners]
 ---
 
-## Turn on private reporting
+## When you need a policy
 
-Open **Settings → Security** (**Code security** on some accounts) in the repository and enable **Private vulnerability reporting**. Reporters then get a **Report a vulnerability** button under the **Security** tab, and the report opens as a draft advisory that only maintainers and the reporter can see. [Privately reporting a security vulnerability](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability)
+Add `SECURITY.md` as soon as strangers can run your code: a public repository, a published package or a hosted product. Without it, someone who finds a vulnerability has to guess between a public issue, a maintainer's personal inbox and silence.
 
-Commit `SECURITY.md` in the repository root, `.github/` or `docs/`. GitHub links it from the **Security** tab and the new issue page. To check it, open the **Security** tab while signed out of a maintainer account.
+GitHub shows the file from the repository root, `.github/` or `docs/`. An organization can also keep a default one in a `.github` repository for projects that have none. [About the .github repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-dot-github-directories-and-repositories)
 
-## What each section does
+## Turn on private reporting and test the path
 
-| Section | What it settles | When to change it |
-| --- | --- | --- |
-| Supported versions | Which releases get fixes, so reporters test the right one. | Each release. |
-| Report a vulnerability | The private channel and what to include. | When the contact changes. Use a shared address, not a person's inbox. |
-| What happens next | When the reporter hears back and when a fix ships. | Set times you can keep. A missed date pushes reporters to disclose early. |
-| Scope | What counts, so you don't triage scanner noise. | When you add a hosted service or a bug bounty. |
-| Safe harbor | That good-faith research won't bring legal action. | Have counsel review it if your organization has one. |
+1. Commit `SECURITY.md` with your own versions, contact address and response times.
+2. In the repository, open **Settings → Advanced Security** and enable **Private vulnerability reporting**. It is available for public repositories. [GitHub's setup steps](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
+3. Make sure someone gets the alert: **Watch → Custom → Security alerts** for each maintainer.
+4. From an account that isn't a maintainer, open the security tab and check that **Report a vulnerability** appears and your policy shows above the form.
+5. Send a message to the email address from outside your domain.
 
-Keep `security@example.com` only as a placeholder. Use an address on your own domain that more than one maintainer reads.
+## Worked example: handling one report
 
-## Variant: a GitHub issue form that sends reports to the right place
+A researcher reports that a signed-in user can download another customer's invoice by changing the ID in the URL.
 
-Add a contact link in `.github/ISSUE_TEMPLATE/config.yml`, so the issue chooser points security reports away from public issues. The [GitHub issue templates](/templates/github-issue-templates) include the full file.
+| Day | What happens |
+| --- | --- |
+| Monday | The report arrives as a draft advisory. A maintainer confirms receipt and asks which version was tested. |
+| Wednesday | The maintainer reproduces it, accepts the advisory and starts the temporary private fork GitHub offers. |
+| Following week | The fix is released, the advisory is published with the affected and patched versions, and the reporter is credited. |
 
-```yaml title=".github/ISSUE_TEMPLATE/config.yml"
-contact_links:
-  - name: Report a security vulnerability
-    url: https://github.com/acme/acme/security/advisories/new
-    about: Report it privately. Please don't open a public issue.
-```
+The dates come from the times the template promises. Change the numbers to what your team can keep on a week with a holiday in it.
 
-## Variant: security.txt for a website
+## Mistakes reporters run into
 
-For a hosted product, publish the same contact at `https://example.com/.well-known/security.txt` as [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116) describes. `Contact` and `Expires` are required:
+- The policy says "email us" and the address is a placeholder or one person's inbox.
+- Supported versions were right two releases ago, so reporters test software you no longer fix.
+- The policy promises a bounty or a 24-hour reply that nobody staffs.
+- Private reporting is mentioned in the file but never enabled, so the link leads nowhere useful.
+
+## SECURITY.md questions
+
+### Where should SECURITY.md go?
+
+The root, `.github/` or `docs/`. The root is the easiest for people reading the code outside GitHub.
+
+### Is a security.txt file the same thing?
+
+No. `security.txt` is for websites and lives at `/.well-known/security.txt`. [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116) requires the `Contact` and `Expires` fields:
 
 ```text title=".well-known/security.txt"
 Contact: mailto:security@example.com
-Expires: 2027-11-30T00:00:00.000Z
+Expires: 2027-12-31T00:00:00.000Z
 Policy: https://github.com/acme/acme/security/policy
-Preferred-Languages: en
 ```
+
+### Can I stop people opening public issues for vulnerabilities?
+
+You can't block them, but you can send them to the private form from the issue chooser with a contact link in `.github/ISSUE_TEMPLATE/config.yml`. The [GitHub issue templates](/templates/github-issue-templates) include that file.
+
+### What else helps besides the policy?
+
+A [dependabot.yml](/templates/dependabot-yml) keeps dependencies current, and a [CODEOWNERS file](/templates/codeowners) makes sure changes to sensitive code get the right reviewer.

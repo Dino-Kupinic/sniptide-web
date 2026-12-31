@@ -2,55 +2,82 @@
 title: Cursor rules examples
 query: cursor rules examples
 description: Two Cursor rules examples in .cursor/rules, one always applied and one scoped to React files, with every rule type and its frontmatter explained.
-answer: Cursor rules are Markdown files in .cursor/rules that give Cursor's agent standing instructions for your project. Copy the two rules below, one that applies to every request and one that applies only when you work on React components, and adjust them to your code.
+answer: Cursor rules are .mdc files in .cursor/rules that give Cursor's agent standing instructions for your project. Copy the two examples below, one that applies to every request and one that applies only to React files, and adjust them to your code.
 category: agents
 department: engineering
 logo: cursor
-updated: 2026-11-09
+updated: 2026-12-31
+indexed: true
 files:
   - .cursor/rules/project.mdc
   - .cursor/rules/react-components.mdc
 related: [agents-md, claude-md, claude-code-skill, mcp-json]
 ---
 
-## How Cursor picks a rule
+## Rules, or one AGENTS.md?
 
-Put the two files under `.cursor/rules/` in the project and update their commands, globs and component paths. Open Cursor Settings → Rules and verify the rule types. In a new Agent chat, reference a matching `.tsx` file and check that Cursor applies the React rule. [Cursor rules](https://cursor.com/docs/rules)
+Use `.cursor/rules` when different parts of the code need different instructions, because a rule can attach to file patterns. When one set of instructions fits the whole repository and other agents share it, an [AGENTS.md](/templates/agents-md) in the root or a subfolder is simpler. Cursor reads both.
+
+Rules steer the Agent. They don't change Tab completions. [Cursor rules documentation](https://cursor.com/docs/rules)
+
+## The four rule types
 
 | Type | Frontmatter | When it applies |
 | --- | --- | --- |
-| Always Apply | `alwaysApply: true` | In every request in the project. Keep these short. |
-| Apply to Specific Files | `globs` with `alwaysApply: false` | When a file matching the globs is in the conversation. |
-| Apply Intelligently | `description` only | When the agent decides from the description that it needs the rule. |
-| Apply Manually | No `description`, no `globs` | Only when you mention it, such as `@react-components`. |
+| Always Apply | `alwaysApply: true` | Every chat. |
+| Apply to Specific Files | `globs`, `alwaysApply: false` | A referenced file matches the pattern. |
+| Apply Intelligently | `description` only | The agent judges from the description that it is relevant. |
+| Apply Manually | none of the above | You mention it, such as `@react-components`. |
 
-Reference an existing file with `@components/ui/empty-state.tsx` if you have a component that demonstrates the convention. Replace the path with one that resolves in your repository.
+A plain `.md` file in `.cursor/rules` is ignored because it has no frontmatter. Use `.mdc`.
 
-## What each rule does
+## Install the two rules and verify them
 
-**project.mdc** is the always-on rule. It holds what every request needs: the stack in one line, the commands and a few rules. Change it when a script or a team rule changes.
+1. Copy both files into `.cursor/rules/` and change the globs to match your folders.
+2. Open the rules settings and check that each one shows the type you expect.
+3. Start a new Agent chat, reference a `.tsx` file under `components/` and ask for a small component change. It should use a named export, as the React rule says.
+4. Repeat with a file outside the globs to confirm the rule stays out.
 
-**react-components.mdc** applies only while Cursor works on `.tsx` files in `components/` or `app/`. Keep detailed conventions in file-scoped rules so the always-on rule stays short. Add a rule like it for each area with its own conventions, such as API routes or tests.
+## Worked example: a rule the agent asks for
 
-Older projects keep their rules in a single `.cursorrules` file at the root. Cursor still reads it, but it is deprecated, so move its contents into `.cursor/rules` and split them by area as you go.
-
-## Variant: a rule the agent requests
-
-A rule with only a description stays out of context until a task matches it. This suits instructions for a task that comes up now and then, such as writing a migration.
+Migration steps matter only now and then, so give the rule a description and no globs:
 
 ```md title=".cursor/rules/database-migrations.mdc"
 ---
 description: Use when creating or changing database tables, columns or indexes
+alwaysApply: false
 ---
 
 # Database migrations
 
 1. Change the schema in `db/schema.ts`.
-2. Run `pnpm db:generate` and read the generated SQL in `db/migrations/`.
-3. Never edit a migration that is already merged. Write a new one.
-4. Add a column as nullable or with a default, so the migration runs on a live table.
+2. Run `pnpm db:generate` and read the SQL it wrote.
+3. Never edit a merged migration. Write a new one.
 ```
 
-## Variant: one file for every agent
+Asking "add an archived flag to orders" should bring the rule in. If it doesn't, rewrite the description in the words of the request.
 
-If your team also uses Claude Code or Codex, Cursor reads an `AGENTS.md` at the root of the repository as well. Put shared rules there and keep `.cursor/rules` for what only Cursor needs. The [AGENTS.md template](/templates/agents-md) is a starting point.
+## Why a rule is not applied
+
+- The file ends in `.md`, not `.mdc`.
+- An intelligent rule has no `description`.
+- The globs don't match the file you referenced. Separate several patterns with commas.
+- The rule is so long that it buries its own point. The documentation advises staying under 500 lines and splitting large rules.
+
+## Cursor rules questions
+
+### Is .cursorrules still supported?
+
+The single root file is the old format, and the current rules documentation no longer describes it. Move its contents into `.cursor/rules` or `AGENTS.md`.
+
+### What are user rules and team rules?
+
+User rules are your own preferences across projects. Team rules are managed in a dashboard on Team and Enterprise plans. Where they conflict, team rules take precedence over project rules, and project rules over user rules.
+
+### Where do MCP servers for Cursor go?
+
+In `.cursor/mcp.json`, shown in the [Cursor MCP server setup](/templates/cursor-mcp-json).
+
+### Can Claude Code use these rules?
+
+`/init` in Claude Code reads them when it drafts a [CLAUDE.md](/templates/claude-md).

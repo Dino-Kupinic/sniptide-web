@@ -7,13 +7,13 @@ import { comparePagePath, comparePages, comparison } from "@/lib/compare"
 import { sitemapPaths, siteUrl } from "@/lib/site"
 import { pageEntries } from "@/lib/sitemap"
 import { getTemplates } from "@/lib/template-source"
-import { templatePath } from "@/lib/templates"
+import { indexedTemplates, templatePath } from "@/lib/templates"
 
 export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = getPosts()
-  const templates = getTemplates()
+  const templates = indexedTemplates(getTemplates())
 
   const compareEntries = comparePages.map((page) => ({
     url: `${siteUrl}${comparePagePath(page.slug)}`,

@@ -2,44 +2,77 @@
 title: GEMINI.md template
 query: GEMINI.md file, GEMINI.md example
 description: A GEMINI.md template for Gemini CLI with commands, layout and rules for a project, plus how imports, global context and AGENTS.md fit in.
-answer: GEMINI.md is the context file Gemini CLI loads at the start of every session, so the agent knows your commands, layout and rules. Save the example below as GEMINI.md at the root of your repository, replace the commands and rules with your own, and run /memory show to check what Gemini loaded.
+answer: GEMINI.md is the context file that Gemini CLI and Antigravity CLI load so the agent knows your commands, layout and rules. Save the example below as GEMINI.md at the root of your repository and replace the commands and rules with your own.
 category: agents
 department: engineering
 icon: gemini-ai
 mark: "GEMINI.md"
-updated: 2026-11-30
+updated: 2026-12-31
+indexed: true
 files:
   - GEMINI.md
 related: [agents-md, claude-md, copilot-instructions, cursor-rules]
 ---
 
-## How Gemini CLI loads it
+## Which tool reads GEMINI.md today
 
-Gemini CLI combines every context file it finds and sends the result with each prompt. It reads them in this order:
+Since June 18, 2026, Gemini CLI no longer serves Google AI Pro, Ultra and free individual accounts. It keeps working with a Gemini Code Assist Standard or Enterprise license and with paid API keys. Individuals moved to Antigravity CLI, which reads the same `GEMINI.md` files, so you don't have to rewrite yours. [Google's announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) · [Antigravity migration guide](https://antigravity.google/docs/cli/gcli-migration/)
 
-| Location | Scope |
+Write one when a new session keeps guessing how to run your project. The file is sent with every prompt, so each line costs context for the whole session.
+
+## Load it and see what the agent got
+
+1. Save `GEMINI.md` in the repository root and create `docs/style.md`, or delete the `@docs/style.md` line.
+2. Start `gemini` in the repository. The footer shows how many context files loaded.
+3. Run `/memory show` to print the combined text exactly as the model receives it.
+4. After editing a file, run `/memory reload`.
+
+Antigravity CLI loads the files automatically. Ask it which command runs your tests and compare the answer with the file.
+
+## Where the files can live
+
+| Location | What goes there |
 | --- | --- |
 | `~/.gemini/GEMINI.md` | Your own preferences, in every project. |
-| `GEMINI.md` in the project root and its parent folders | Rules for the whole repository. Commit it. |
-| `GEMINI.md` in a subfolder | Rules for that part of the codebase, such as `frontend/GEMINI.md`. |
+| `GEMINI.md` in the workspace and its parent folders | Rules for the repository. Commit it. |
+| `GEMINI.md` in a subfolder | Rules for that part, picked up when a tool touches files there. |
 
-Start `gemini` in the repository and run `/memory show` to print the combined context. After you edit a file, run `/memory refresh` to reload it. [Gemini CLI repository](https://github.com/google-gemini/gemini-cli)
+Gemini CLI concatenates everything it finds. A rule in your personal file and a different one in the project both reach the model, so remove the contradiction instead of relying on order.
 
-## What each section does
+## Worked example: split a long file with imports
 
-**The opening line** names the stack and package manager, so the agent doesn't reach for `pip` in a uv project.
+A service with a long testing guide can keep `GEMINI.md` short and pull the rest in:
 
-**Commands** lists the exact commands to install, run and check the project. The line after them asks the agent to run the checks itself and report failures.
+```md title="GEMINI.md"
+# Billing service
 
-**Layout** says where each kind of code lives, so new code lands in the right module.
+FastAPI and Postgres, managed with uv.
 
-**Rules** covers what the code can't show, such as where configuration comes from and which files never change. The last rule names the actions that need your approval.
+Run `uv run pytest` before you say a task is done.
 
-**`@docs/style.md`** imports another file into the context. Use imports to keep GEMINI.md short and to share one style guide between several files. Paths are relative to the file that imports them.
+@./docs/testing.md
+```
 
-## Variant: share AGENTS.md with other agents
+```md title="docs/testing.md"
+# Testing
 
-If your repository already has an [AGENTS.md](/templates/agents-md) for other coding agents, point Gemini CLI at it instead of keeping two copies. Add this to `.gemini/settings.json` in the project:
+- Database tests use the `db` fixture in `tests/conftest.py`.
+- A bug fix adds a test that fails without the fix.
+```
+
+`/memory show` prints both files as one block. Imports take relative or absolute paths.
+
+## Mistakes to avoid
+
+- Editing the file mid-session and forgetting `/memory reload`.
+- Pasting a README into it. Instructions such as commands and forbidden actions help. Marketing text doesn't.
+- Putting tokens or connection strings in a context file. It is committed and sent to the model.
+
+## GEMINI.md questions
+
+### Can Gemini CLI read AGENTS.md instead?
+
+Yes. List the names in `.gemini/settings.json`:
 
 ```json title=".gemini/settings.json"
 {
@@ -49,16 +82,12 @@ If your repository already has an [AGENTS.md](/templates/agents-md) for other co
 }
 ```
 
-Gemini CLI then loads both names in every folder it searches. Keep shared rules in AGENTS.md and put Gemini-specific notes in GEMINI.md.
+The [AGENTS.md template](/templates/agents-md) has a starting point for the shared file.
 
-## Variant: a personal context file
+### Is there a global GEMINI.md?
 
-Put rules that are about you rather than the project in `~/.gemini/GEMINI.md`, so they follow you into every repository:
+`~/.gemini/GEMINI.md`. Both Gemini CLI and Antigravity CLI read it.
 
-```md title="~/.gemini/GEMINI.md"
-# Personal preferences
+### Does GEMINI.md work with Claude Code or Copilot?
 
-- Explain a plan in a few bullet points before editing more than three files.
-- Use British English in comments and documentation.
-- Never run `git push`. I push myself.
-```
+GitHub Copilot accepts a single `GEMINI.md` at the repository root as agent instructions. Claude Code uses [CLAUDE.md](/templates/claude-md), or AGENTS.md when there is no CLAUDE.md.

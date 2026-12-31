@@ -6,80 +6,79 @@ answer: AGENTS.md is a plain Markdown file at the root of a repository that tell
 category: agents
 department: engineering
 logo: openai
-updated: 2026-11-09
+updated: 2026-12-31
+indexed: true
 files:
   - AGENTS.md
 related: [claude-md, cursor-rules, claude-code-skill, github-actions-node-ci]
 ---
 
-## Who reads it
+## What it is for
 
-Codex and Cursor discover `AGENTS.md` in a project. Claude Code can load the shared instructions through a root `CLAUDE.md` containing `@AGENTS.md`. Check discovery and directory scope for each agent your team uses. [AGENTS.md format](https://agents.md) · [Codex discovery rules](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+`AGENTS.md` is Markdown with no required fields or headings. It holds what a new contributor would ask on the first day and a README usually leaves out: the exact check commands, the rules review keeps repeating, and what must not happen without asking. [agents.md](https://agents.md)
 
-The format has no required fields or headings. Keep the instructions specific to the repository. Link to the README for setup details that already live there.
+Use it when more than one agent or editor works in the repository. If everyone uses one tool, that tool's own file works as well.
 
-## What each section does
+## Which tools read it, and how
 
-| Section | What it tells the agent | When to change it |
-| --- | --- | --- |
-| Project | What the code is and what it runs on, in two sentences. | When the stack changes. |
-| Setup | The commands that take a fresh clone to a running app, in order. | When a step stops working on a fresh clone. |
-| Checks | What must pass before a task is done. Agents run these to check their own work. | When CI changes. Keep it in step with your workflow file. |
-| Code style | Rules a formatter doesn't enforce, with paths. | When review keeps catching the same thing. |
-| Testing | Where tests go and how to write one for this codebase. | When you add a test helper or a new kind of test. |
-| Pull requests | Title format and what a description includes. | When the team's review process changes. |
-| Security | What an agent must never do without asking. | Rarely. Keep it short. |
+| Tool | How it loads |
+| --- | --- |
+| Codex | Reads it from the project root down to the current directory. `AGENTS.override.md` wins over `AGENTS.md` in the same folder. |
+| Claude Code | Reads it when there is no `CLAUDE.md` on the path (v2.1.277 or later). With a `CLAUDE.md`, import it with `@AGENTS.md`. |
+| GitHub Copilot | The nearest `AGENTS.md` to the files takes precedence. |
+| Gemini CLI | Set `context.fileName` in `.gemini/settings.json`. |
+| Aider | Add `read: AGENTS.md` to `.aider.conf.yml`. |
 
-Run the setup and check commands from a fresh clone before committing the file. Then start a new agent session and ask for the test command for one named file. Compare the answer with your scripts and CI.
+[Codex discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [Claude Code memory](https://code.claude.com/docs/en/memory)
 
-## Variant: a monorepo
+## Check that an agent follows it
 
-Codex layers project instructions from the repository root to its working directory. Put shared rules at the root and package rules in the package. Start a session in that package and check that the agent can identify its package-specific command.
+1. Run every setup and check command in the file from a fresh clone.
+2. With Codex, run `codex --ask-for-approval never "Summarize the current instructions."` and compare the answer with the file.
+3. With any other agent, start a new session and ask how to run the tests for one file.
+
+## Worked example: a monorepo where the package wins
+
+The root file holds the shared checks. The API package adds its own rule:
 
 ```md title="AGENTS.md"
 # Acme monorepo
 
-pnpm workspaces with Turborepo. Run commands from the root.
+pnpm workspaces. Run commands from the root.
 
-## Checks
-
-- `pnpm turbo run lint typecheck test`
-- One package: `pnpm --filter @acme/api test`
-
-## Packages
-
-- `apps/web`: Next.js dashboard
-- `apps/api`: Hono API
-- `packages/db`: Drizzle schema and migrations, shared by both apps
-
-Each package has its own AGENTS.md with its rules.
+- Before you finish, run `pnpm turbo run lint typecheck test`.
 ```
 
 ```md title="apps/api/AGENTS.md"
 # API
 
-- Routes live in `src/routes`, one file per resource.
-- Validate request bodies with the Zod schemas in `src/schemas`.
-- Run integration tests against the disposable database configured in `.env.test`.
+- Test this package with `pnpm --filter @acme/api test`. It needs the database from `.env.test`.
+- Validate request bodies with the schemas in `src/schemas`.
 ```
 
-## Variant: a small library
+An agent editing `apps/api/src/routes/orders.ts` should run the package test, which only the nested file names. Codex concatenates both, root first, and stops adding files at 32 KiB by default (`project_doc_max_bytes`).
 
-A package with no app to run needs only three sections.
+## Common mistakes
 
-```md title="AGENTS.md"
-# date-range
+- Commands that don't run on a fresh clone, so the agent reports failures that aren't its own.
+- A root file so long that nested files are cut off by the size limit.
+- A `CLAUDE.md` added later for one setting, which quietly stops Claude Code from reading `AGENTS.md`.
+- "Be careful with the database" instead of "Ask before you run a migration".
 
-A dependency-free TypeScript library for parsing and formatting date ranges.
+## AGENTS.md questions
 
-## Checks
+### Does AGENTS.md replace README.md?
 
-- `npm test`
-- `npm run build` must produce `dist/` without type errors.
+No. The README explains the project to people. Link to it from `AGENTS.md` instead of copying setup prose.
 
-## Rules
+### Which file wins when there are several?
 
-- No runtime dependencies.
-- Every exported function has a JSDoc comment and a test in `test/`.
-- Public API changes need an entry in `CHANGELOG.md`.
-```
+The closest one to the edited file, and what you type in chat overrides all of them.
+
+### I have a CLAUDE.md already. How do I move?
+
+Move the shared content to `AGENTS.md` and leave a `CLAUDE.md` that imports it, as the [CLAUDE.md template](/templates/claude-md) shows. Delete the `CLAUDE.md` when nothing Claude-specific is left.
+
+### What about tools with their own rule files?
+
+See [Cursor rules](/templates/cursor-rules), [copilot-instructions.md](/templates/copilot-instructions) and [GEMINI.md](/templates/gemini-md).

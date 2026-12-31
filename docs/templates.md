@@ -28,8 +28,25 @@ directory. The logos and icons under
 `public/logos` and `public/templates/icons` allow any origin, because the app draws them as CSS
 masks.
 
-The page is also a card in `/templates`, which filters by department and searches titles, categories and file names. Every template needs a visual: the card's cover shows the tool's logo, or an icon with a short name, over a blurred glimpse of the first file, and the share image shows the same visual next to the title. `lib/templates.test.ts` fails when a template has neither. To add an icon, copy it from Material Icon Theme into `public/templates/icons` as that folder's README describes. The page is also listed in the sitemap, `llms.txt` and the IndexNow submission after
-deploy, with no further step.
+The page is also a card in `/templates`, which filters by department and searches titles, categories and file names. Every template needs a visual: the card's cover shows the tool's logo, or an icon with a short name, over a blurred glimpse of the first file, and the share image shows the same visual next to the title. `lib/templates.test.ts` fails when a template has neither. To add an icon, copy it from Material Icon Theme into `public/templates/icons` as that folder's README describes. The page is also listed in `llms.txt` with no further step.
+
+## Search indexing
+
+A template is kept out of search unless its frontmatter sets `indexed: true`. Without it, the page
+serves `noindex, follow` and stays out of the sitemap, and so out of the IndexNow submission. It
+still appears on `/templates`, in `/templates.json`, in `llms.txt` and in the app's template
+picker, and `robots.txt` doesn't block it, so crawlers can read the `noindex`.
+
+Index a template only when its page is worth a search result on its own:
+
+- It is about a file the reader of a developer tool looks for.
+- It says when to use the file, how to set it up and check it, gives a worked example, lists common
+  mistakes and answers three or four questions people ask.
+- Its headings and text are written for that file and not shared with another template.
+- Every command and option was checked against the tool's own documentation.
+
+The "Save with your agent" section is left off indexed pages so their text is their own. When you
+index or unindex a template, update the list in `lib/templates.test.ts`.
 
 ## Add a template
 
@@ -51,6 +68,7 @@ deploy, with no further step.
    # icon: robots                     # an icon from public/templates/icons
    # mark: "robots.txt"               # the short name beside it, up to 16 characters
    updated: 2026-11-08
+   indexed: false # true only for a page that meets the bar under Search indexing
    files:
      - CLAUDE.md                    # paths under files/, in display order
    related: [agents-md, claude-code-skill]

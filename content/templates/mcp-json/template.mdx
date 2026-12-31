@@ -1,97 +1,90 @@
 ---
-title: Claude Code .mcp.json example
-query: .mcp.json example, claude code mcp.json, claude code mcp server, claude code add mcp
-description: A Claude Code .mcp.json example with OAuth, the claude mcp add commands that write it, scopes, environment variables and stdio and token variants.
-answer: Use .mcp.json to share MCP server definitions with your project in Claude Code. Start with an OAuth connection to Sniptide, then add a token-based or local server only if your project needs it.
+title: Claude Code mcp.json example
+query: .mcp.json example, mcp json example, claude code mcp.json, claude code mcp server, claude code add mcp
+description: A Claude Code mcp.json example you can copy, with the claude mcp add command, scopes, environment variables and fixes for common errors.
+answer: "This is a working Claude Code mcp.json example: save it as .mcp.json in your project root. It connects the Sniptide server over HTTP, and the sections below add a token-protected server and a local one."
 category: agents
 department: engineering
 logo: claude
-updated: 2026-12-13
+updated: 2026-12-31
+indexed: true
 files:
   - .mcp.json
 related: [cursor-mcp-json, claude-code-hooks, claude-md, claude-code-skill]
 ---
 
-## Connect and check the server
+## Where the claude mcp add command puts it
 
-Save `.mcp.json` in the repository root. Open Claude Code from the project, approve the server if prompted, then run `/mcp` and sign in to Sniptide. Check that the server shows as connected. Commit the file if everyone on the project should see the entry.
-
-You can create the same project configuration from the terminal and inspect it before opening Claude Code.
+`.mcp.json` is the project scope of Claude Code's MCP settings. It lives in the repository root and everyone who clones the repository gets the same servers. This command writes the file shown above:
 
 ```bash title="Terminal"
 claude mcp add --scope project --transport http sniptide https://app.sniptide.com/api/mcp
-claude mcp list
 ```
 
-If the server fails to connect, `claude mcp get sniptide` shows its configuration and status, and `/mcp` in a session lists every server with its state.
+| Scope | Stored in | Who gets the server |
+| --- | --- | --- |
+| `local`, the default | `~/.claude.json`, under this project | You, in this project |
+| `project` | `.mcp.json` | Everyone who clones the repository |
+| `user` | `~/.claude.json` | You, in every project |
 
-## Where Claude Code keeps MCP servers
+When one name exists in several scopes, local wins over project and project over user. The whole entry is used, with no merging of fields. [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp)
 
-`claude mcp add` writes to one of three scopes, and only the project scope is a file you commit:
+## Connect and verify
 
-| Scope | Flag | Stored in | Who gets the server |
-| --- | --- | --- | --- |
-| Local, the default | `--scope local` | `~/.claude.json`, under this project | You, in this project |
-| Project | `--scope project` | `.mcp.json` in the repository root | Everyone who clones the repository |
-| User | `--scope user` | `~/.claude.json` | You, in every project |
+1. Run `claude mcp list` in the project. A new project server shows `Pending approval`.
+2. Start `claude` there and approve the server.
+3. Run `/mcp`, sign in if the server asks, and check that it shows as connected.
 
-When the same server name exists in more than one scope, local wins over project and project wins over user. Claude Code uses that whole entry and doesn't merge fields across scopes. Claude Code asks each person to approve the servers in a project's `.mcp.json` before it starts them, and `claude mcp reset-project-choices` clears those answers. [Claude Code MCP configuration](https://code.claude.com/docs/en/mcp)
+`claude mcp get sniptide` shows one server's scope and status. If you rejected it by mistake, `claude mcp reset-project-choices` asks again.
 
-## The claude mcp commands
+## Worked example: remote, token and local servers in one file
 
-| Command | What it does |
-| --- | --- |
-| `claude mcp add --transport http <name> <url>` | Adds a remote server. Add `--header "Authorization: Bearer ..."` for a token. |
-| `claude mcp add <name> -- <command> [args...]` | Adds a local stdio server. Everything after `--` is the command, and `--env KEY=value` sets its environment. |
-| `claude mcp add-json <name> '<json>'` | Adds a server from the same JSON an `.mcp.json` entry holds. |
-| `claude mcp list` and `claude mcp get <name>` | Lists the servers, or shows one with its scope and status. |
-| `claude mcp login <name>` | Signs in to an OAuth server from the shell, the same as `/mcp` in a session. |
-| `claude mcp remove <name>` | Removes a server. Pass `--scope` when the name exists in more than one scope. |
-
-Set `MCP_TIMEOUT` in milliseconds when a slow server needs more time to start, for example `MCP_TIMEOUT=10000 claude`.
-
-## Environment variables in .mcp.json
-
-`${VAR}` reads a variable from the environment that starts Claude Code, and `${VAR:-default}` falls back to `default` when it isn't set. Both work in `command`, `args`, `env`, `url` and `headers`. A variable that is missing and has no default stays as the literal text `${VAR}`, and Claude Code shows a warning, so a server that fails with a strange URL or header usually points to an unset variable.
-
-## Variant for a remote server with a token
-
-Add the `github` entry under `mcpServers` if you need GitHub tools. Use a token scoped to the repositories and read permissions you need. Supply `GITHUB_TOKEN` to the environment that launches Claude Code. A value stored in a project `.env` file is only available here if your launcher loads it.
+A team wants a hosted server, a token-protected one and a local one that reads a docs folder:
 
 ```json title=".mcp.json"
 {
   "mcpServers": {
+    "sniptide": {
+      "type": "http",
+      "url": "https://app.sniptide.com/api/mcp"
+    },
     "github": {
       "type": "http",
       "url": "https://api.githubcopilot.com/mcp/readonly",
-      "headers": {
-        "Authorization": "Bearer ${GITHUB_TOKEN}"
-      }
-    }
-  }
-}
-```
-
-If the connection fails, check the token's scope and whether the variable is present in the launching shell. Keep the token out of the JSON and command history. [GitHub MCP setup for Claude](https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md)
-
-## Variant for a local stdio server
-
-A stdio entry launches a process on your machine. This example requires Node.js and npm. Set `MCP_DOCS_DIR` to an absolute path to an existing directory you want the server to access. Pin a reviewed version of the package in a shared config before approving it.
-
-```json title=".mcp.json"
-{
-  "mcpServers": {
-    "filesystem": {
-      "type": "stdio",
+      "headers": { "Authorization": "Bearer ${GITHUB_PAT}" }
+    },
+    "docs": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "${MCP_DOCS_DIR}"]
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "${MCP_DOCS_DIR:-./docs}"]
     }
   }
 }
 ```
 
-This server can read and write files. Check the allowed directories and the client's approval settings before using it. For a quick test, ask it to list the files in your docs directory. [Filesystem MCP server](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)
+Export `GITHUB_PAT` in the shell that starts Claude Code, with a token limited to the repositories you need. The local server needs Node.js, can read and write the folder you give it, and should be pinned to a version you reviewed. [GitHub MCP setup](https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md) · [Filesystem server](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)
 
-## The same server in Cursor
+## Errors and their causes
 
-Cursor, now Grok Build, reads `.cursor/mcp.json` instead and takes the URL without a `type` field. The [Cursor MCP server setup](/templates/cursor-mcp-json) has that file. Keep both in the repository if your team uses both tools.
+- **A `url` entry fails to start.** It has no `"type"`, so Claude Code reads it as a local command. Add `"type": "http"`.
+- **A server gets a literal `${VAR}`.** The variable is unset and has no `:-default`. `claude mcp list` warns about it.
+- **A credential arrives empty.** Claude Code blanks its own and your cloud provider's credentials, and names such as `NPM_TOKEN`, in `url` and `headers`. Copy the value into a variable with your own name.
+- **A slow server times out.** Start with `MCP_TIMEOUT=60000 claude`.
+- **A token ends up in git.** Reference a variable instead of pasting the value.
+
+## mcp.json questions
+
+### Where is the Claude Code mcp.json file?
+
+The project file is `.mcp.json`, with the leading dot, in the repository root. Local and user servers are stored in `~/.claude.json` instead.
+
+### How do I add an MCP server to Claude Code?
+
+`claude mcp add --transport http name url` for a remote server, or `claude mcp add name -- command args` for a local one. `claude mcp add-json` takes the JSON of one entry.
+
+### Should I commit .mcp.json?
+
+Yes, if the team should share the servers and the file holds no secrets. Each person still approves them.
+
+### Does Cursor read the same file?
+
+No. Cursor reads `.cursor/mcp.json`, shown in the [Cursor MCP server setup](/templates/cursor-mcp-json). For instructions that go with the tools, see [CLAUDE.md](/templates/claude-md) and [skills](/templates/claude-code-skill).

@@ -2,56 +2,75 @@
 title: dependabot.yml example
 query: dependabot.yml example, dependabot yml config
 description: A dependabot.yml example that groups npm minor and patch updates, keeps GitHub Actions and Docker base images current, and sets labels and commit prefixes.
-answer: dependabot.yml tells GitHub which dependencies to check, how often and how to group the update pull requests. Save the example below as .github/dependabot.yml, remove the ecosystems you don't use, and push it to your default branch to get the first pull requests.
+answer: dependabot.yml tells GitHub which dependencies to check, how often and how to group the update pull requests. Save the example below as .github/dependabot.yml, remove the ecosystems you don't use, and push it to your default branch.
 category: project
 department: engineering
 icon: dependabot
 mark: "Dependabot"
-updated: 2026-11-30
+updated: 2026-12-31
+indexed: true
 files:
   - .github/dependabot.yml
 related: [github-actions-node-ci, codeowners, security-md, nextjs-dockerfile]
 ---
 
-## Turn it on
+## What the file controls
 
-Commit the file at `.github/dependabot.yml` on the default branch. Dependabot reads it on the next push and runs the first check. Open **Insights → Dependency graph → Dependabot** to see each ecosystem's last run and any errors. [Dependabot options reference](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)
+`dependabot.yml` configures version updates: which package ecosystems to check, how often, and how to bundle the pull requests. Security updates for known vulnerabilities are switched on separately in the repository's security settings, so you can have either without the other. [Dependabot options reference](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)
 
-Create the `dependencies` label first, or Dependabot opens the pull requests without it.
+Add it when dependencies only move after something breaks. Skip it if nobody will review the pull requests, because unmerged ones pile up to the limit and stop.
 
-## What each part does
+## Commit it and read the first run
 
-| Setting | What it does | When to change it |
-| --- | --- | --- |
-| `package-ecosystem` | The package manager to check. `npm` also covers pnpm and Yarn lockfiles, and Bun has its own `bun` value. | Add `pip`, `uv`, `gomod`, `cargo` or others for your stack. |
-| `directory` | Where the manifest lives. | Use `directories: ["/apps/*"]` in a monorepo. |
-| `schedule` | How often Dependabot checks, and when. | Daily for fast-moving projects, monthly for stable ones. |
-| `groups` | Bundles matching updates into one pull request. | Group what you review together. Majors stay separate here because they need reading. |
-| `open-pull-requests-limit` | The cap on open update pull requests per ecosystem. The default is 5. | Raise it when updates queue up. |
-| `commit-message` | The commit and title prefix. | Match your commit convention. |
+1. Save the file as `.github/dependabot.yml` on the default branch and delete the ecosystems you don't have.
+2. Create the labels named under `labels`.
+3. Open **Insights → Dependency graph → Dependabot** and check each ecosystem's last run for errors.
+4. Use **Check for updates** there instead of waiting for Monday.
 
-Security updates for known vulnerabilities are a separate setting under **Settings → Code security**. They open pull requests as soon as an advisory is published, whatever the schedule says.
+## Worked example: a monorepo with majors held back
 
-## Variant: wait before taking new releases
-
-`cooldown` delays version updates until a release has been out for some days, which keeps a freshly compromised or broken release out of your lockfile. Security updates ignore it.
+Three apps live under `apps/`. You want one weekly pull request for small updates across them, a two-week wait on new majors, and no automatic Next.js major.
 
 ```yaml title=".github/dependabot.yml"
+version: 2
+updates:
   - package-ecosystem: npm
-    directory: /
+    directories: ["/", "/apps/*"]
     schedule:
       interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
     cooldown:
-      default-days: 5
-      semver-major-days: 30
-```
-
-## Variant: ignore a package
-
-Use `ignore` for a dependency you upgrade by hand, such as a framework with a migration guide:
-
-```yaml title=".github/dependabot.yml"
+      semver-major-days: 14
     ignore:
       - dependency-name: next
         update-types: ["version-update:semver-major"]
 ```
+
+Dependabot already waits 3 days after a release before proposing a version update, even without `cooldown`. The setting above lengthens that for majors. Cooldown never delays security updates.
+
+## Mistakes and surprises
+
+- The file is on a feature branch. Dependabot reads it from the default branch.
+- Version updates stop at 5 open pull requests per ecosystem unless `open-pull-requests-limit` says otherwise.
+- Groups apply to version updates by default. Set `applies-to: security-updates` on a group to bundle security fixes.
+- Bun projects need `package-ecosystem: bun`. The `npm` value covers npm, pnpm and Yarn.
+
+## dependabot.yml questions
+
+### Where does dependabot.yml go?
+
+In `.github/`, at `.github/dependabot.yml`.
+
+### How do I get one pull request instead of many?
+
+Use `groups`. The example groups minor and patch updates and leaves each major on its own so you can read its changelog.
+
+### Does Dependabot update GitHub Actions and Docker images?
+
+Yes, with the `github-actions` and `docker` ecosystems, as in the file above. They pair with the [Docker build workflow](/templates/github-actions-docker), the [Node CI workflow](/templates/github-actions-node-ci) and the [Python Dockerfile](/templates/python-dockerfile).
+
+### Is this enough for security?
+
+It keeps versions current. Give reporters a private channel too, with a [SECURITY.md](/templates/security-md).
