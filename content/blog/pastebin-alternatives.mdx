@@ -158,7 +158,7 @@ The word covers three different guarantees, and mixing them up is how secrets le
   caption="Three privacy models. The highlighted step protects the paste."
 />
 
-**Encrypted in the browser.** PrivateBin encrypts the paste before it leaves your browser and keeps the key in the part of the link the server never receives. A breach of the server doesn't reveal the paste, but anyone with the full link can read it, which is why PrivateBin recommends a password for anything sensitive. Sniptide's optional end-to-end encrypted pastes work the same way when you turn encryption on in the editor. That paste can't be edited afterwards, and it stays out of the CLI, the MCP server, raw links and link previews, because the server can't read it.
+**Encrypted in the browser.** PrivateBin encrypts the paste before it leaves your browser and keeps the key in the part of the link the server never receives. A breach of the server doesn't reveal the paste, but anyone with the full link can read it, which is why PrivateBin recommends a password for anything sensitive. Sniptide works the same way for a paste you mark as end-to-end encrypted in the editor. That paste can't be edited afterwards, and it stays out of the CLI, the MCP server, raw links and link previews, because the server can't read it.
 
 **Access rules on the server.** Opengist, Gist and Sniptide's other pastes store your code and decide who may open it. In Sniptide that means private pastes for you and the people you invite, plus passwords, expiry and burn after reading. The operator of the server can read the content.
 
@@ -168,17 +168,17 @@ The word covers three different guarantees, and mixing them up is how secrets le
 
 **Sniptide** fits when you'll need the code again. Multi-file pastes with passwords, expiry and invites cover the handoff, while collections, search and revisions keep it findable months later. Gist, Pastes.io, ctxt.io and ShareNotes also have first-party MCP servers, and Opengist has a community one. Among the tools compared, Sniptide is the only one whose own MCP server also runs on your own server. For a secret, an end-to-end encrypted paste keeps the content away from the server, though only in the web app and without editing. Nobody who opens a Sniptide link sees ads. The trade-off is an account: Sniptide has no anonymous pastes, and it holds code and text, not screenshots or files.
 
-**[PrivateBin](/compare/privatebin)** fits when the person running the server shouldn't be able to read the paste and you don't want an account. Every paste is encrypted and the server holds only ciphertext, so there is nothing to search and no place to collect your pastes. It suits a one-time handoff.
+**PrivateBin** fits when the person running the server shouldn't be able to read the paste and you don't want an account. Every paste is encrypted and the server holds only ciphertext, so there is nothing to search and no place to collect your pastes. It suits a one-time handoff.
 
-**[Opengist](/compare/opengist)** suits developers who think in Git. Snippets clone and push like any repository, revisions keep their history, and you can sign in with GitHub, GitLab or Gitea. Recent releases add expiry and a token-authenticated REST API with an OpenAPI spec, and the community `opengist-mcp` server connects it to coding agents. It has no burn after reading or per-paste passwords.
+**Opengist** suits developers who think in Git. Snippets clone and push like any repository, revisions keep their history, and you can sign in with GitHub, GitLab or Gitea. Recent releases add expiry and a token-authenticated REST API with an OpenAPI spec, and the community `opengist-mcp` server connects it to coding agents. It has no burn after reading or per-paste passwords.
 
-**[MicroBin](/compare/microbin)** is the lightest self-hosted option here: one small app for text, file uploads and raw links. Check which encryption mode your instance uses, because the README lists both a server-side and a client-side mode.
+**MicroBin** is the lightest self-hosted option here: one small app for text, file uploads and raw links. Check which encryption mode your instance uses, because the README lists both a server-side and a client-side mode.
 
-**[GitHub Gist](/compare/github-gist)** is where many developers already keep snippets, with Git history and no setup. It only runs on GitHub, and it has no expiry, password or burn after reading. GitHub's own MCP server can list, read, create and update gists.
+**GitHub Gist** is where many developers already keep snippets, with Git history and no setup. It only runs on GitHub, and it has no expiry, password or burn after reading. GitHub's own MCP server can list, read, create and update gists.
 
-**[Pastes.io](/compare/pastes-io)** is the better pick when the problem is visual. It captures and annotates a screenshot or records your screen, attaches files and needs no account, and it has a CLI and a first-party MCP server. Passwords, burn after reading, raw links and longer expiry need the Pro plan, a paste holds one text body rather than several files, and it only runs as a hosted service.
+**Pastes.io** is the better pick when the problem is visual. It captures and annotates a screenshot or records your screen, attaches files and needs no account, and it has a CLI and a first-party MCP server. Passwords, burn after reading, raw links and longer expiry need the Pro plan, a paste holds one text body rather than several files, and it only runs as a hosted service.
 
-**[Hastebin](/compare/hastebin)** is a blank page that turns text into a link, with no account and no options. Toptal runs it now, pastes expire after 7 days, or 30 when the API is used with a token, and there are no passwords or private pastes. The original haste-server repository is no longer on GitHub, so self-hosting means a community fork whose last npm release dates from 2022.
+**Hastebin** is a blank page that turns text into a link, with no account and no options. Toptal runs it now, pastes expire after 7 days, or 30 when the API is used with a token, and there are no passwords or private pastes. The original haste-server repository is no longer on GitHub, so self-hosting means a community fork whose last npm release dates from 2022.
 
 **GitLab Snippets** is the Gist equivalent for teams already on GitLab. A snippet holds up to 10 files, clones and pushes over Git, embeds on a page when public, and works on GitLab.com or your own GitLab. A private project snippet is open to that project's members, which is the closest it comes to inviting people. It has no passwords, expiry or burn after reading, and revisions are Git commits that the web interface doesn't show.
 
@@ -188,7 +188,7 @@ The word covers three different guarantees, and mixing them up is how secrets le
 
 **ShareNotes** is a no-account notepad with a free remote MCP server and a REST API. A note can carry a 4 to 6 digit PIN, expire after up to 30 days or burn after the first read, and it shows how often it was opened. Its own privacy page says notes are not end-to-end encrypted and asks you not to store keys there. There is one text body per note and no library, search or self-hosting.
 
-**[Pastebin.com](/compare/pastebin)** is still the fastest route for a short, public, single-file paste. It stops fitting once you need several files, your own server or real control over who reads it.
+**Pastebin.com** is still the fastest route for a short, public, single-file paste. It stops fitting once you need several files, your own server or real control over who reads it.
 
 <InlineCta
   title="Try it with the same three files"
@@ -199,17 +199,47 @@ The word covers three different guarantees, and mixing them up is how secrets le
   secondaryLabel="Self-host it"
 />
 
-## Where Sniptide falls short
+## Everything Sniptide does
 
-The [launch post](/blog/introducing-sniptide) walks through what Sniptide does, so this section keeps to the gaps that matter for this comparison.
+Sniptide is built for the Discord problem from the top of this post: code you share today and need again in three months, from your browser, your terminal or your agent. The [launch post](/blog/introducing-sniptide) walks through it end to end.
 
-- **Encrypted pastes give up features.** Sniptide offers optional end-to-end encrypted pastes. One is created and read in the web app only, can't be edited, and doesn't reach the CLI or the MCP server, so your agents can't read it.
-- **Every paste needs an account.** Hastebin, Pastebin and Pastes.io are quicker for an anonymous one-off.
-- **It holds code and text only.** Pastes.io is the one for screenshots and files.
-- **Snippets don't use Git.** They don't clone or push the way Gist and Opengist do.
-- **The extensions install from source.** The Chrome, VS Code and Raycast extensions aren't in their stores yet, so for now you build them from the repository, as the [browser](https://docs.sniptide.com/browser-extension), [VS Code](https://docs.sniptide.com/vscode-extension) and [Raycast](https://docs.sniptide.com/raycast-extension) docs explain.
+<FeatureGrid>
 
-If speed matters to your choice, the [pastebin benchmark](/blog/pastebin-benchmark) measures twelve of these tools with one public harness, including the memory Sniptide's extra features cost on a small server.
+**Share**
+
+- Up to 10 files per paste
+- Short or custom links
+- Private, unlisted or public
+- Passwords, expiry and burn after reading
+- End-to-end encryption, per paste
+- A warning before you share a key
+- Invite people to view or edit
+- No ads on any paste
+- Code previews in Slack and Discord
+
+**Keep**
+
+- Collections and stars
+- Revisions to compare and restore
+- Search with ⌘K
+- Views, copies and referrers
+- Trash for 30 days
+- Import from Gist
+- Self-host with one command
+
+**Reuse**
+
+- MCP server for agents
+- Collections as agent skills
+- CLI, TypeScript and Python SDKs
+- Chrome extension
+- VS Code extension, also for Cursor
+- Raycast extension, in beta
+- Encrypted .env groups
+
+</FeatureGrid>
+
+Some gaps matter for this comparison. An end-to-end encrypted paste is created and read in the web app only, can't be edited, and doesn't reach the CLI or the MCP server, so your agents cannot read it. Every paste needs an account and holds code or text only, so Hastebin, Pastebin and Pastes.io are quicker for an anonymous one-off, and Pastes.io is the one for screenshots and files. Snippets don't clone or push over Git the way Gist and Opengist do.
 
 ## Moving your snippets over
 
@@ -221,9 +251,11 @@ Before you share anything sensitive on any of these tools, check three things: w
 
 To let a coding agent search and read your saved pastes, follow the [MCP guide](https://docs.sniptide.com/mcp).
 
+{/* TODO(Dino): link Day 8 (code snippet managers) and Day 10 (self-hosted pastebin) here as each goes live. */}
+
 ## Sources
 
-Last verified on 9 November 2026, Sniptide's encrypted pastes on 12 November 2026, dpaste, GitLab Snippets, ctxt.io and ShareNotes on 30 November 2026, and the install status of Sniptide's extensions on 31 December 2026. Each link goes to the page that backs the table.
+Last verified on 9 November 2026, Sniptide's encrypted pastes on 12 November 2026, and dpaste, GitLab Snippets, ctxt.io and ShareNotes on 30 November 2026. Each link goes to the page that backs the table.
 
 - Sniptide: [pastes and limits](https://docs.sniptide.com/core-concepts/pastes), [sharing, passwords and expiry](https://docs.sniptide.com/core-concepts/sharing), [revisions](https://docs.sniptide.com/core-concepts/revisions), [end-to-end encrypted pastes](https://docs.sniptide.com/core-concepts/encrypted-pastes), [encrypted secrets](https://docs.sniptide.com/core-concepts/secrets), [MCP server](https://docs.sniptide.com/mcp), [CLI](https://docs.sniptide.com/cli), [import a gist](https://docs.sniptide.com/getting-started/import-gist)
 - PrivateBin: [features](https://github.com/PrivateBin/PrivateBin#what-privatebin-provides), [what it doesn't provide](https://github.com/PrivateBin/PrivateBin#what-it-doesnt-provide), [license](https://github.com/PrivateBin/PrivateBin/blob/master/LICENSE.md), [link preview tags](https://github.com/PrivateBin/PrivateBin/blob/master/tpl/bootstrap5.php)
