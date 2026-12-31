@@ -8,7 +8,7 @@ export function GET() {
   const text = [
     "# Sniptide agent skills",
     "> Procedures that teach a coding agent to reuse, save and apply Sniptide snippets through the Sniptide MCP server.",
-    "Each skill is a SKILL.md file. Install one into your agent's skills folder, and connect the MCP server with a personal API token before using it.",
+    "Each skill is a SKILL.md file. Install one into your agent's skills folder, and connect the MCP server with OAuth or a personal API token before using it.",
     "## Skills",
     ...agentSkills.map(({ name, description, url }) => `- [${name}](${url}): ${description}`),
     "## Discovery",

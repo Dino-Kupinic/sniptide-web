@@ -26,7 +26,7 @@ const tiles = [
     href: "#secrets",
     title: "Env files stay in sync",
     text: "Encrypted env groups run your app on any machine without printing a value.",
-    code: "sniptide env run checkout",
+    code: "sniptide env run checkout -- bun dev",
   },
   {
     href: "#sharing",

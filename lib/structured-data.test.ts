@@ -130,7 +130,6 @@ describe("structured data", () => {
       "https://www.npmjs.com/package/@sniptide/sdk",
       "https://pypi.org/project/sniptide/",
       "https://github.com/Dino-Kupinic/sniptide/pkgs/container/sniptide",
-      "https://marketplace.visualstudio.com/items?itemName=sniptide.sniptide-vscode",
       "https://chromewebstore.google.com/detail/oamoffbgncajgmeafljmjmjdpeeliecl",
       "https://glama.ai/mcp/servers/Dino-Kupinic/sniptide",
       "https://mcp.so/servers/sniptide",

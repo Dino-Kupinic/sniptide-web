@@ -78,7 +78,7 @@ export const comparePages: ComparePage[] = [
       "You need to run it yourself. Gist only runs on GitHub.",
     ],
     moving:
-      "Sniptide's Import gist copies the files of a public gist into a new paste, from its link or from a list of your own gists.",
+      "Sniptide's Import gist copies a public gist from its link, or any of your public or secret gists when GitHub is connected, into a new paste.",
   },
   {
     slug: "pastebin",
