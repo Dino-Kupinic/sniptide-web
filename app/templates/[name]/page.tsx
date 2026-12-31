@@ -31,6 +31,7 @@ import {
   templateMarkdownPath,
   templatePath,
   templateRawPath,
+  templateRobots,
   templatesPath,
   templateStructuredData,
 } from "@/lib/templates"
@@ -51,6 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: template.title,
     description: template.description,
+    robots: templateRobots(template),
     keywords: template.query.split(",").map((query) => query.trim()),
     alternates: {
       canonical: path,
@@ -89,7 +91,9 @@ export default async function Page({ params }: Props) {
   const jsonUrl = `${siteUrl}${templateJsonPath(template.name)}`
   const toc: TocItem[] = [
     { title: "Files", url: `#${filesHeadingId}`, depth: 2 },
-    { title: "Save with your agent", url: `#${agentHeadingId}`, depth: 2 },
+    ...(template.indexed
+      ? []
+      : [{ title: "Save with your agent", url: `#${agentHeadingId}`, depth: 2 }]),
     ...template.entry.toc.filter((item) => item.depth === 2),
   ]
 
@@ -189,27 +193,29 @@ export default async function Page({ params }: Props) {
             </div>
           </section>
 
-          <section aria-labelledby={agentHeadingId} className="blog-prose mt-12">
-            <h2 id={agentHeadingId} className="text-balance">
-              Save with your agent
-            </h2>
-            <p>
-              Run this command to add Sniptide to Claude Code in the current project. Open{" "}
-              <code>/mcp</code> in Claude Code and sign in to Sniptide. Once the server shows as
-              connected, use the prompt below to save a private copy in your library.
-            </p>
-            <TemplateCode
-              code={`claude mcp add --scope local --transport http sniptide ${mcpEndpoint}`}
-              language="bash"
-              title="Terminal"
-            />
-            <TemplateCode
-              code={`Read ${jsonUrl} and use create_snippet to save its files as a private Sniptide snippet titled "${template.title}". Keep the file names and contents from the JSON.`}
-              language="text"
-              title="Prompt"
-              wrap
-            />
-          </section>
+          {!template.indexed && (
+            <section aria-labelledby={agentHeadingId} className="blog-prose mt-12">
+              <h2 id={agentHeadingId} className="text-balance">
+                Save with your agent
+              </h2>
+              <p>
+                Run this command to add Sniptide to Claude Code in the current project. Open{" "}
+                <code>/mcp</code> in Claude Code and sign in to Sniptide. Once the server shows as
+                connected, use the prompt below to save a private copy in your library.
+              </p>
+              <TemplateCode
+                code={`claude mcp add --scope local --transport http sniptide ${mcpEndpoint}`}
+                language="bash"
+                title="Terminal"
+              />
+              <TemplateCode
+                code={`Read ${jsonUrl} and use create_snippet to save its files as a private Sniptide snippet titled "${template.title}". Keep the file names and contents from the JSON.`}
+                language="text"
+                title="Prompt"
+                wrap
+              />
+            </section>
+          )}
 
           <div className="blog-prose mt-12">
             <Body components={blogMdxComponents} />

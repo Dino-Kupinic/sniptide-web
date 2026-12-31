@@ -2,67 +2,91 @@
 title: Python Dockerfile with uv
 query: python dockerfile, python dockerfile uv
 description: A multi-stage Python Dockerfile that installs dependencies with uv from a lockfile, caches them between builds and runs the app as a non-root user.
-answer: This Dockerfile installs your dependencies with uv from uv.lock in a build stage, then copies the virtual environment into a slim image that runs as a non-root user. Save it with the .dockerignore next to pyproject.toml, change the last line to start your app, and run docker build.
+answer: This multi-stage Python Dockerfile installs dependencies with uv from uv.lock and copies the virtual environment into a slim image that runs as a non-root user. Save it with the .dockerignore next to pyproject.toml and run docker build.
 category: deploy
 department: engineering
 logo: docker
-updated: 2026-11-30
+updated: 2026-12-31
+indexed: true
 files:
   - Dockerfile
   - .dockerignore
 related: [docker-compose-postgres, docker-compose-redis, github-actions-docker, nginx-reverse-proxy]
 ---
 
-## Build and run it
+## Who this Dockerfile is for
 
-Use Docker with BuildKit, which is the default in current Docker releases. The project needs a `pyproject.toml` and a committed `uv.lock`, created with `uv lock`. The example starts a FastAPI app at `app/main.py` with Uvicorn, so `uvicorn` must be a dependency.
+A web service whose dependencies are locked with [uv](https://docs.astral.sh/uv/). The build stage resolves nothing: it installs exactly what `uv.lock` says, and the final image holds Python, your code and the virtual environment, without uv. For a script or a library you publish to PyPI, you don't need it.
+
+## Build it from an empty project
+
+Create these two files next to the Dockerfile and `.dockerignore`:
+
+```toml title="pyproject.toml"
+[project]
+name = "my-api"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["fastapi>=0.115", "uvicorn>=0.34"]
+```
+
+```python title="app/main.py"
+from fastapi import FastAPI
+
+app = FastAPI()
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+```
+
+Then lock, build and run:
 
 ```bash title="Terminal"
+uv lock
 docker build -t my-api .
 docker run --rm -p 127.0.0.1:8000:8000 my-api
 ```
 
-Open `http://localhost:8000/docs` to check that the app answers. Press Ctrl+C to stop the container. For a Django or Flask app, replace the `CMD` with your server, such as `["gunicorn", "mysite.wsgi", "--bind", "0.0.0.0:8000"]`.
+In a second terminal:
 
-## What each stage does
-
-| Part | What it does | When to change it |
-| --- | --- | --- |
-| `FROM python:3.13-slim` | The Debian-based slim image. It has the C libraries most wheels expect, unlike Alpine. | When you move to another Python version. Use the same tag in both stages. |
-| `COPY --from=ghcr.io/astral-sh/uv` | Copies the uv binary from its official image, so nothing else is installed. | Replace `latest` with the uv version you use locally (`uv --version`) for repeatable builds. |
-| First `uv sync` | Installs only the dependencies, using bind mounts for the two files it needs. Changing your code doesn't invalidate this layer. | Rarely. |
-| `--mount=type=cache` | Keeps uv's download cache between builds on the same machine. | Rarely. |
-| Second `uv sync` | Installs your project into the virtual environment. `--no-editable` copies it in, so the runtime stage doesn't depend on the source layout. | Rarely. |
-| Runtime stage | Starts from a clean slim image and copies `/app`, including `.venv`. uv and the build cache stay behind. | Add system packages your app needs at runtime here, such as `libpq5`. |
-| `USER app` | Runs the process without root. | Never remove it. |
-
-`--locked` fails the build when `uv.lock` doesn't match `pyproject.toml`, so the image always has the versions you tested. `--no-dev` leaves out test and lint tools.
-
-The `.dockerignore` keeps `.venv`, caches and `.env` files out of the build context. Your local virtual environment would otherwise overwrite the one built in the image.
-
-## Variant: with pip and requirements.txt
-
-For a project without uv, the same structure works with a virtual environment and pip:
-
-```dockerfile title="Dockerfile"
-# syntax=docker/dockerfile:1
-FROM python:3.13-slim AS build
-WORKDIR /app
-RUN python -m venv /app/.venv
-ENV PATH="/app/.venv/bin:$PATH"
-COPY requirements.txt .
-RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt
-COPY . .
-
-FROM python:3.13-slim
-RUN groupadd --system app && useradd --system --gid app --no-create-home app
-WORKDIR /app
-COPY --from=build --chown=app:app /app /app
-ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1
-USER app
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+```bash title="Terminal"
+curl http://127.0.0.1:8000/health
 ```
 
-## Variant: run it with a database
+The answer is `{"status":"ok"}`. Press Ctrl+C to stop the container.
 
-Add the image to a Compose file next to [Postgres](/templates/docker-compose-postgres) or [Redis](/templates/docker-compose-redis), and build it on every push with the [GitHub Actions Docker workflow](/templates/github-actions-docker).
+## Why the steps are in this order
+
+The first `uv sync` mounts only `pyproject.toml` and `uv.lock`, so editing code reuses the dependency layer. The second installs your project with `--no-editable`, which lets the runtime stage copy `/app` without depending on how the source was laid out. `UV_COMPILE_BYTECODE=1` speeds up startup at the cost of a longer build, and `USER app` keeps the process from running as root.
+
+## Mistakes that break the build
+
+Change `pyproject.toml` without running `uv lock` and the build stops, which is what `--locked` is for:
+
+```text title="docker build output"
+error: The lockfile at `uv.lock` needs to be updated, but `--locked` was provided.
+```
+
+- A missing `.dockerignore` copies your local `.venv` over the one built in the image, and it was built for another platform.
+- A server bound to `127.0.0.1` inside the container can't be reached from outside. Keep `--host 0.0.0.0`.
+- `uv:latest` changes under you. Pin the tag, such as `ghcr.io/astral-sh/uv:0.14.0`, to the version you use locally. [uv's Docker guide](https://docs.astral.sh/uv/guides/integration/docker/)
+
+## Python Dockerfile questions
+
+### Why slim and not Alpine?
+
+Debian uses glibc and Alpine uses musl. A package that ships no musl wheel compiles from source on Alpine, which needs extra build tools and time.
+
+### How do I use this with Django or Flask?
+
+Add the server to your dependencies and replace the last line, for example `CMD ["gunicorn", "mysite.wsgi", "--bind", "0.0.0.0:8000"]`.
+
+### Can I use requirements.txt instead?
+
+Yes. Create a virtual environment in the build stage, run `pip install -r requirements.txt` into it and copy it to the runtime stage the same way.
+
+### How do I add a database or publish the image?
+
+Run it next to [Postgres](/templates/docker-compose-postgres) or [Redis](/templates/docker-compose-redis) with Compose, and publish it with the [GitHub Actions Docker workflow](/templates/github-actions-docker).

@@ -95,6 +95,8 @@ export const templateSchema = z.object({
 
   updated: z.iso.date(),
 
+  indexed: z.boolean().default(false),
+
   files: z.array(z.string().min(1).max(120)).min(1).max(10),
 
   related: z.array(name).default([]),
@@ -148,6 +150,14 @@ export function languageFor(path: string) {
     js: "js",
   }
   return byExtension[extension] ?? "text"
+}
+
+export function templateRobots(template: Pick<TemplateMeta, "indexed">) {
+  return template.indexed ? undefined : { index: false, follow: true }
+}
+
+export function indexedTemplates<T extends TemplateMeta>(templates: T[]): T[] {
+  return templates.filter((template) => template.indexed)
 }
 
 export function sortTemplates<T extends TemplateMeta>(templates: T[]): T[] {

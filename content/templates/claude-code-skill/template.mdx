@@ -1,80 +1,89 @@
 ---
-title: Claude Code skill template
+title: Claude Code skill template and SKILL.md example
 query: Claude Code skill template, SKILL.md example
-description: A Claude Code skill template with a SKILL.md example and a supporting file, plus the frontmatter fields, scopes and two variants explained.
-answer: A Claude Code skill is a folder with a SKILL.md file that tells Claude when to use it and what to do, plus any files it points to. Copy the review skill below into .claude/skills in your project, then change the description and steps to fit your own task.
+description: Create a skill in Claude Code with this SKILL.md example, a supporting checklist, the frontmatter fields and fixes for skills that don't run.
+answer: To create a skill in Claude Code, add a folder with a SKILL.md file under .claude/skills. Its description tells Claude when to use it and its body says what to do. Copy the review skill below and change both to fit your task.
 category: agents
 department: engineering
 logo: claude
-updated: 2026-11-09
+updated: 2026-12-31
+indexed: true
 files:
   - .claude/skills/review-pr/SKILL.md
   - .claude/skills/review-pr/checklist.md
 related: [claude-md, mcp-json, agents-md, cursor-rules]
 ---
 
-## How the skill loads
+## Create a skill in Claude Code
 
-Claude uses the description to decide when to invoke the skill and loads the body when the skill runs. The body tells Claude when to read the supporting checklist. To try it, open Claude Code at the project root and run `/review-pr` on a branch with a diff. For `/review-pr 42`, install and authenticate the GitHub CLI first, and replace `42` with an accessible pull request. [Claude Code skills](https://code.claude.com/docs/en/skills)
+A skill is a folder with a `SKILL.md` file. The folder name becomes the command.
 
-Where you put the folder decides who gets it:
+1. Make the folder. Use `.claude/skills/` to share it with the repository, or `~/.claude/skills/` to have it in all your projects.
 
-| Scope | Path | Use it for |
-| --- | --- | --- |
-| Project | `.claude/skills/review-pr/SKILL.md` | Workflows for this codebase. Commit it and your team gets it. |
-| Personal | `~/.claude/skills/review-pr/SKILL.md` | Your own workflows, in every project on your machine. |
-
-The folder follows the [Agent Skills](https://agentskills.io) format. Check which frontmatter extensions and discovery paths your other clients support.
-
-## What each part does
-
-**name** is the command you type, `/review-pr`. Use lowercase letters, numbers and hyphens. It defaults to the folder name.
-
-**description** is what Claude reads to decide whether to use the skill. Start with what the skill does, then say when to use it in the words people actually type: "review", "check a PR", "look over a diff". A vague description is the most common reason a skill never runs.
-
-**argument-hint** shows the optional PR number in Claude Code. `$ARGUMENTS` gives the skill the text entered after the command. The steps define the default behavior when it is empty.
-
-**Report format** makes the output the same every time, which matters when several people read the reviews.
-
-**checklist.md** holds the detail. Split anything long or rarely needed into its own file and link it, so the main file stays short.
-
-## Variant: a skill only you can start
-
-Add `disable-model-invocation: true` for a skill with side effects, such as a release. Claude Code then requires manual invocation. The example prepares a release checklist without changing the repository.
-
-```md title=".claude/skills/release/SKILL.md"
----
-name: release
-description: Prepare the version and changelog for a release.
-disable-model-invocation: true
----
-
-# Release
-
-1. Find the previous release tag and read the changes since that tag.
-2. Check which version bump the repository's release policy calls for.
-3. Draft the changelog entry and list the checks required before tagging.
+```bash title="Terminal"
+mkdir -p .claude/skills/review-pr
 ```
 
-## Variant: background knowledge for some files
+2. Save the two files above into it. `SKILL.md` needs frontmatter between `---` lines, starting on line 1, and the instructions below it.
+3. Ask Claude Code `What skills are available?` and check that `review-pr` is listed. Claude Code picks up new and edited skills during a session, and `/reload-skills` forces it.
+4. Run `/review-pr` on a branch with changes, then ask "can you review my diff?" to check that the description triggers it on its own.
 
-A skill can carry knowledge rather than a task. With `user-invocable: false` it doesn't show up as a command, and `paths` limits it to the files it is about.
+Check the files for YAML errors with `claude plugin validate .claude/skills`. [Claude Code skills documentation](https://code.claude.com/docs/en/skills)
 
-```md title=".claude/skills/design-system/SKILL.md"
----
-name: design-system
-description: The project's UI conventions. Use when writing or changing React components or styles.
-user-invocable: false
-paths:
-  - components/**
-  - app/**/*.tsx
----
+## When a skill is the right file
 
-# Design system
+Write a skill for a procedure you repeat and don't want in every session: a review routine, a release checklist, a migration recipe. Claude reads only the name and description until the skill runs. Facts that apply to every task belong in [CLAUDE.md](/templates/claude-md) instead. A step that must happen every time, whatever Claude decides, is a [hook](/templates/claude-code-hooks).
 
-- Use the components in `components/ui` before writing new markup.
-- Colors and spacing come from the Tailwind theme. Never write hex values in components.
-- Every interactive element needs a visible focus style.
+## The frontmatter you will use
+
+| Field | What it does |
+| --- | --- |
+| `description` | How Claude decides to use the skill. Put the main use case first and include words people type. |
+| `argument-hint` | Shown during autocomplete. `$ARGUMENTS` in the body receives what follows the command. |
+| `disable-model-invocation` | `true` means only you can run it, for anything with side effects. |
+| `user-invocable` | `false` hides it from the `/` menu, for background knowledge. |
+| `allowed-tools` | Tools Claude may use without asking while the skill runs. |
+| `paths` | Globs that limit automatic use to matching files. |
+
+All fields are optional. `name` defaults to the folder name.
+
+## Worked example: the review on a real diff
+
+With the files above, `/review-pr 42` reads `gh pr view 42` and `gh pr diff 42`, opens `checklist.md` and reports findings by severity. For a change that adds an export route without an ownership check, a useful report looks like this. It is illustrative output, since the wording differs from run to run.
+
+```text title="Example report"
+Blocking
+app/api/export/route.ts:14  The invoice is loaded by ID without checking the caller's team.
+                            Add the team ID to the query.
+
+Should fix
+app/api/export/route.ts:31  A failed CSV write returns 200. Return an error status.
 ```
 
-To keep a skill's code current across many projects, the Sniptide CLI [generates the folder from a collection](https://docs.sniptide.com/cli#install-a-collection-as-an-agent-skill).
+`gh` must be installed and signed in for the pull request form.
+
+## Why a skill doesn't run
+
+- The description says what the skill is called, not when to use it.
+- The opening `---` isn't the first line, so Claude Code treats the frontmatter as text.
+- A field is misspelled. Unknown fields are ignored without an error.
+- A personal skill has the same name as the project one. The personal skill wins.
+- With many skills installed, long descriptions get dropped from the listing. `/doctor` shows the cost.
+
+## Claude Code skill questions
+
+### Where are Claude Code skills stored?
+
+Project skills in `.claude/skills/name/SKILL.md` and personal ones in `~/.claude/skills/name/SKILL.md`. Plugins ship their own.
+
+### Are slash commands still supported?
+
+A file in `.claude/commands/` keeps working and takes the same frontmatter apart from `name` and `paths`. Skills add supporting files.
+
+### Can a skill include scripts?
+
+Yes. Put them in the skill folder and tell Claude in `SKILL.md` when to run them.
+
+### Can I keep one skill in sync across projects?
+
+The Sniptide CLI can [generate the skill folder from a collection](https://docs.sniptide.com/cli#install-a-collection-as-an-agent-skill). Skills that need an external tool often come with an [.mcp.json](/templates/mcp-json).

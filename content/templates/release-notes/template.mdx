@@ -1,61 +1,86 @@
 ---
-title: Changelog and release notes template
-query: release notes template, changelog template
-description: A CHANGELOG.md template in the Keep a Changelog format, with a summary per release, the six change types and comparison links you can copy.
-answer: A changelog lists each release with its date, a short summary and its changes grouped as Added, Changed, Deprecated, Removed, Fixed and Security. Copy the example below as CHANGELOG.md, add new entries under Unreleased as you merge, and move them under a version heading when you ship.
+title: Release notes template and changelog example
+query: release notes, release notes template, release notes example, changelog template
+description: Release notes template with a real release notes example, a CHANGELOG.md in Keep a Changelog format and the steps to publish a release.
+answer: Release notes tell users what changed in one version and what they need to do. Below are a real example, a release notes template and a CHANGELOG.md in the Keep a Changelog format that you can copy into your repository.
 category: writing
 department: product
 icon: changelog
 mark: "Changelog"
-updated: 2026-11-09
+updated: 2026-12-31
+indexed: true
 files:
   - CHANGELOG.md
+  - RELEASE-NOTES.md
 related: [user-stories, github-issue-templates, launch-announcement, prd-for-agents]
 ---
 
-## Write an entry for the reader
+## Release notes example from a real release
 
-Start with the changes customers will notice and the steps an upgrader must take. For a breaking change, name who is affected, the replacement and when to switch.
+This is the published note for [Sniptide v0.128.0](https://github.com/Dino-Kupinic/sniptide/releases/tag/v0.128.0), released on December 14, 2026:
 
-Write for those readers rather than from the commit log. "Totals on invoices with a 0% tax line no longer show NaN" tells a customer whether their bug is fixed. "fix: handle zero tax in calc" doesn't.
+```md title="Release notes, v0.128.0"
+## Breadcrumbs return to the previous page
 
-## What each part does
+In the web app, breadcrumbs and mobile back links take you to the page you opened a paste from,
+including search, Trash, and collections. Returning to a list preserves its filters and sort order.
 
-| Part | What it does | How to write it |
-| --- | --- | --- |
-| `## [Unreleased]` | Collects changes between releases. | Add a line in the same pull request as the change. |
-| `## [2.4.0] - 2026-11-04` | One heading per release, newest first. | Use the version and actual release date in YYYY-MM-DD format. |
-| Summary paragraph | The one thing a customer should know about the release. | Optional. Use it when a release has a headline feature. |
-| Added, Changed, Fixed | New features, changes to existing behavior and bug fixes. | One line per change, written as the result the user sees. |
-| Deprecated, Removed | What will stop working and what already has. | Say what to use instead and the date, as in the endpoint line. |
-| Security | Fixes people need to act on. | Always its own group, so nobody misses it. |
-| Links at the bottom | Each version links to its diff. | Update them when you add a version. |
+### What's new
 
-Include only groups that have entries. Follow your project's versioning policy. In a project that follows SemVer, removal of a supported public API requires a major release. [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
-
-## Publish a release
-
-1. Move the relevant entries from **Unreleased** into the new version section and add the release date.
-2. Add its comparison link between the previous and new tags. Point the **Unreleased** link at the new tag through `HEAD`.
-3. After tagging, open both links and confirm they show the intended commit range.
-
-## Changelog and release notes
-
-The changelog is the complete record and lives in the repository. Release notes are the customer-facing version of one release, on a page, in an email or in the app. Write the changelog first, then build the notes from its summary and its Added and Changed lines, and leave out internal fixes nobody noticed.
-
-## Variant: release notes for an email or a page
-
-```md title="release-notes-2.4.md"
-# Invite your team to Acme
-
-Team workspace owners can now invite Editors or Viewers from Settings → Members.
-
-Also in this release:
-
-- Export invoices to CSV from the Invoices page, with your filters applied.
-- The Invoices list shows 50 rows at a time.
-
-Full details are in the [changelog](https://example.com/changelog).
+- Direct links to a paste, editor, collection, or secret page show a relevant parent page in the
+  breadcrumb.
+- The editor does not change the breadcrumb trail, so finishing an edit returns you to where you
+  opened the paste.
 ```
 
-For a release big enough to announce, the [launch announcement template](/templates/launch-announcement) covers the post and the social copy.
+The commit behind it reads `feat(web): lead breadcrumbs back to the previous page`. The note turns that into a heading a user understands, says where the change shows up and lists the cases they might wonder about. The same release page keeps the commit list in a collapsed section for developers.
+
+## Release notes or a changelog?
+
+A changelog is the complete record, kept in the repository and grouped by type of change. Release notes describe one release for the people who use the product, on a release page, in an email or in the app. The files above give you both: `CHANGELOG.md` in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and `RELEASE-NOTES.md` for a single version.
+
+## Write and publish a release
+
+1. Add a line under `## [Unreleased]` in the same pull request as each change.
+2. At release time, rename that section to the version and date, such as `## [2.4.0] - 2026-11-04`.
+3. Fill in `RELEASE-NOTES.md` from the `Added` and `Changed` lines. Lead with the one change people will notice.
+4. Update the comparison links at the bottom of the changelog, then open each to check the commit range.
+5. Publish the notes. With GitHub, `gh release create v2.4.0 --notes-file RELEASE-NOTES.md` creates the release.
+
+## The six change types
+
+| Heading | Use it for |
+| --- | --- |
+| Added | New features. |
+| Changed | Changes to existing behavior. |
+| Deprecated | Features that will be removed. Name the replacement and the date. |
+| Removed | Features that are gone. |
+| Fixed | Bug fixes. |
+| Security | Fixes for vulnerabilities, so readers know to upgrade. |
+
+Leave out empty headings. Mark a release you had to pull with `[YANKED]` and keep it in the file.
+
+## Mistakes readers notice
+
+- A pasted commit log. It is full of merges and refactors that mean nothing to a user.
+- "Various bug fixes and improvements", which says nothing about whether their bug is gone.
+- A breaking change in the middle of a list, with no migration step.
+- Dates like 04/11/2026, which read differently by country. Use year, month, day.
+
+## Release notes questions
+
+### What should release notes include?
+
+The version and date, the main change in plain words, other changes users will see, anything they must do to upgrade, and a link to the full changelog.
+
+### How long should they be?
+
+As long as the changes that affect the reader. A patch release can be two lines.
+
+### Can GitHub generate them?
+
+GitHub can draft notes from merged pull requests. Rewrite the draft for users, because titles written for reviewers rarely explain the effect.
+
+### Where do they fit with the rest of the launch?
+
+For a release worth announcing, continue with the [launch announcement](/templates/launch-announcement). Collect what to build from [GitHub issue templates](/templates/github-issue-templates) and [user stories](/templates/user-stories).

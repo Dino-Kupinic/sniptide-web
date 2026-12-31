@@ -2,49 +2,76 @@
 title: copilot-instructions.md template
 query: copilot instructions md, copilot-instructions.md example
 description: A copilot-instructions.md example for GitHub Copilot with build commands, layout, code style and PR rules, plus a path-specific instructions file.
-answer: GitHub Copilot reads .github/copilot-instructions.md and adds it to every chat, agent and code review request in the repository. Copy the example below, replace the commands and rules with your own, and add files under .github/instructions for rules that apply only to some paths.
+answer: GitHub Copilot reads .github/copilot-instructions.md as the standing instructions for a repository. Copy the example below, replace the commands and rules with your own, and add files under .github/instructions for rules that apply only to some paths.
 category: agents
 department: engineering
 logo: github
-updated: 2026-11-30
+updated: 2026-12-31
+indexed: true
 files:
   - .github/copilot-instructions.md
   - .github/instructions/tests.instructions.md
 related: [agents-md, claude-md, cursor-rules, gemini-md]
 ---
 
-## Where Copilot reads it
+## When the file earns its place
 
-Commit the file at `.github/copilot-instructions.md` on your default branch. Copilot Chat in VS Code and other supported editors, the Copilot coding agent and Copilot code review all add it to their requests in this repository. Check which surfaces your editor version supports in [GitHub's custom instructions documentation](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions).
+Add `.github/copilot-instructions.md` when you keep typing the same correction into Copilot Chat, or when code review comments on pull requests repeat: the wrong package manager, a test framework you don't use, a layer that must not be skipped. A repository with no such habits gets little from it.
 
-To check that it loaded, ask Copilot Chat a question about the repository and open the references under the answer. `.github/copilot-instructions.md` appears in the list when Copilot used it.
+Editors such as VS Code add it to Copilot Chat requests. On GitHub.com it applies to Copilot Chat when the repository is attached, in Copilot cloud agent and in Copilot code review. Code review reads the instructions from the pull request's head branch, so you can try a change to the file in the same pull request that makes it. [GitHub's repository instructions documentation](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions)
 
-## What each section does
+## Set it up and check that Copilot reads it
 
-| Section | What it gives Copilot | When to change it |
-| --- | --- | --- |
-| Opening paragraph | The stack in two sentences, so suggestions use the right framework and package manager. | When you change frameworks or package managers. |
-| Build and test | The exact commands to install, run and check the project. The agent runs them before it finishes. | When a script in `package.json` changes. |
-| Project layout | Where each kind of code lives. | When you add or move a top-level folder. |
-| Code style | Rules a linter can't enforce, such as when to use client components. | When a review comment repeats. Turn it into a rule here. |
-| Testing | Where tests go and what a good one checks. | When your test setup changes. |
-| Pull requests | What the coding agent's pull requests must include. | When your review process changes. |
+1. Create `.github/copilot-instructions.md` and replace the stack, commands and folders with yours.
+2. Keep `.github/instructions/tests.instructions.md` only if your tests match its `applyTo` patterns.
+3. Ask Copilot Chat a question about the repository and expand **References** above the answer. The instructions file is listed when Copilot used it.
+4. For code review, check that **Settings → Copilot → Code review** in the repository still has custom instructions turned on.
 
-Keep each rule short and checkable. "Write clean code" changes nothing. "Validate every request body with the Zod schemas in `lib/validation`" changes the code Copilot writes.
+## Worked example: a rule for database queries
 
-## Path-specific instructions
-
-Files in `.github/instructions/` that end in `.instructions.md` apply only to the paths in their `applyTo` frontmatter. The example applies to test files, so test rules stay out of requests about other code. `applyTo` takes glob patterns separated by commas.
-
-## Variant: one file for every agent
-
-Copilot also reads `AGENTS.md`. When your team uses several agents, keep the shared rules in an [AGENTS.md](/templates/agents-md) and leave only Copilot-specific notes in `copilot-instructions.md`:
+Suppose Copilot keeps writing SQL inside route handlers, and your team wants every query in `lib/db/`. A rule that names the place works better than "keep a clean architecture":
 
 ```md title=".github/copilot-instructions.md"
-# Copilot instructions
+## Data access
 
-Follow the project rules in `AGENTS.md` at the repository root.
-
-When you review a pull request, comment only on correctness, security and missing tests.
-Formatting is handled by the linter.
+- Every query is a function in `lib/db/`. Route handlers and components call these functions
+  and never import the database client.
 ```
+
+If the rule should apply only to route files, and only during code review, move it to its own file:
+
+```md title=".github/instructions/routes.instructions.md"
+---
+applyTo: "app/**/route.ts"
+excludeAgent: "cloud-agent"
+---
+
+Flag any database client import in a route handler and point to the matching function in `lib/db/`.
+```
+
+`applyTo` takes glob patterns separated by commas. `excludeAgent` accepts `"code-review"` or `"cloud-agent"` and keeps that one from reading the file.
+
+## Mistakes that make Copilot ignore you
+
+- The file sits at the root or in `docs/`. Repository-wide instructions are only read from `.github/`.
+- A path-specific file doesn't end in `.instructions.md`, or has no `applyTo` line.
+- The repository rules contradict your personal instructions. Personal instructions take priority over repository ones, and repository ones over organization ones, but Copilot receives all of them.
+- The rules describe taste ("write clean code") instead of something a reviewer can check.
+
+## copilot-instructions.md questions
+
+### Where does copilot-instructions.md go?
+
+In the `.github` directory at the root of the repository. Path-specific files go in `.github/instructions/`, including subfolders of it.
+
+### Does Copilot also read AGENTS.md?
+
+Yes. GitHub treats `AGENTS.md` files anywhere in the repository as agent instructions, with the nearest one taking precedence, and also accepts a single `CLAUDE.md` or `GEMINI.md` at the root. If several agents share your rules, keep them in an [AGENTS.md](/templates/agents-md) and leave only Copilot-specific notes here.
+
+### Do I need to restart anything after editing it?
+
+No. GitHub applies the instructions as soon as the file is saved.
+
+### Should the same rules go into CLAUDE.md or Cursor rules?
+
+Keep one source and point the others at it. The [CLAUDE.md template](/templates/claude-md), [Cursor rules](/templates/cursor-rules) and [GEMINI.md template](/templates/gemini-md) show how each tool loads its own file.

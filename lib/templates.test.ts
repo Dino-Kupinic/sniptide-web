@@ -2,7 +2,9 @@ import { describe, expect, test } from "bun:test"
 import { readdirSync, statSync } from "node:fs"
 import { join, relative } from "node:path"
 
+import robots from "@/app/robots"
 import sitemap from "@/app/sitemap"
+import { generateMetadata } from "@/app/templates/[name]/page"
 import { GET as getRaw } from "@/app/templates/[name]/raw/[...path]/route"
 import { GET as getJson } from "@/app/templates/json/[name]/route"
 import { GET as getIndex } from "@/app/templates/json/route"
@@ -12,6 +14,7 @@ import { siteUrl } from "@/lib/site"
 import { getTemplates, readTemplateFiles, templatesDir } from "@/lib/template-source"
 import {
   fence,
+  indexedTemplates,
   languageFor,
   matchesTemplateQuery,
   nameFromPath,
@@ -28,6 +31,21 @@ function filesIn(dir: string): string[] {
     return statSync(path).isDirectory() ? filesIn(path) : [path]
   })
 }
+
+const indexed = [
+  "agents-md",
+  "claude-code-skill",
+  "claude-md",
+  "copilot-instructions",
+  "cursor-rules",
+  "dependabot-yml",
+  "gemini-md",
+  "github-actions-docker",
+  "mcp-json",
+  "python-dockerfile",
+  "release-notes",
+  "security-md",
+]
 
 const params = (name: string) => ({ params: Promise.resolve({ name }) })
 
@@ -156,11 +174,31 @@ describe("template content", () => {
     expect([...departments].sort()).toEqual(Object.keys(templateDepartments).sort())
   })
 
-  test("the sitemap lists the directory and every template", async () => {
+  test("only the chosen templates are indexed", () => {
+    expect(
+      indexedTemplates(templates)
+        .map((template) => template.name)
+        .sort(),
+    ).toEqual(indexed)
+  })
+
+  test("the sitemap lists the directory and only the indexed templates", async () => {
     const urls = (await sitemap()).map((entry) => entry.url)
     expect(urls).toContain(`${siteUrl}/templates`)
-    for (const template of templates)
-      expect(urls).toContain(`${siteUrl}/templates/${template.name}`)
+    expect(urls.filter((url) => url.startsWith(`${siteUrl}/templates/`)).sort()).toEqual(
+      indexed.map((name) => `${siteUrl}/templates/${name}`),
+    )
+  })
+
+  test("a pruned page asks not to be indexed and a kept page doesn't", async () => {
+    const pruned = await generateMetadata(params("okr-template"))
+    expect(pruned.robots).toEqual({ index: false, follow: true })
+    const kept = await generateMetadata(params("mcp-json"))
+    expect(kept.robots).toBeUndefined()
+  })
+
+  test("robots.txt doesn't block templates, so crawlers can read their noindex", () => {
+    expect(JSON.stringify(robots().rules)).not.toContain("/templates")
   })
 })
 
@@ -238,7 +276,7 @@ describe("template twins", () => {
     const body = await response.text()
     expect(body.startsWith("# CLAUDE.md template\n")).toBe(true)
     expect(body).toContain("### CLAUDE.md")
-    expect(body).toContain("## What each section does")
+    expect(body).toContain("## Which files load")
   })
 
   for (const template of templates) {
