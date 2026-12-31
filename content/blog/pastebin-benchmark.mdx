@@ -2,7 +2,7 @@
 title: How fast is Sniptide? Twelve pastebins benchmarked in the open
 description: Sniptide, GitHub Gist, Opengist, PrivateBin, GitLab Snippets, Pastebin and six more measured with one open method that anyone can rerun.
 date: 2026-12-07
-updated: 2026-12-13
+updated: 2026-12-31
 author: dino
 category: engineering
 tags: [benchmark, performance, pastebin, self-hosting, gist, gitlab, privatebin, opengist, microbin]
@@ -160,7 +160,7 @@ If the numbers hold up for you, the quickest way to judge the rest is to save a 
 
 ## Sources
 
-Measured on 13 December 2026 in GitHub Actions run [49146200074](https://github.com/Dino-Kupinic/sniptide-web/actions/runs/49146200074), on a standard 4-CPU Ubuntu runner (Intel Xeon 6975P-C) in the United States, with the latest Docker image of each self-hosted tool on that day. Sniptide ran the image that its CI built and tested from commit 5a5dfb7 on main, which is not in a release yet. The same job then measured the image from the 8 December run again, `ghcr.io/dino-kupinic/sniptide@sha256:b90d1859…`, and its raw results are in `results/baseline`. The first version of this post reported [run 48052237081](https://github.com/Dino-Kupinic/sniptide-web/actions/runs/48052237081) from 8 December.
+Measured on 13 December 2026 in GitHub Actions run [49146200074](https://github.com/Dino-Kupinic/sniptide-web/actions/runs/49146200074), on a standard 4-CPU Ubuntu runner (Intel Xeon 6975P-C) in the United States, with the latest Docker image of each self-hosted tool on that day. Sniptide ran the image that its CI built and tested from commit 5a5dfb7 on main (released as v0.126.1). The same job then measured the image from the 8 December run again, `ghcr.io/dino-kupinic/sniptide@sha256:b90d1859…`, and its raw results are in `results/baseline`. The first version of this post reported [run 48052237081](https://github.com/Dino-Kupinic/sniptide-web/actions/runs/48052237081) from 8 December.
 
 - [GitHub Gist share page](https://gist.github.com/Dino-Kupinic/f8bccd0cc570bfc323c31a86f73d7c28), the hosted fixture
 - [GitLab snippet](https://gitlab.com/-/snippets/6100114), the hosted fixture

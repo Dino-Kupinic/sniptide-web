@@ -67,7 +67,7 @@ export const docsServerCard = {
   name: "com.sniptide/docs",
   title: "Sniptide public documentation",
   description: "Search and read public Sniptide guides without accessing account data.",
-  version: "1.0.0",
+  version: "1.1.0",
   websiteUrl: documentation.home.url,
   repository: { url: "https://github.com/Dino-Kupinic/sniptide-web", source: "github" },
   remotes: [{ type: "streamable-http", url: `${siteUrl}/api/mcp` }],

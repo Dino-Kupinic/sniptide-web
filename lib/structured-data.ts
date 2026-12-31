@@ -41,7 +41,6 @@ const packages = [
   "https://www.npmjs.com/package/@sniptide/sdk",
   "https://pypi.org/project/sniptide/",
   "https://github.com/Dino-Kupinic/sniptide/pkgs/container/sniptide",
-  "https://marketplace.visualstudio.com/items?itemName=sniptide.sniptide-vscode",
   "https://chromewebstore.google.com/detail/oamoffbgncajgmeafljmjmjdpeeliecl",
 ]
 const mcpDirectories = [

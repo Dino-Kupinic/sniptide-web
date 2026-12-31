@@ -184,7 +184,7 @@ function ProtectGraphic() {
     { icon: EyeIcon, label: "First view", note: "09:52" },
     { icon: FlameIcon, label: "Burned", note: "410 Gone" },
   ]
-  const stops = ["1h", "1d", "1w", "1m", "never"]
+  const stops = ["1h", "1d", "1w", "1m", "1y", "never"]
   return (
     <div className="flex flex-col gap-9">
       <div className="relative grid grid-cols-4">
@@ -218,8 +218,8 @@ function ProtectGraphic() {
           <span className={cn("font-medium", blueText)}>1 week</span>
         </span>
 
-        <div className="relative grid h-6 grid-cols-5 items-center rounded-md bg-[#ececec] dark:bg-[#242222]">
-          <span className="absolute inset-y-0 inset-s-0 w-1/2 rounded-s-md bg-[#2a26ec]" />
+        <div className="relative grid h-6 grid-cols-6 items-center rounded-md bg-[#ececec] dark:bg-[#242222]">
+          <span className="absolute inset-y-0 inset-s-0 w-[41.67%] rounded-s-md bg-[#2a26ec]" />
           {stops.map((stop, i) => (
             <span
               key={stop}
@@ -229,9 +229,9 @@ function ProtectGraphic() {
               )}
             />
           ))}
-          <span className="absolute top-0 inset-s-[calc(50%-16px)] h-6 w-8 rounded-md border border-[#e8e8e8] bg-white shadow-[0_1px_2px_rgb(0_0_0/0.12)] dark:border-[#3a3a3a] dark:bg-[#f5f5f5]" />
+          <span className="absolute top-0 inset-s-[calc(41.67%-16px)] h-6 w-8 rounded-md border border-[#e8e8e8] bg-white shadow-[0_1px_2px_rgb(0_0_0/0.12)] dark:border-[#3a3a3a] dark:bg-[#f5f5f5]" />
         </div>
-        <span className={cn("grid grid-cols-5 text-center font-mono text-xs", muted)}>
+        <span className={cn("grid grid-cols-6 text-center font-mono text-xs", muted)}>
           {stops.map((stop) => (
             <span key={stop} className={cn(stop === "1w" && blueText)}>
               {stop}
@@ -488,7 +488,11 @@ const tabs: {
     title: "Set how long a link lives.",
     summary: "Each link carries its own rules.",
     features: [
-      { icon: TimerIcon, title: "Expiry", text: "An hour, a day, a week, a month or never." },
+      {
+        icon: TimerIcon,
+        title: "Expiry",
+        text: "An hour, a day, a week, a month, a year or never.",
+      },
       {
         icon: FlameIcon,
         title: "Burn after read",
